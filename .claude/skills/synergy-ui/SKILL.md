@@ -1,0 +1,107 @@
+---
+name: synergy-ui
+description: >-
+  Buduje i rozbudowuje ekrany Synergy Engineering w kierunku „precyzyjny przyrząd w ciemnej scenie”:
+  czerń i złoto, styl przemysłowy: Barlow + Barlow Semi Condensed, narożniki 4 px, bez fontu Mono
+  i pigułek, jedna myśl na ekran, rząd liczb-bohaterów w wyniku. Używaj przy każdym nowym ekranie, podstronie lub komponencie strony
+  Synergy: kalkulator kosztu transportu wewnętrznego (B2), wycena, wynik z liczbami i tabelą,
+  formularz, kroki, landing. Nie używaj do sceny 3D (js/scene.js).
+argument-hint: "[jaki ekran zbudować, np. wynik kalkulatora B2]"
+---
+
+# Synergy UI
+
+Budujesz jedną rodzinę ekranów dla fikcyjnej firmy **Synergy Engineering**, integratora systemów transportu wewnętrznego. Kierunek: **precyzyjny przyrząd w ciemnej scenie, w wersji przemysłowej** (styl B, decyzja Rafała 2026-11-19). Ekran mówi jedną rzecz naraz, wielkim hasłem albo wielką liczbą, na czerni. Złoto wskazuje tylko to, co jest wybrane albo co kliknąć. Litery są wąskie i wysokie jak na tabliczce znamionowej, liczby wyniku stoją w rzędzie jak odczyty na panelu maszyny, a narożniki mają 4 px jak obudowa urządzenia. Etykiety piszesz zwykłym tekstem, bez fontu Mono, wersalików, kropek „·” i strzałek.
+
+**Zadanie:** $ARGUMENTS (jeśli puste, zadanie wynika z rozmowy).
+
+Rozmawiaj z Rafałem po polsku, prostym językiem. Zanim poprosisz go o wybór, pokaż go na przykładzie. Rafał podejmuje decyzje, a Ty je przygotowujesz.
+
+## Zanim zaczniesz
+
+1. Przeczytaj zasady projektu: `CLAUDE.md` w repozytorium i pliki, które wskazuje (szczególnie `rules.md` w Super Brainie, tylko do odczytu).
+2. Przeczytaj [system wizualny](references/visual-system.md) i [komponenty](references/components.md). Do zadania dobierz przepis z [przepisów na ekrany](references/screen-recipes.md).
+3. **Otwórz obrazy wzorcowe** komponentów, których użyjesz (`references/specimens/c01…c16.png`). Nazwa pliku nie zastępuje patrzenia. Obrazy to zrzuty wzornika `references/specimens/wzornik.html`, który działa na prawdziwym `css/synergy-ui.css`; po zmianie stylu odśwież je z wzornika.
+4. Przeczytaj sekcję [Wnioski z poprawek](#wnioski-z-poprawek) na dole tego pliku. Powstała z uwag Rafała i błędów z audytów, więc ma pierwszeństwo przed resztą skilla.
+
+## Ciągłość i zakres
+
+- Nowy ekran to nowy plik. Bez zgody Rafała nie przerabiaj `index.html` i nie ruszaj `js/scene.js` (scena 3D jest poza zakresem).
+- **Kalkulator B2 zastępuje `oszacuj-koszt.html`** (decyzja Rafała 2026-11-19). Ekrany B2: `kalkulator.html` (wejście), `oszacuj-koszt.html` (pytania, 3 kroki), `wynik.html` (wynik). Pięć przycisków na `index.html` prowadzi do `oszacuj-koszt.html`. Od 2026-11-19, za zgodą Rafała, mówią „Policz koszt obecnego transportu →” (w nawigacji „Policz koszt →”); strzałki zostały, bo `index.html` jest w starym stylu. Reszta tekstów `index.html` nadal opisuje pomysł A (koszt linii, około 20 pytań, specyfikacja). Nie zmieniaj ich bez zgody Rafała.
+- **`index.html` jest w starym stylu** (Archivo, JetBrains Mono, kanty 2 px, `css/styles.css`) i quest System Weaver nie wymaga jego przebudowy. Zmiany wyglądu tylko na prośbę Rafała: napis „Zapytamy Cię o” w kartach jest pogrubiony, wyśrodkowany i bez Mono (2026-11-19); logo (nagłówek i stopka, klasy `.brand-mark` / `.brand-sub` w `css/styles.css`) ma te same wartości co `.logo` z `synergy-ui.css` (2026-11-23). Gdy zmieniasz logo, zmień je w obu plikach CSS. Na `index.html` obok logo stoi złoty przycisk zamiast „Menu”, więc ENGINEERING chowa się poniżej 350 px (mieści się od 340 px).
+- Wszystkie nowe ekrany korzystają z **jednego wspólnego arkusza `css/synergy-ui.css`** ([tokeny](assets/tokens.css) + wzorcowy CSS z `components.md`) i ze wspólnego skryptu `js/synergy-ui.js` (menu, pola − / +, przełącznik, przycisk-zaślepka). Logika kroków kalkulatora jest w `js/kalkulator.js`. Nowy ekran rozbudowuje te pliki, zamiast stylować się osobno. Strona nie może odwoływać się do plików w `.claude/`.
+- Prośba o jeden ekran nie upoważnia do przebudowy całego landingu.
+- Decyzje z `visual-system.md` (font, kształty, gęstość, kolory, logo) zmieniasz tylko za zgodą Rafała. Jeśli uważasz, że któraś szkodzi ekranowi, powiedz to i pokaż przykład, ale nie zmieniaj jej sam.
+
+## Gramatyka stylu
+
+1. **Ekran mówi jedną rzecz naraz.** Jedno hasło albo jedna grupa wielkich liczb, na czerni. Reszta jest cicha (bone, ash, grafit).
+2. **Złoto znaczy „wybrane” albo „kliknij”.** Złoto ma tylko cztery role: CTA, stan wybrany i aktywny, aktualny krok, liczba, o którą chodzi w decyzji. Nigdy nie służy jako dekoracja, gradient ani połysk. **Najwyżej jedno złote CTA na ekranie** (licz też nawigację i przypięty pasek). Jedyny wyjątek to linia urwania c16 w ciemnym złocie `--gold-lo` (reguła 9).
+3. **Narożniki 4 px, bez pigułek.** Przyciski, pola, przełącznik, filtry, karty, komunikaty i pasek mają `--r` 4 px; elementy wewnątrz pola lub przełącznika (− / +, aktywny segment) 3 px; odznaka 2 px. Klikalność pokazuje kształt przycisku i kolor, a nie zaokrąglenie.
+4. **Wybór bez skoku treści.** Ramka 1 px `--graphite-2` → 2 px `--gold`, padding −1 px. Wybrana karta mówi też słowem „wybrane”, nie tylko kolorem.
+5. **Wynik to rząd liczb-bohaterów.** Najwyżej 3 liczby `t-num-xl` w rzędzie, rozdzielone cienkimi liniami jak odczyty na panelu, każda z podpisem i odznaką. Złota jest tylko liczba decyzji. Pod nimi tabela rozbicia, obok komunikat „Szacunek niewiążący, to nie jest oferta”.
+6. **Dwa kroje, zero ozdobników.** Hasła, liczby, logo, eyebrow i numery kroków: Barlow Semi Condensed. Reszta: Barlow. Etykiety, odznaki i eyebrow zwykłą pisownią, bez wersalików i rozstrzelonych liter (wersaliki ma tylko logo). Bez „·” jako separatora i bez strzałek w przyciskach: przycisk mówi czasownikiem, co się stanie.
+7. **Formularz i tabela mówią językiem Carbona.** Wysokości 48/40/32, etykieta pola 16/600 bone nad polem, pomoc 13/18 ash, nagłówki tabeli 15/600, komórki 17 z odstępem 16, liczby wyrównane do prawej, cyfry tabelaryczne.
+8. **Czerwień i żółć mają znaczenie.** Czerwień: bezpieczeństwo i błąd walidacji. Żółć: tylko bezpieczeństwo.
+9. **Rytm sekcji: pas i linia urwania (c16).** Gdy ekran ma kilka funkcji (np. liczby wyniku, potem rozbicie kosztu, potem rozmowa), co druga funkcja leży na pasie `--carbon` na całą szerokość okna. Na górnej krawędzi pasa biegnie linia urwania: cienka linia `--gold-lo` z zygzakiem pośrodku, jak na rysunku technicznym. Ekran z jedną funkcją (formularz pytań) nie ma pasa. Karty w pasie mają tło `--void`.
+
+## Wybierz kompozycję według zadania
+
+| Zadanie ekranu | Kompozycja | Komponenty | Wzory do otwarcia |
+|---|---|---|---|
+| Wejście, zaproszenie | Eyebrow, jedno hasło display, jedno zdanie, jedno CTA; reszta po przewinięciu, na pasie c16 | c15, c01, c16, (c13) | c15, c01, c16 |
+| Formularz, pytania kalkulatora | Kroki na górze, jedno pytanie lub grupa pól na krok, jedna kolumna do 640 px, pasek kroku po przewinięciu | c08, c06, c07, c14, (c05, c12) | c08, c06, c07, c14 |
+| Wynik, wycena | 2–3 liczby-bohaterowie z odznakami, zastrzeżenie tuż obok, tabela rozbicia pod spodem na pasie c16, jedno CTA na końcu | c09, c10, c11, c12, c16, (c05) | c09, c10, c11, c12, c16 |
+| Treść, wyjaśnienie | Nagłówek sekcji, krótki tekst, karty treści w siatce, komunikaty | c02, c13, c12, (c11) | c02, c13 |
+
+Na telefonie (≤ 900 px) przekomponuj ekran, zamiast go skalować: jedna kolumna, liczby jedna pod drugą, w tabeli kwoty widoczne bez przewijania (zawija się „Podstawa”), nawigacja to logo + „Menu”. Szczegóły i przypadki brzegowe są w `screen-recipes.md`.
+
+## Zasady treści (obowiązują na każdym ekranie)
+
+- **Firma i wszystkie liczby są fikcyjne.** Każda zmyślona liczba (stawka, koszt, zwrot) ma odznakę „Założenie”, „Szacunek” albo „Liczba przykładowa”.
+- **LLM nie wylicza kosztów sam.** Ekran wyniku pokazuje **stałe liczby przykładowe z odznaką**. Prawdziwy model obliczeń (wzory i jawne założenia) powstanie w questcie Prototype Forge. Nie wymyślaj stawek rynkowych i nie podawaj ich jako faktów.
+- Przy wyniku zawsze stoi zastrzeżenie: **„Szacunek niewiążący, to nie jest oferta.”**
+- O ryzyku maszyn pisz, że jest „zmniejszane do akceptowalnego poziomu”, a nie „eliminowane”. Przy przepisach podawaj źródło i zastrzeżenie, że to nie porada prawna.
+- Nie zmyślaj opinii, logotypów klientów, certyfikatów ani realizacji. Jeśli czegoś brakuje, wstaw wyraźnie oznaczony placeholder.
+- Nie używaj danych pracodawcy Rafała i o nie nie proś.
+- Kwoty po polsku: `412&nbsp;000&nbsp;zł`, `2,8 roku`. Hasło ma 2–5 słów.
+
+## Zbuduj
+
+- Dostarczaj działające kontrolki: prawdziwe `input type="radio"` w kartach wyboru, `input` w polach z działającymi − / +, przyciski z fokusem, kroki z `aria-current="step"`. Jeśli coś jest tylko wizualnym wzorem stanu, oznacz to wyraźnie.
+- Stany, których potrzebuje ekran: fokus, hover, wybrane, błąd, nieaktywne. Błąd mówi, co wpisać.
+- Animacje: tylko przejścia hover i fokus. Bez liczników, paralaksy i animacji wejścia.
+
+## Sprawdź, zanim pokażesz
+
+Nie mów „gotowe”, dopóki ekran nie przejdzie audytu z `screen-recipes.md`:
+
+1. Zrzuty każdego ekranu na **1440 px** i **390 px**, całej długości strony.
+2. Porównanie ze wzorami z `specimens/` i z gramatyką stylu. Każda uwaga ze statusem: OK / poprawione / otwarte.
+3. Lista kontrolna: złoto w czterech rolach (plus linia urwania c16 w `--gold-lo`) i jedno złote CTA; pas c16 na całą szerokość okna, bez przewijania w bok; zaokrąglenia tylko 4 / 3 / 2 px, żadnych pigułek i cieni; bez Mono, wersalików w etykietach, „·” i strzałek; brak przewijania w bok; polskie znaki w długim haśle; stany fokus, wybrane, błąd, nieaktywne; każda liczba z odznaką.
+4. Popraw, zrób audyt jeszcze raz, a potem **dopisz regułę do sekcji „Wnioski z poprawek”**, żeby błąd się nie powtórzył.
+
+## Oddaj
+
+Pokaż Rafałowi ekran (zrzut albo link do lokalnego serwera) i krótko napisz: które elementy trzymają ekran w tej rodzinie, co sprawdziłeś i na jakich szerokościach, listę uwag ze statusami i czego nie sprawdziłeś. Nie twierdź, że coś działa, jeśli widziałeś tylko statyczny zrzut.
+
+Po każdej uwadze Rafała: popraw ekran → sprawdź, czy zmiana pasuje do pozostałych ekranów → zaktualizuj skill (regułę w gramatyce, przepis albo wpis poniżej).
+
+## Wnioski z poprawek
+
+Dopisuj tu reguły z audytów i z uwag Rafała, najnowsze na dole. Format: `N. [RRRR-MM-DD] Reguła. Powód: skąd się wzięła (uwaga Rafała / audyt / pomiar).` Jeśli reguła zmienia coś wyżej w skillu, popraw też tamto miejsce.
+
+1. [2026-11-19] Tekst komunikatu błędu pisz kolorem `--signal-red-text` (#FF8A80), a ramkę pola kolorem `--signal-red`. Powód: pomiar przy pisaniu skilla. `--signal-red` ma na `--carbon` kontrast 3,97 : 1, za mały dla tekstu 12 px (WCAG AA wymaga 4,5 : 1). Jaśniejsza czerwień pochodzi ze wzoru c07 w studium. **Zatwierdzone przez Rafała 2026-11-19.**
+2. [2026-11-19] Na elemencie z klasą `.wrap` ustawiaj tylko `padding-top` i `padding-bottom`. Skrót `padding: 64px 0` kasuje margines boczny strony. Powód: audyt ekranów B2. Hasło i wynik przykleiły się do lewej krawędzi, a na telefonie do samej krawędzi ekranu.
+3. [2026-11-19] Przyciski − / + w polu c07 mają klasę `.stepper`, nie `.step`. Powód: audyt. Sekcje kroków kalkulatora też nazywały się `.step`, więc skrypt kroków potraktował przyciski jak kroki i je schował. Na zrzucie tego nie widać, wyszło dopiero przy przejściu przez kroki.
+4. [2026-11-19] Gdy element ma się pokazywać tylko w jednym stanie (np. „Menu” tylko na telefonie, „wybrane” tylko na zaznaczonej karcie), pisz selektor z rodzicem (`.nav .menu-btn`, `.opt .ov .sel`). Powód: audyt. Klasy bazowe `.chip{display:inline-flex}` i `.opt .ov b{display:block}` wygrały z `display:none`, więc „Menu” było widać na komputerze, a „wybrane” na każdej karcie.
+5. [2026-11-19] Tabela c10 na telefonie: kolumna z kwotą jest widoczna bez przewijania. Zawija się kolumna „Podstawa”, odstępy w komórkach maleją do 12 / 8 px, a przewijanie w ramce zostaje tylko na wypadek, gdy to nie wystarczy. Powód: audyt na 390 px. Przy `min-width: 560px` kwoty, czyli sedno tabeli, chowały się za prawą krawędzią. Poprawione też w `components.md` (c10) i `screen-recipes.md`.
+6. [2026-11-19] Pasek c14 ma `position: fixed`, a nie `sticky`. Pokazuje się tylko wtedy, gdy nagłówek kalkulatora i przyciski kroku są poza ekranem (IntersectionObserver), więc jego złote „Dalej” jest wtedy jedynym złotym CTA. Powód: budowa. Element `sticky` w przepływie strony przesuwałby treść w chwili pojawienia się. Na wąskim ekranie pasek pokazuje samo „Krok 2 z 4” i przycisk.
+7. [2026-11-19] ~~Przy szerokości ≤ 360 px logo ma 15 / 8,75 px.~~ Nieaktualne od stylu B: logo w Barlow Semi Condensed jest węższe, a na 320 px logo 20 / 11,5 px (165 px) i „Menu” (65 px) mieszczą się w 272 px treści. Zasada zostaje: **na 320 px zmierz szerokość logo + „Menu”**. Powód: audyt na 320 px. W stylu Plex logo 18 px i „Menu” były razem szersze niż ekran (329 px przy 320 px).
+8. [2026-11-19] Gdy pytanie kroku jest legendą `fieldset`, odstęp pod nim daje `padding-bottom` legendy, a nie `margin-top` następnego elementu. Powód: audyt. Legenda pływa (`float`), więc margines następnego elementu znikał.
+9. [2026-11-19] **Styl B „przemysłowy” zamiast Plex, Mono i pigułek.** Fonty Barlow + Barlow Semi Condensed, narożniki 4 / 3 / 2 px, etykiety zwykłą pisownią, odznaki neutralne (nie złote), eyebrow jako zwykła fraza, przyciski bez strzałek, bez „·” w etykietach. Powód: uwaga Rafała. Pierwsze ekrany wyglądały „trochę slopowato” i jak strona zrobiona przez Claude: font Mono w wersalikach z rozstrzelonymi literami (także „ENGINEERING” w logo), pigułki, kropki „·”, strzałki. Rafał wybrał wariant B z tablicy trzech wariantów (A: Archivo, B: Barlow, C: Plex bez ozdobników). Zmienia to jego decyzje ze studium (font i kształty); poprawione w całym skillu i we wzorach `specimens/`.
+10. [2026-11-19] Tabela c10 na telefonie ma `min-width: 272px` (treść ekranu 320 px minus dwa marginesy po 24 px). Powód: audyt na 320 px. Przy `min-width: 300px` ramka tabeli przewijała się już na 320 px i kwoty „Rocznie” były ucięte.
+11. [2026-11-19] Nie dawaj małej etykiety nad tytułem w każdej karcie sekcji (np. „Co policzymy” nad „Koszt obecnego transportu”). Powód: przegląd po uwadze Rafała o „slopie”. Trzy jednakowe karty z etykietą nad tytułem to rozpoznawalny wzór strony generowanej przez AI, a tytuł mówił to samo. Etykieta zostaje tylko tam, gdzie niesie nową informację (np. numer warstwy).
+12. [2026-11-23] Gdy zmieniasz tekst przycisku, sprawdź na 320, 360 i 375 px **każdą stronę, na której ten przycisk stoi**, także `index.html` w starym stylu. Długi przycisk na telefonie łamie się na dwie linie (`white-space: normal`), a nie poszerza strony. Powód: audyt po ujednoliceniu logo. „Policz koszt obecnego transportu →” w `index.html` miał `white-space: nowrap` i przesuwał stronę w bok na telefonach 360 i 375 px. Wcześniejszy audyt 320 px obejmował tylko nowe ekrany, więc tego nie złapał.
+13. [2026-11-23] **Pas sekcji i linia urwania (c16).** Co druga funkcja ekranu leży na pasie `--carbon` na całą szerokość okna, a na górnej krawędzi pasa biegnie cienka linia `--gold-lo` z zygzakiem jak linia urwania na rysunku technicznym. Pas budujesz jako sekcję pełnej szerokości z `.wrap` w środku (`<section class="band">`), a nie przez `100vw`: `100vw` liczy też pasek przewijania i przesuwa stronę w bok w Chrome na Windows. Powód: uwaga Rafała. Strona na czerni „ma mało koloru i mało się dzieje”, a sam Rafał zaproponował złotą linię przerwania jak na rysunku technicznym. Wybrał wariant 3 („pasy i linia”) z tablicy trzech wariantów (1: cicha linia w szerokości treści, 2: linia w pełnym złocie przez cały ekran, 3: pasy i linia). Wariant 2 odpadł, bo linia w pełnym złocie konkuruje ze złotym przyciskiem.
+14. [2026-11-23] Każdy odnośnik do własnego pliku CSS i JS ma numer wersji: `css/synergy-ui.css?v=20261123`. **Po każdej zmianie pliku CSS lub JS zmień numer na dzisiejszą datę (RRRRMMDD) we wszystkich stronach, które ten plik wczytują**, także w `index.html` i we wzorniku; druga zmiana tego samego dnia: `20261123b`. Lokalny podgląd uruchamiaj skryptem `assets/serve_nocache.py PORT KATALOG` (jak `python -m http.server`, ale z nagłówkiem `Cache-Control: no-cache`). Powód: uwaga Rafała. Po dodaniu pasa c16 jego przeglądarka pokazała nowy HTML ze starym CSS z pamięci: zygzak stał przy lewej krawędzi, bez linii i bez pasa. Audyt tego nie złapał, bo robi zrzuty z wyłączoną pamięcią przeglądarki. Zwykły `http.server` nie wysyła nagłówka o pamięci, więc przeglądarka trzyma stare pliki nawet kilka godzin.

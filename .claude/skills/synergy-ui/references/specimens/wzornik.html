@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wzornik synergy-ui</title>
+  <!--
+    Wzornik komponentów c01–c16 w stylu B „przemysłowy” (2026-11-19, c16 od 2026-11-23).
+    Używa prawdziwego arkusza projektu, więc otwieraj go przez lokalny serwer
+    uruchomiony w katalogu projektu, np.:
+      python -m http.server 8080
+      http://localhost:8080/.claude/skills/synergy-ui/references/specimens/wzornik.html
+    Obrazy c01…c16.png w tym folderze to zrzuty sekcji tej strony przy szerokości 1440 px.
+    Po zmianie stylu odśwież obrazy: zrzut elementu każdej sekcji (#c01 … #c16).
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../../../css/synergy-ui.css?v=20261123">
+  <style>
+    body{padding:24px 0}
+    .sp{width:1200px;margin:0 auto 24px;padding:32px;background:var(--void);border:1px solid var(--graphite)}
+    .sp-h{font:600 15px/20px var(--sans);color:var(--bone);margin-bottom:20px}
+    .sp-note{font:400 13px/18px var(--sans);color:var(--ash);margin:20px 0 8px}
+    .sp-note:first-child{margin-top:0}
+    .sp-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+    .sp-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+    .sp-type{display:grid;grid-template-columns:170px 1fr;gap:14px 24px;align-items:baseline}
+    .sp-type .sp-note{margin:0}
+    .sp .bar{position:static;width:auto;margin:0}
+    .sp .hero{padding-top:56px;padding-bottom:64px}
+    .sp .opts{max-width:640px}
+  </style>
+</head>
+<body>
+
+<section class="sp" id="c01">
+  <p class="sp-h">c01 Nawigacja górna</p>
+  <div class="nav">
+    <a class="logo" href="#">SYNERGY<small>ENGINEERING</small></a>
+    <nav class="links" aria-label="Wzór"><a href="#">Jak powstaje linia</a><a href="#" aria-current="page">Kalkulator</a><a href="#">Jak liczymy</a></nav>
+  </div>
+  <p class="sp-note">Telefon (≤ 900 px): logo 20 / 11,5 px i przycisk „Menu” (c04)</p>
+  <div class="sp-row" style="justify-content:space-between;max-width:342px;border-bottom:1px solid var(--graphite);padding-bottom:14px">
+    <span class="logo" style="font-size:20px">SYNERGY<small style="font-size:11.5px;margin-left:8px">ENGINEERING</small></span>
+    <button type="button" class="chip">Menu</button>
+  </div>
+</section>
+
+<section class="sp" id="c02">
+  <p class="sp-h">c02 Nagłówki i tekst</p>
+  <div class="sp-type">
+    <p class="sp-note">t-kicker 18 / 24, złoty</p><p class="t-kicker c-gold">Kalkulator kosztu transportu</p>
+    <p class="sp-note">t-display-01 84 / 84</p><p class="t-display-01">Ile kosztuje Cię transport?</p>
+    <p class="sp-note">t-h1 52 / 56</p><p class="t-h1">Jak liczymy</p>
+    <p class="sp-note">t-h2 36 / 42</p><p class="t-h2">Ile kosztuje Cię obecny sposób</p>
+    <p class="sp-note">t-h3 28 / 34</p><p class="t-h3">Jak dziś przewozisz ładunki w&nbsp;zakładzie?</p>
+    <p class="sp-note">t-h4 20 / 28</p><p class="t-h4">Koszt obecnego transportu</p>
+    <p class="sp-note">t-body-lg 20 / 30</p><p class="t-body-lg c-ash">Podaj liczbę osób, zmian i&nbsp;stawki, a&nbsp;zobaczysz roczny koszt.</p>
+    <p class="sp-note">t-body 17 / 26</p><p class="t-body">Najpierw koszt tego, co masz dziś. Dopiero potem kwota, jaką może kosztować system.</p>
+    <p class="sp-note">t-body-sm 15 / 22</p><p class="t-body-sm c-ash">Wybierz sposób, który przeważa. Od niego zależy, jakie koszty policzymy.</p>
+    <p class="sp-note">t-label 15 / 20</p><p class="t-label">Krok 2 z 4</p>
+    <p class="sp-note">t-caption 13 / 18</p><p class="t-caption c-ash">Szacunek niewiążący, to nie jest oferta. Na tej stronie niczego nie wysyłamy.</p>
+    <p class="sp-note">t-num-xl 72 / 72</p><p class="t-num-xl">600&nbsp;000&nbsp;zł</p>
+  </div>
+</section>
+
+<section class="sp" id="c03">
+  <p class="sp-h">c03 Przyciski</p>
+  <p class="sp-note">Główny, drugi, nieaktywny, tekstowy</p>
+  <div class="sp-row">
+    <a class="btn btn-primary" href="#">Policz koszt</a>
+    <a class="btn btn-secondary" href="#">Jak liczymy</a>
+    <button type="button" class="btn btn-primary" disabled>Dalej</button>
+    <a class="btn-text" href="#">Zmień dane</a>
+  </div>
+  <p class="sp-note">Rozmiary 48 · 40 · 32</p>
+  <div class="sp-row">
+    <a class="btn btn-primary" href="#">Pokaż wynik</a>
+    <a class="btn btn-secondary btn-md" href="#">Wstecz</a>
+    <a class="btn btn-secondary btn-sm" href="#">Dalej</a>
+  </div>
+  <p class="sp-note">Fokus z klawiatury: obwódka 2 px gold-hi, odstęp 3 px</p>
+  <div class="sp-row">
+    <!-- stan fokus narysowany na stałe: fokus ustawiony skryptem nie włącza :focus-visible -->
+    <a class="btn btn-primary" href="#" id="f-btn" style="outline:2px solid var(--gold-hi);outline-offset:3px">Umów rozmowę z&nbsp;inżynierem</a>
+  </div>
+</section>
+
+<section class="sp" id="c04">
+  <p class="sp-h">c04 Filtr</p>
+  <div class="sp-row">
+    <button type="button" class="chip" aria-pressed="false">Wózki widłowe</button>
+    <button type="button" class="chip" aria-pressed="true">2 zmiany</button>
+    <button type="button" class="chip" aria-expanded="false">Menu</button>
+  </div>
+  <p class="sp-note">Domyślny · aktywny (ramka gold, tekst gold-hi) · przycisk „Menu” na telefonie</p>
+</section>
+
+<section class="sp" id="c05">
+  <p class="sp-h">c05 Przełącznik segmentowy</p>
+  <div class="sp-row">
+    <span class="t-label c-ash" id="z-l">Zwrot w</span>
+    <div class="seg" role="radiogroup" aria-labelledby="z-l">
+      <label><input type="radio" name="z" value="1">1&nbsp;rok</label>
+      <label><input type="radio" name="z" value="2" checked>2&nbsp;lata</label>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="Okres" style="margin-left:32px">
+      <label><input type="radio" name="o" value="r" checked>Rocznie</label>
+      <label><input type="radio" name="o" value="m">Miesięcznie</label>
+      <label><input type="radio" name="o" value="t">Tygodniowo</label>
+    </div>
+  </div>
+  <p class="sp-note">Aktywny segment: tło void, ramka gold-lo, tekst gold-hi</p>
+</section>
+
+<section class="sp" id="c06">
+  <p class="sp-h">c06 Karty wyboru</p>
+  <div class="opts">
+    <label class="opt">
+      <input type="radio" name="t" value="1" checked>
+      <span><span class="ot">Wózki widłowe</span><span class="od">Operator jeździ wózkiem z&nbsp;napędem.</span></span>
+      <span class="ov"><b class="sel">wybrane</b>ludzie, wózki, energia</span>
+    </label>
+    <label class="opt">
+      <input type="radio" name="t" value="2">
+      <span><span class="ot">Wózki paletowe</span><span class="od">Ręczne albo elektryczne, operator idzie obok.</span></span>
+      <span class="ov"><b class="sel">wybrane</b>ludzie, wózki</span>
+    </label>
+    <label class="opt">
+      <input type="radio" name="t" value="3" disabled>
+      <span><span class="ot">Częściowo zautomatyzowany</span><span class="od">Tego kalkulator nie policzy, omówimy to na rozmowie.</span></span>
+      <span class="ov"><b>—</b></span>
+    </label>
+  </div>
+  <p class="sp-note">Wybrana (2 px gold, słowo „wybrane”) · domyślna · nieaktywna (45 %)</p>
+</section>
+
+<section class="sp" id="c07">
+  <p class="sp-h">c07 Pole liczbowe z&nbsp;jednostką</p>
+  <div class="sp-cols">
+    <div class="field">
+      <label for="p1">Osoby przy transporcie</label>
+      <div class="inp"><input id="p1" type="text" inputmode="numeric" value="3"><span class="u">os.</span><button type="button" class="stepper" aria-label="Mniej">−</button><button type="button" class="stepper" aria-label="Więcej">+</button></div>
+      <p class="help">Wartość przykładowa, zmień na swoją.</p>
+    </div>
+    <div class="field">
+      <label for="f-inp">Koszt godziny pracy</label>
+      <div class="inp"><input id="f-inp" type="text" inputmode="decimal" value="42,50"><span class="u">zł/h</span><button type="button" class="stepper" aria-label="Mniej">−</button><button type="button" class="stepper" aria-label="Więcej">+</button></div>
+      <p class="help">Fokus: ramka 2 px gold.</p>
+    </div>
+    <div class="field">
+      <label for="p3">Dni pracy w&nbsp;roku</label>
+      <div class="inp"><input id="p3" type="text" inputmode="numeric" value="400" aria-invalid="true"><span class="u">dni</span><button type="button" class="stepper" aria-label="Mniej">−</button><button type="button" class="stepper" aria-label="Więcej">+</button></div>
+      <p class="help err">Rok ma najwyżej 366 dni. Wpisz liczbę od 1 do 366.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sp" id="c08">
+  <p class="sp-h">c08 Kroki</p>
+  <ol class="steps">
+    <li class="done"><span class="n">01</span><span class="l">Transport</span></li>
+    <li aria-current="step"><span class="n">02</span><span class="l">Ludzie i&nbsp;zmiany</span></li>
+    <li><span class="n">03</span><span class="l">Stawki</span></li>
+    <li><span class="n">04</span><span class="l">Wynik</span></li>
+  </ol>
+  <p class="sp-note">Ukończony (bone) · aktualny (gold) · przyszły (ash). Niżej: krok z&nbsp;błędem (red)</p>
+  <ol class="steps">
+    <li class="done"><span class="n">01</span><span class="l">Transport</span></li>
+    <li class="err" aria-current="step"><span class="n">02</span><span class="l">Ludzie i&nbsp;zmiany</span></li>
+    <li><span class="n">03</span><span class="l">Stawki</span></li>
+    <li><span class="n">04</span><span class="l">Wynik</span></li>
+  </ol>
+</section>
+
+<section class="sp" id="c09">
+  <p class="sp-h">c09 Wynik: liczby-bohaterowie</p>
+  <div class="res">
+    <div><p class="num">600&nbsp;000&nbsp;zł</p><p class="cap">rocznie kosztuje Cię dziś transport wewnętrzny</p><span class="tag">Liczba przykładowa</span></div>
+    <div><p class="num">450&nbsp;000&nbsp;zł</p><p class="cap">możliwa oszczędność rocznie po automatyzacji</p><span class="tag">Założenie: 75&nbsp;% kosztu</span></div>
+    <div><p class="num decision">900&nbsp;000&nbsp;zł</p><p class="cap">budżet systemu, który zwróci się w&nbsp;2&nbsp;lata</p><span class="tag">Szacunek</span></div>
+  </div>
+  <p class="sp-note">Złota tylko liczba decyzji. Liczby przykładowe.</p>
+</section>
+
+<section class="sp" id="c10">
+  <p class="sp-h">c10 Tabela rozbicia kosztu</p>
+  <div class="breakdown-head"><h2 class="t-h4">Skąd 600&nbsp;000&nbsp;zł rocznie</h2><span class="tag">Liczby przykładowe</span></div>
+  <div class="tbl-wrap">
+    <table class="cost">
+      <thead><tr><th scope="col">Składnik</th><th scope="col">Podstawa</th><th scope="col" class="n">Rocznie</th></tr></thead>
+      <tbody>
+        <tr><td>Praca przy transporcie</td><td>3 osoby × 2 zmiany × 8&nbsp;h × 250&nbsp;dni × 42&nbsp;zł/h</td><td class="n">504&nbsp;000&nbsp;zł</td></tr>
+        <tr><td>Wózki: leasing i&nbsp;serwis</td><td>3 wózki × 24&nbsp;000&nbsp;zł</td><td class="n">72&nbsp;000&nbsp;zł</td></tr>
+        <tr><td>Energia</td><td>założenie: 3&nbsp;000&nbsp;zł na wózek</td><td class="n">9&nbsp;000&nbsp;zł</td></tr>
+        <tr><td>Szkody i&nbsp;przestoje</td><td>założenie: 15&nbsp;000&nbsp;zł rocznie</td><td class="n">15&nbsp;000&nbsp;zł</td></tr>
+        <tr class="tot"><td>Razem</td><td></td><td class="n">600&nbsp;000&nbsp;zł</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sp" id="c11">
+  <p class="sp-h">c11 Odznaki</p>
+  <div class="sp-row">
+    <span class="tag">Liczba przykładowa</span>
+    <span class="tag">Założenie: 75&nbsp;% kosztu</span>
+    <span class="tag">Szacunek</span>
+    <span class="tag safety">Strefa ochronna</span>
+  </div>
+  <p class="sp-note">Neutralne, zwykłą pisownią, nieklikalne. Żółta tylko przy bezpieczeństwie.</p>
+</section>
+
+<section class="sp" id="c12">
+  <p class="sp-h">c12 Komunikat i&nbsp;zastrzeżenie</p>
+  <div style="display:grid;gap:12px">
+    <div class="callout"><span class="ic" aria-hidden="true">i</span><p><b>Szacunek niewiążący, to nie jest oferta.</b> <span>To wynik dla danych przykładowych. Cenę systemu ustalamy po rozmowie z&nbsp;inżynierem.</span></p></div>
+    <div class="callout safety"><span class="ic" aria-hidden="true">!</span><p><b>Strefa pracy robota.</b> <span>Ryzyko zmniejszamy do akceptowalnego poziomu, np. wygrodzeniem i&nbsp;skanerem bezpieczeństwa.</span></p></div>
+    <div class="callout error"><span class="ic" aria-hidden="true">!</span><p><b>Popraw dwa pola.</b> <span>Komunikat przy każdym polu mówi, co wpisać.</span></p></div>
+  </div>
+</section>
+
+<section class="sp" id="c13">
+  <p class="sp-h">c13 Karta treści i&nbsp;karta-scena</p>
+  <div class="sp-cols" style="grid-template-columns:1fr 1fr">
+    <article class="card"><h3 class="t-h4">Koszt obecnego transportu</h3><p class="t-body-sm c-ash">Pracę ludzi, którzy wożą ładunki, wózki, energię oraz szkody i&nbsp;przestoje. Rocznie, w&nbsp;złotych.</p></article>
+    <div class="media"><p class="t-body-sm c-ash">Karta-scena: miejsce na obraz albo scenę 3D</p></div>
+  </div>
+</section>
+
+<section class="sp" id="c14">
+  <p class="sp-h">c14 Przypięty pasek</p>
+  <div class="bar"><p><span class="name">Kalkulator kosztu transportu</span><span class="t-label">Krok 2 z 4</span></p><button type="button" class="btn btn-primary btn-sm">Dalej</button></div>
+  <p class="sp-note">Pojawia się po przewinięciu, gdy nagłówek i&nbsp;przyciski kroku są poza ekranem. Tło przezroczyste z&nbsp;rozmyciem.</p>
+</section>
+
+<section class="sp" id="c15">
+  <p class="sp-h">c15 Ekran „jedna myśl”</p>
+  <div class="hero">
+    <p class="t-kicker c-gold">Kalkulator kosztu transportu</p>
+    <h1 class="t-display-01">Ile kosztuje Cię transport wewnętrzny?</h1>
+    <p class="t-body-lg c-ash lead">Podaj liczbę osób, zmian i&nbsp;stawki, a&nbsp;zobaczysz roczny koszt i&nbsp;budżet systemu, który zwróci się w&nbsp;1–2&nbsp;lata.</p>
+    <div class="actions"><a class="btn btn-primary" href="#">Policz koszt</a><a class="btn btn-secondary" href="#">Jak liczymy</a></div>
+  </div>
+</section>
+
+<section class="sp" id="c16">
+  <p class="sp-h">c16 Pas sekcji i&nbsp;linia urwania</p>
+  <p class="sp-note" style="margin-bottom:56px">Koniec poprzedniej funkcji na czerni (void).</p>
+  <div class="band" style="margin:0 -32px;padding:56px 32px 48px">
+    <div class="brk" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 18 20" focusable="false"><polyline points="0,10 6,2 12,18 18,10" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></div>
+    <h2 class="t-h1" style="margin-bottom:24px">Jak liczymy</h2>
+    <div class="sp-cols" style="grid-template-columns:1fr 1fr">
+      <article class="card"><h3 class="t-h4">Koszt obecnego transportu</h3><p class="t-body-sm c-ash">Pracę ludzi, którzy wożą ładunki, wózki, energię oraz szkody i&nbsp;przestoje. Rocznie, w&nbsp;złotych.</p></article>
+      <article class="card"><h3 class="t-h4">To nie jest oferta</h3><p class="t-body-sm c-ash">Wynik to szacunek niewiążący. Cenę systemu ustalamy dopiero po rozmowie z&nbsp;naszymi inżynierami.</p></article>
+    </div>
+  </div>
+  <p class="sp-note">Pas: cała szerokość okna, tło carbon, co druga funkcja ekranu. Na górnej krawędzi linia 1&nbsp;px w&nbsp;ciemnym złocie (gold-lo) z&nbsp;zygzakiem pośrodku, jak linia urwania na rysunku technicznym. Karty w&nbsp;pasie mają tło void.</p>
+</section>
+
+</body>
+</html>

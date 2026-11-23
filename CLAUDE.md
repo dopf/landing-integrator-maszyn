@@ -13,6 +13,7 @@ W tym folderze jest tylko kod landing page'a. Wiedza o projekcie jest w Super Br
 
 - **Nie zapisuj i nie edytuj niczego w `super-brain-main`.** Jeśli coś tam wymaga zmiany, powiedz o tym Rafałowi.
 - Wszystkie pliki strony twórz w tym folderze.
+- Nowe ekrany buduj skillem `synergy-ui` (`.claude/skills/synergy-ui/`). Stary `DESIGN.md` opisuje `index.html` i scenę 3D, a nota na jego górze mówi, co z niego nadal obowiązuje.
 - Firma jest fikcyjna. Nie zmyślaj opinii, logotypów klientów, liczb, certyfikatów ani realizacji. Jeśli brakuje dowodu, powiedz to wprost albo wstaw wyraźnie oznaczony placeholder.
 - Korzyści na stronie to obietnica, którą dopiero trzeba sprawdzić, a nie potwierdzony fakt.
 - Jeśli skill landingowy pyta o coś, co już jest w plikach powyżej, zaproponuj odpowiedź z tych plików, zamiast pytać od zera.

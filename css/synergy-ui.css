@@ -1,0 +1,386 @@
+/* ==========================================================================
+   synergy-ui · wspólny arkusz nowych ekranów Synergy Engineering
+   Kierunek: „precyzyjny przyrząd w ciemnej scenie”, styl B „przemysłowy”
+   (decyzja Rafała 2026-11-19): Barlow + Barlow Semi Condensed, narożniki 4 px.
+   Bez fontu Mono, pigułek, kropek „·” w etykietach i strzałek w przyciskach.
+   Tokeny skopiowane z .claude/skills/synergy-ui/assets/tokens.css, komponenty
+   z references/components.md. Strona nie odwołuje się do folderu .claude/.
+   Stary css/styles.css (Archivo, kanty 2 px) zostaje tylko dla index.html.
+   ========================================================================== */
+
+:root{
+  /* kolor: obecny landing, wartości zmierzone */
+  --void:#0A0A0B;       /* tło strony */
+  --carbon:#121214;     /* powierzchnia kart, pól, tabel */
+  --graphite:#232327;   /* linie podziału, ramka karty treści */
+  --graphite-2:#34343A; /* ramka pól, kart wyboru, przycisku drugiego i odznaki */
+  --ash:#8A8780;        /* tekst drugorzędny, jednostki, odznaki */
+  --bone:#EDE8DD;       /* tekst główny, etykiety pól */
+  --gold:#C9A45C;       /* akcja główna, stan wybrany/aktywny, aktualny krok, liczba decyzji */
+  --gold-hi:#E2C17E;    /* hover CTA, tekst aktywnego segmentu, obwódka fokusu, suma w tabeli */
+  --gold-lo:#7E6532;    /* ramka aktywnego segmentu, linia nad sumą */
+  --ink:#16130E;        /* tekst na złotym przycisku */
+  --signal-red:#D7362B; /* bezpieczeństwo + błąd walidacji (ramka pola, ikona) */
+  --signal-yellow:#E8B720; /* tylko bezpieczeństwo */
+  --signal-red-text:#FF8A80; /* tekst komunikatu błędu (8,2:1 na carbon), decyzja Rafała 2026-11-19 */
+
+  /* typografia */
+  --sans:"Barlow",system-ui,sans-serif;                       /* tekst i elementy sterujące */
+  --cond:"Barlow Semi Condensed","Barlow",system-ui,sans-serif; /* hasła, liczby, logo, eyebrow, numery kroków */
+
+  /* kształty i wymiary */
+  --r:4px;      /* przyciski, pola, przełącznik, karty, komunikaty, pasek */
+  --r-in:3px;   /* element wewnątrz pola lub przełącznika: − / +, aktywny segment */
+  --r-tag:2px;  /* odznaka */
+  --h-sm:32px; --h-md:40px; --h-lg:48px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px; --sp-9:96px; --sp-10:128px;
+
+  /* przypięty pasek (c14) */
+  --glass:rgba(18,18,20,.8);
+  --glass-blur:20px;
+
+  /* rama strony */
+  --content:1200px;
+  --gutter:64px;
+}
+@media (max-width:900px){ :root{ --gutter:24px; } }
+
+/* --------------------------------------------------------------------------
+   Klasy typografii (rozmiar / interlinia w px). Telefon ≤ 900 px niżej.
+   Hasła i liczby: Barlow Semi Condensed. Tekst i etykiety: Barlow.
+   Wszystkie etykiety zwykłą pisownią, bez wersalików i rozstrzelonych liter.
+   -------------------------------------------------------------------------- */
+.t-display-01{font:600 84px/84px var(--cond);letter-spacing:-0.005em}
+.t-display-02{font:600 68px/70px var(--cond);letter-spacing:-0.005em}
+.t-h1{font:600 52px/56px var(--cond)}
+.t-h2{font:600 36px/42px var(--cond)}
+.t-h3{font:600 28px/34px var(--cond)}
+.t-h4{font:600 20px/28px var(--sans)}
+.t-h5{font:600 17px/24px var(--sans)}
+.t-h6{font:600 15px/20px var(--sans)}
+.t-body-lg{font:400 20px/30px var(--sans)}
+.t-body{font:400 17px/26px var(--sans)}
+.t-body-sm{font:400 15px/22px var(--sans)}
+.t-caption{font:400 13px/18px var(--sans)}
+.t-num-xl{font:600 72px/72px var(--cond);font-variant-numeric:tabular-nums}
+.t-num-md{font:600 30px/34px var(--cond);font-variant-numeric:tabular-nums}
+.t-kicker{font:600 18px/24px var(--cond);letter-spacing:.01em}  /* eyebrow nad hasłem */
+.t-label{font:600 15px/20px var(--sans)}                         /* etykieta, nazwa grupy, „Krok 2 z 4” */
+
+@media (max-width:900px){
+  .t-display-01{font-size:48px;line-height:50px}
+  .t-display-02{font-size:42px;line-height:44px}
+  .t-h1{font-size:36px;line-height:40px}
+  .t-h2{font-size:30px;line-height:36px}
+  .t-h3{font-size:24px;line-height:30px}
+  .t-num-xl{font-size:52px;line-height:54px}
+}
+
+.c-bone{color:var(--bone)}
+.c-ash{color:var(--ash)}
+.c-gold{color:var(--gold)}       /* tylko 4 role: CTA, wybrane/aktywne, aktualny krok, liczba decyzji (+ eyebrow c15) */
+.c-gold-hi{color:var(--gold-hi)}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* --------------------------------------------------------------------------
+   Podstawa
+   -------------------------------------------------------------------------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--void);color:var(--bone);font:400 17px/26px var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,h4,h5,p,ol,ul,figure,fieldset,legend{margin:0;padding:0}
+fieldset{border:0;min-width:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Na elemencie z .wrap ustawiaj tylko padding-top/bottom: skrót „padding” kasuje margines boczny strony. */
+.wrap{max-width:calc(var(--content) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter)}
+
+.skip{position:absolute;left:16px;top:-64px;z-index:50;padding:10px 16px;border-radius:var(--r);background:var(--gold);color:var(--ink);font:600 15px/20px var(--sans);text-decoration:none}
+.skip:focus{top:12px;outline:2px solid var(--gold-hi);outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} html{scroll-behavior:auto} }
+
+/* --------------------------------------------------------------------------
+   c01 Nawigacja górna
+   Na ekranach kalkulatora w nawigacji nie ma złotego CTA: złote CTA ma sam ekran.
+   Logo: SYNERGY 24 px + ENGINEERING 14 px (proporcja 24 : 14), oba Barlow Semi Condensed.
+   -------------------------------------------------------------------------- */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px;border-bottom:1px solid var(--graphite)}
+.nav .links{display:flex;align-items:center;gap:24px}
+.nav .links a{color:var(--ash);font:500 15px/20px var(--sans);text-decoration:none;transition:color .15s}
+.nav .links a:hover,.nav .links a[aria-current]{color:var(--bone)}
+.nav a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:var(--r)}
+.logo{display:inline-flex;align-items:baseline;white-space:nowrap;font:700 24px/1 var(--cond);letter-spacing:.02em;color:var(--bone);text-decoration:none}
+.logo small{font:500 14px/1 var(--cond);letter-spacing:.14em;color:var(--gold);margin-left:10px}
+.nav .menu-btn{display:none}
+.menu-panel{display:none}
+@media (max-width:900px){
+  .nav .links{display:none}
+  .nav .menu-btn{display:inline-flex}
+  .logo{font-size:20px}
+  .logo small{font-size:11.5px;margin-left:8px}   /* proporcja 24 : 14 zostaje */
+  .menu-panel{display:block}
+}
+.menu-panel ul{list-style:none;margin:0;padding:4px 0 12px;border-bottom:1px solid var(--graphite)}
+.menu-panel a{display:block;padding:12px 0;font:500 18px/24px var(--sans);color:var(--ash);text-decoration:none}
+.menu-panel a[aria-current]{color:var(--bone)}
+.menu-panel a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:var(--r)}
+
+/* --------------------------------------------------------------------------
+   c03 Przyciski. Bez strzałek: przycisk mówi czasownikiem, co się stanie.
+   -------------------------------------------------------------------------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;height:var(--h-lg);padding:0 24px;border-radius:var(--r);font:600 17px/1 var(--sans);border:1px solid transparent;cursor:pointer;text-decoration:none;transition:background-color .15s,border-color .15s,color .15s}
+.btn-primary{background:var(--gold);color:var(--ink)}
+.btn-primary:hover{background:var(--gold-hi)}
+.btn-secondary{background:transparent;color:var(--bone);border-color:var(--graphite-2)}
+.btn-secondary:hover{border-color:var(--ash)}
+.btn:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.btn:disabled,.btn[aria-disabled="true"]{background:var(--graphite);color:#5C5A55;border-color:transparent;cursor:not-allowed}
+.btn-md{height:var(--h-md);padding:0 18px;font-size:16px}
+.btn-sm{height:var(--h-sm);padding:0 14px;font-size:15px}
+.btn-text{color:var(--gold);text-decoration:underline;text-decoration-color:var(--gold-lo);text-underline-offset:4px}
+
+/* --------------------------------------------------------------------------
+   c04 Filtr (tu też przycisk „Menu” na telefonie)
+   -------------------------------------------------------------------------- */
+.chip{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:var(--r);border:1px solid var(--graphite-2);color:var(--bone);font:500 15px/20px var(--sans);background:transparent;cursor:pointer;transition:border-color .15s,color .15s}
+.chip:hover{border-color:var(--ash)}
+.chip[aria-pressed="true"],.chip[aria-expanded="true"]{border-color:var(--gold);color:var(--gold-hi)}
+.chip:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+
+/* --------------------------------------------------------------------------
+   c05 Przełącznik segmentowy (prawdziwe radio w środku).
+   Aktywny segment: ramka --gold-lo zamiast cienia (bez box-shadow w całym systemie).
+   -------------------------------------------------------------------------- */
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:var(--r);background:var(--carbon);border:1px solid var(--graphite-2);height:44px}
+.seg label{position:relative;display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:var(--r-in);border:1px solid transparent;font:500 15px/1 var(--sans);color:var(--ash);cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s,border-color .15s}
+.seg label:hover{color:var(--bone)}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--void);color:var(--gold-hi);border-color:var(--gold-lo)}
+.seg label:has(input:focus-visible){outline:2px solid var(--gold-hi);outline-offset:2px}
+
+/* --------------------------------------------------------------------------
+   c06 Karta wyboru (radio). Wybór bez skoku treści: 1 px → 2 px, padding 15 → 14.
+   -------------------------------------------------------------------------- */
+.opts{display:grid;gap:12px}
+.opt{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:15px;border-radius:var(--r);border:1px solid var(--graphite-2);background:var(--carbon);cursor:pointer;transition:border-color .15s}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.opt:hover{border-color:var(--ash)}
+.opt:has(input:checked){border:2px solid var(--gold);padding:14px}
+.opt:has(input:focus-visible){outline:2px solid var(--gold-hi);outline-offset:3px}
+.opt:has(input:disabled){opacity:.45;cursor:not-allowed}
+.opt:has(input:disabled):hover{border-color:var(--graphite-2)}
+.opt .ot{display:block;font:600 18px/24px var(--sans);color:var(--bone)}
+.opt .od{display:block;font:400 15px/22px var(--sans);color:var(--ash);margin-top:2px}
+.opt .ov{flex:none;text-align:right;font:400 15px/22px var(--sans);color:var(--ash);white-space:nowrap}
+.opt .ov b{display:block;color:var(--bone);font:600 16px/22px var(--sans)}
+.opt .ov .sel{display:none}                         /* „wybrane” tylko na zaznaczonej karcie */
+.opt:has(input:checked) .ov .sel{display:block}
+@media (max-width:600px){
+  .opt{flex-direction:column;gap:6px}
+  .opt .ov{text-align:left;white-space:normal}
+}
+
+/* --------------------------------------------------------------------------
+   c07 Pole liczbowe z jednostką. Przyciski − / + mają klasę .stepper, nie .step:
+   „step” to w kalkulatorze nazwa kroku formularza i obie klasy się myliły.
+   -------------------------------------------------------------------------- */
+.field{display:flex;flex-direction:column;gap:8px;max-width:340px}
+.field label,.field .lbl{font:600 16px/22px var(--sans);color:var(--bone)}
+.inp{display:flex;align-items:center;height:var(--h-lg);border-radius:var(--r);background:var(--carbon);border:1px solid var(--graphite-2);padding:0 5px 0 16px;gap:8px;transition:border-color .15s}
+.inp input{flex:1;min-width:0;height:100%;background:transparent;border:0;color:var(--bone);font:500 18px/1 var(--sans);font-variant-numeric:tabular-nums;outline:none}
+.inp .u{font:400 15px/1 var(--sans);color:var(--ash);white-space:nowrap}
+.inp .stepper{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:var(--r-in);background:var(--void);color:var(--bone);font:500 20px/1 var(--sans);border:1px solid var(--graphite-2);cursor:pointer;transition:border-color .15s}
+.inp .stepper:hover{border-color:var(--ash)}
+.inp .stepper:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+.inp:focus-within{border:2px solid var(--gold);padding-left:15px;padding-right:4px}
+.inp.is-error,.inp:has(input[aria-invalid="true"]){border:2px solid var(--signal-red);padding-left:15px;padding-right:4px}
+.inp:has(input:disabled){opacity:.45}
+.help{font:400 13px/18px var(--sans);color:var(--ash)}
+.help.err{color:var(--signal-red-text);font-weight:500}
+.fields{display:grid;gap:28px}
+@media (max-width:600px){ .field{max-width:none} }
+
+/* --------------------------------------------------------------------------
+   c08 Kroki. Telefon: same linie + „Krok 2 z 4” nad nimi.
+   -------------------------------------------------------------------------- */
+.steps{display:flex;list-style:none;margin:0;padding:0;border-top:1px solid var(--graphite-2)}
+.steps li{flex:1;padding:12px 12px 0 0;border-top:2px solid transparent;margin-top:-1px}
+.steps li.done{border-top-color:var(--bone)}
+.steps li[aria-current="step"]{border-top-color:var(--gold)}
+.steps li.err{border-top-color:var(--signal-red)}
+.steps .n{display:block;font:600 15px/20px var(--cond);color:var(--ash);font-variant-numeric:tabular-nums}
+.steps li[aria-current="step"] .n{color:var(--gold)}
+.steps .l{display:block;font:500 15px/20px var(--sans);color:var(--ash);margin-top:2px}
+.steps li[aria-current="step"] .l,.steps li.done .l{color:var(--bone)}
+.steps-sum{display:none}
+@media (max-width:600px){
+  .steps-sum{display:flex;gap:10px;align-items:baseline;margin-bottom:10px}
+  .steps-sum .t-label{color:var(--ash)}
+  .steps-sum .now{font:500 15px/20px var(--sans);color:var(--bone)}
+  .steps li{padding:0;margin-right:4px}
+  .steps li:last-child{margin-right:0}
+  .steps .n,.steps .l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+
+/* --------------------------------------------------------------------------
+   c09 Wynik: liczby-bohaterowie w rzędzie jak odczyty na panelu maszyny,
+   rozdzielone cienkimi liniami.
+   -------------------------------------------------------------------------- */
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--graphite);border-bottom:1px solid var(--graphite)}
+.res > div{padding:32px 32px 32px 0}
+.res > div + div{padding-left:32px;border-left:1px solid var(--graphite)}
+.res .num{font:600 72px/72px var(--cond);font-variant-numeric:tabular-nums;color:var(--bone);white-space:nowrap}
+.res .num.decision{color:var(--gold)}            /* tylko jedna liczba: ta, o którą chodzi w decyzji */
+.res .cap{font:400 15px/22px var(--sans);color:var(--ash);margin-top:10px}
+.res .tag{margin-top:12px}
+@media (max-width:1100px) and (min-width:901px){ .res .num{font-size:60px;line-height:62px} }
+@media (max-width:900px){
+  .res{grid-template-columns:1fr}
+  .res > div,.res > div + div{padding:24px 0;border-left:0}
+  .res > div + div{border-top:1px solid var(--graphite)}
+  .res .num{font-size:52px;line-height:54px}
+}
+
+/* --------------------------------------------------------------------------
+   c10 Tabela rozbicia kosztu
+   -------------------------------------------------------------------------- */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}   /* przewija się tabela, nie strona */
+.tbl-wrap:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:var(--r)}
+table.cost{width:100%;min-width:560px;border-collapse:collapse;font:400 17px/24px var(--sans);color:var(--bone)}
+table.cost th{font:600 15px/20px var(--sans);color:var(--ash);text-align:left;padding:12px 16px;border-bottom:1px solid var(--graphite-2)}
+table.cost td{padding:16px;border-bottom:1px solid var(--graphite)}
+table.cost td:nth-child(2){color:var(--ash)}                 /* kolumna „Podstawa” */
+table.cost .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.cost tr.tot td{border-bottom:0;font-weight:600;color:var(--gold-hi);border-top:1px solid var(--gold-lo)}
+/* Telefon: kolumna z kwotą zawsze widoczna. Zawija się „Podstawa”. min-width 272 px = treść ekranu 320 px
+   (320 − 2 × 24), więc tabela przewija się w ramce dopiero na ekranie węższym niż 320 px. */
+@media (max-width:600px){
+  table.cost{min-width:272px;font-size:16px}
+  table.cost th,table.cost td{padding:12px 8px}
+  table.cost th:first-child,table.cost td:first-child{padding-left:0}
+  table.cost th:last-child,table.cost td:last-child{padding-right:0}
+  table.cost td:nth-child(2){font-size:15px;line-height:22px}
+}
+
+/* --------------------------------------------------------------------------
+   c11 Odznaki: mała prostokątna etykieta, zwykłą pisownią, bez złota
+   (złoto zostaje dla czterech ról). Nieklikalna: bez kursora i hovera.
+   -------------------------------------------------------------------------- */
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--r-tag);font:500 13px/1 var(--sans);border:1px solid var(--graphite-2);color:var(--ash);white-space:nowrap}
+.tag.safety{border-color:var(--signal-yellow);color:var(--signal-yellow)}
+
+/* --------------------------------------------------------------------------
+   c12 Komunikat i zastrzeżenie (nie zamyka się). Ikona w kwadracie jak znak informacyjny.
+   -------------------------------------------------------------------------- */
+.callout{display:flex;gap:14px;align-items:flex-start;border-radius:var(--r);background:var(--carbon);border:1px solid var(--graphite-2);padding:16px 18px;font:400 17px/26px var(--sans)}
+.callout .ic{flex:none;width:22px;height:22px;margin-top:2px;border-radius:var(--r-in);border:1.5px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:700 14px/1 var(--cond)}
+.callout.safety .ic{border-color:var(--signal-yellow);color:var(--signal-yellow)}
+.callout.error .ic{border-color:var(--signal-red);color:var(--signal-red)}
+.callout b{color:var(--bone);font-weight:600}
+.callout span{color:var(--ash)}
+
+/* --------------------------------------------------------------------------
+   c13 Karta treści i karta-scena
+   -------------------------------------------------------------------------- */
+.card{border-radius:var(--r);background:var(--carbon);border:1px solid var(--graphite);padding:24px}
+.media{border-radius:var(--r);background:radial-gradient(120% 90% at 70% 30%,#1D1D21 0,#0E0E10 60%);min-height:220px;display:flex;align-items:flex-end;padding:28px;border:1px solid var(--graphite)}
+
+/* --------------------------------------------------------------------------
+   c14 Przypięty pasek. position: fixed, a nie sticky: pasek pojawia się dopiero
+   po przewinięciu, a sticky w przepływie przesuwałby wtedy treść o swoją wysokość.
+   -------------------------------------------------------------------------- */
+.bar{position:fixed;top:12px;left:0;right:0;z-index:10;margin:0 auto;width:min(var(--content),calc(100% - 2 * var(--gutter)));display:flex;align-items:center;justify-content:space-between;gap:16px;height:52px;padding:0 8px 0 20px;border-radius:var(--r);background:var(--glass);-webkit-backdrop-filter:blur(var(--glass-blur));backdrop-filter:blur(var(--glass-blur));border:1px solid var(--graphite)}
+.bar .name{font:600 18px/1 var(--cond);white-space:nowrap}
+.bar .t-label{color:var(--ash);margin-left:12px;white-space:nowrap}
+@media (max-width:600px){ .bar .name{display:none} .bar .t-label{margin-left:0} }
+
+/* --------------------------------------------------------------------------
+   c15 Ekran „jedna myśl”
+   -------------------------------------------------------------------------- */
+.hero{padding-top:128px;padding-bottom:128px}
+.hero .t-kicker{margin-bottom:16px}
+.hero h1{max-width:11em;margin-bottom:20px}
+.hero .lead{max-width:34em;margin-bottom:32px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+@media (max-width:900px){ .hero{padding-top:64px;padding-bottom:96px} }
+
+/* --------------------------------------------------------------------------
+   Sekcje treści
+   -------------------------------------------------------------------------- */
+.section{padding:96px 0;border-top:1px solid var(--graphite)}
+.section-head{max-width:40em;margin-bottom:40px}
+.section-head .t-body{margin-top:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card .t-label{display:block;margin-bottom:10px;color:var(--ash)}
+.card h3{margin-bottom:8px}
+@media (max-width:900px){ .section{padding:64px 0} .grid-3{grid-template-columns:1fr;gap:16px} }
+
+/* --------------------------------------------------------------------------
+   c16 Pas sekcji i linia urwania (decyzja Rafała 2026-11-23, wariant 3 z tablicy)
+   Pas: sekcja na całą szerokość okna, tło carbon, treść w .wrap w środku. Co druga funkcja ekranu.
+   Linia urwania: cienka linia --gold-lo z zygzakiem jak na rysunku technicznym, na górnej krawędzi pasa.
+   Pas to zwykły element pełnej szerokości, nie 100vw: 100vw liczy też pasek przewijania i przesuwa stronę w bok.
+   -------------------------------------------------------------------------- */
+.band{position:relative;background:var(--carbon);padding:88px 0 96px}
+.band > .brk{position:absolute;top:-10px;left:0;right:0}
+.band .card{background:var(--void)}
+.brk{display:flex;align-items:center;height:20px;color:var(--gold-lo)}
+.brk::before,.brk::after{content:"";flex:1;border-top:1px solid currentColor}
+.brk svg{flex:none;display:block}
+@media (max-width:900px){ .band{padding:64px 0 72px} }
+
+/* --------------------------------------------------------------------------
+   Kalkulator: pytania
+   -------------------------------------------------------------------------- */
+.calc-head{padding:64px 0 0}
+.calc-head .intro{max-width:640px;margin-top:16px}
+.calc-head .steps{margin-top:40px}
+@media (max-width:600px){ .calc-head .steps-sum{margin-top:32px} .calc-head .steps{margin-top:0} }
+.calc-form{max-width:640px;padding:48px 0 0}
+.step .q-help{margin-top:8px;max-width:36em}
+.step .opts,.step .fields{margin-top:24px}
+.step .stack{display:grid;gap:32px;margin-top:24px}
+.step .stack .opts{margin-top:0}
+/* legend pływa (float), więc margines następnego elementu znika w „clearance”: odstęp daje padding legendy */
+.step legend{display:block;width:100%;float:left;padding-bottom:8px}
+.step legend.t-label{font-size:16px;line-height:22px;padding-bottom:12px}
+.step legend + .q-help{margin-top:0}
+.step legend + *{clear:both}
+.step h2:focus{outline:none}
+.calc-form .actions{margin-top:40px}
+.calc-note{margin-top:16px}
+.field,.step h2{scroll-margin-top:96px}
+@media (max-width:900px){ .calc-head{padding-top:40px} .calc-form{padding-top:32px} }
+
+/* --------------------------------------------------------------------------
+   Kalkulator: wynik
+   -------------------------------------------------------------------------- */
+.result{padding-top:64px}
+.result .t-kicker{display:block}
+.result-title{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:12px 0 40px}
+.payback{display:flex;align-items:center;gap:12px}
+.result .callout{margin-top:40px}
+.breakdown{margin-top:72px}   /* pas c16: odstęp nad linią urwania */
+.breakdown-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.breakdown .foot{margin-top:16px;display:grid;gap:8px;max-width:72ch}
+.next{padding-top:96px}
+.next .t-body-sm{margin-top:8px;max-width:36em}
+.next .actions{margin-top:28px}
+.next .callout{margin-top:20px;max-width:640px}
+@media (max-width:900px){
+  .result{padding-top:40px}
+  .result-title{margin-bottom:28px}
+  .breakdown{margin-top:48px}
+  .next{padding-top:64px}
+}
+
+/* --------------------------------------------------------------------------
+   Stopka
+   -------------------------------------------------------------------------- */
+.site-foot{margin-top:128px}
+.site-foot .in{border-top:1px solid var(--graphite);padding:32px 0 48px;display:grid;gap:6px}
+@media (max-width:900px){ .site-foot{margin-top:96px} }

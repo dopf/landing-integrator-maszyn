@@ -1,0 +1,95 @@
+/* ==========================================================================
+   synergy-ui · tokeny i klasy typografii
+   Styl B „przemysłowy” (decyzja Rafała 2026-11-19): Barlow + Barlow Semi Condensed,
+   narożniki 4 px, bez fontu Mono, pigułek, wersalików w etykietach, „·” i strzałek.
+   Źródło: studium kierunku 2026-11-18 (System Weaver) i decyzje Rafała z 2026-11-18 i 2026-11-19.
+   Skopiuj ten plik do projektu (np. css/synergy-ui.css) i dopisz pod nim komponenty.
+   Nie podłączaj go ścieżką do .claude/: strona ma działać bez folderu skilla.
+
+   Fonty wczytaj w <head> (licencja SIL OFL):
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+   ========================================================================== */
+
+:root{
+  /* kolor: obecny landing, wartości zmierzone */
+  --void:#0A0A0B;       /* tło strony */
+  --carbon:#121214;     /* powierzchnia kart, pól, tabel, toru przełącznika; tło pasa sekcji c16 */
+  --graphite:#232327;   /* linie podziału, ramka karty treści, tło przycisku nieaktywnego */
+  --graphite-2:#34343A; /* ramka pól, kart wyboru, przycisku drugiego, − / + i odznaki */
+  --ash:#8A8780;        /* tekst drugorzędny, jednostki, odznaki */
+  --bone:#EDE8DD;       /* tekst główny, etykiety pól */
+  --gold:#C9A45C;       /* akcja główna, stan wybrany/aktywny, aktualny krok, liczba decyzji */
+  --gold-hi:#E2C17E;    /* hover CTA, tekst aktywnego segmentu, obwódka fokusu, suma w tabeli */
+  --gold-lo:#7E6532;    /* ramka aktywnego segmentu, linia nad sumą, podkreślenie linku, linia urwania c16 */
+  --ink:#16130E;        /* tekst na złotym przycisku */
+  --signal-red:#D7362B; /* bezpieczeństwo + błąd walidacji (ramka pola, ikona) */
+  --signal-yellow:#E8B720; /* tylko bezpieczeństwo (E-stop, strefa ostrzegawcza) */
+
+  /* tekst komunikatu błędu: jaśniejsza czerwień ze wzoru c07 studium.
+     --signal-red ma na --carbon tylko 3,97:1, za mało dla małego tekstu (WCAG AA 4,5:1).
+     #FF8A80 ma 8,2:1. Zatwierdzone przez Rafała 2026-11-19. */
+  --signal-red-text:#FF8A80;
+
+  /* typografia */
+  --sans:"Barlow",system-ui,sans-serif;                         /* tekst i elementy sterujące */
+  --cond:"Barlow Semi Condensed","Barlow",system-ui,sans-serif; /* hasła, liczby, logo, eyebrow, numery kroków */
+
+  /* kształty i wymiary (bez pigułek) */
+  --r:4px;      /* przyciski, pola, przełącznik, filtry, karty, komunikaty, pasek */
+  --r-in:3px;   /* element wewnątrz pola lub przełącznika: − / +, aktywny segment, ikona komunikatu */
+  --r-tag:2px;  /* odznaka */
+  --h-sm:32px; --h-md:40px; --h-lg:48px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px; --sp-9:96px; --sp-10:128px;
+
+  /* przypięty pasek (c14) */
+  --glass:rgba(18,18,20,.8);
+  --glass-blur:20px;
+
+  /* rama strony: .wrap{max-width:calc(var(--content) + 2 * var(--gutter));margin:0 auto;padding:0 var(--gutter)}
+     Na elemencie z .wrap ustawiaj tylko padding-top/bottom (skrót „padding” kasuje margines boczny). */
+  --content:1200px;
+  --gutter:64px;
+}
+@media (max-width:900px){ :root{ --gutter:24px; } }
+
+/* --------------------------------------------------------------------------
+   Klasy typografii. Rozmiar / interlinia w px. Telefon (≤ 900 px) niżej.
+   Hasła i liczby: Barlow Semi Condensed. Tekst i etykiety: Barlow.
+   Etykiety zwykłą pisownią: bez wersalików i rozstrzelonych liter.
+   -------------------------------------------------------------------------- */
+.t-display-01{font:600 84px/84px var(--cond);letter-spacing:-0.005em}
+.t-display-02{font:600 68px/70px var(--cond);letter-spacing:-0.005em}
+.t-h1{font:600 52px/56px var(--cond)}
+.t-h2{font:600 36px/42px var(--cond)}
+.t-h3{font:600 28px/34px var(--cond)}
+.t-h4{font:600 20px/28px var(--sans)}
+.t-h5{font:600 17px/24px var(--sans)}
+.t-h6{font:600 15px/20px var(--sans)}
+.t-body-lg{font:400 20px/30px var(--sans)}
+.t-body{font:400 17px/26px var(--sans)}
+.t-body-sm{font:400 15px/22px var(--sans)}
+.t-caption{font:400 13px/18px var(--sans)}
+.t-num-xl{font:600 72px/72px var(--cond);font-variant-numeric:tabular-nums}
+.t-num-md{font:600 30px/34px var(--cond);font-variant-numeric:tabular-nums}
+.t-kicker{font:600 18px/24px var(--cond);letter-spacing:.01em}  /* eyebrow nad hasłem */
+.t-label{font:600 15px/20px var(--sans)}                         /* etykieta, nazwa grupy, „Krok 2 z 4” */
+
+@media (max-width:900px){
+  .t-display-01{font-size:48px;line-height:50px}
+  .t-display-02{font-size:42px;line-height:44px}
+  .t-h1{font-size:36px;line-height:40px}
+  .t-h2{font-size:30px;line-height:36px}
+  .t-h3{font-size:24px;line-height:30px}
+  .t-num-xl{font-size:52px;line-height:54px}
+}
+
+/* --------------------------------------------------------------------------
+   Pomocnicze klasy koloru i liczb (role, nie dekoracja)
+   -------------------------------------------------------------------------- */
+.c-bone{color:var(--bone)}
+.c-ash{color:var(--ash)}
+.c-gold{color:var(--gold)}       /* tylko 4 role: CTA, wybrane/aktywne, aktualny krok, liczba decyzji (+ eyebrow c15); linia urwania c16 tylko w --gold-lo */
+.c-gold-hi{color:var(--gold-hi)}
+.tnum{font-variant-numeric:tabular-nums}

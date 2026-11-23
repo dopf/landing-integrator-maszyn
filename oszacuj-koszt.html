@@ -3,115 +3,211 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Synergy Engineering · Kwestionariusz kosztu linii</title>
-  <meta name="description" content="Kwestionariusz kosztu linii transportowej jest w przygotowaniu. Zobacz, o co zapytamy, i przygotuj dane.">
+  <title>Synergy Engineering · Kalkulator kosztu transportu: pytania</title>
+  <meta name="description" content="Trzy krótkie kroki: sposób transportu, ludzie i zmiany, stawki. Szacunek niewiążący, to nie jest oferta.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/synergy-ui.css?v=20261123">
 </head>
-<body class="q-body">
+<body>
   <a class="skip" href="#main">Przejdź do treści</a>
-  <header class="topbar">
-    <a class="brand" href="index.html" aria-label="Synergy Engineering, strona główna">
-      <span class="brand-mark">SYNERGY</span><span class="brand-sub">ENGINEERING</span>
-    </a>
-    <a class="btn-text" href="index.html">← Wróć do strony głównej</a>
+
+  <header class="wrap">
+    <div class="nav">
+      <a class="logo" href="index.html" aria-label="Synergy Engineering, strona główna">SYNERGY<small>ENGINEERING</small></a>
+      <nav class="links" aria-label="Główna">
+        <a href="index.html">Jak powstaje linia</a>
+        <a href="kalkulator.html" aria-current="true">Kalkulator</a>
+        <a href="kalkulator.html#jak-liczymy">Jak liczymy</a>
+      </nav>
+      <button type="button" class="chip menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+    <nav class="menu-panel" id="menu" aria-label="Główna" hidden>
+      <ul>
+        <li><a href="index.html">Jak powstaje linia</a></li>
+        <li><a href="kalkulator.html" aria-current="true">Kalkulator</a></li>
+        <li><a href="kalkulator.html#jak-liczymy">Jak liczymy</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <main id="main" class="q-main">
+  <!-- c14: pojawia się, gdy nagłówek kalkulatora i przyciski kroku są poza ekranem -->
+  <div class="bar" id="bar" hidden>
+    <p><span class="name">Kalkulator kosztu transportu</span><span class="t-label" id="bar-step">Krok 1 z 4</span></p>
+    <button type="button" class="btn btn-primary btn-sm" id="bar-next">Dalej</button>
+  </div>
+
+  <main id="main">
     <div class="wrap">
-      <section class="q-head" aria-labelledby="q-h">
-        <p class="sheet">Kwestionariusz kosztu linii · status: w przygotowaniu</p>
-        <h1 id="q-h">Kwestionariusz kosztu linii jest w&nbsp;przygotowaniu.</h1>
-        <p class="q-lead">Uruchomimy go wkrótce. Poniżej znajdziesz pytania, które zadamy, żebyś mógł przygotować dane. Na końcu kwestionariusza, po podaniu danych kontaktowych, zobaczysz niewiążący koszt orientacyjny i&nbsp;specyfikację wstępną.</p>
-        <div class="q-actions">
-          <button type="button" class="btn btn-gold" id="copy">Kopiuj listę pytań</button>
-          <p class="fine">Na tej stronie nie zbieramy żadnych danych.</p>
+      <div class="calc-head" id="calc-head">
+        <h1 class="t-display-02">Kalkulator kosztu transportu</h1>
+        <p class="t-body-sm c-ash intro">Trzy krótkie kroki. W&nbsp;tej wersji wynik pokazuje liczby przykładowe, a&nbsp;nie policzone z&nbsp;Twoich danych.</p>
+
+        <p class="steps-sum" aria-hidden="true"><span class="t-label" id="sum-n">Krok 1 z 4</span><span class="now" id="sum-l">Transport</span></p>
+        <ol class="steps" id="steps" aria-label="Kroki kalkulatora">
+          <li aria-current="step"><span class="n">01</span><span class="l">Transport</span></li>
+          <li><span class="n">02</span><span class="l">Ludzie i&nbsp;zmiany</span></li>
+          <li><span class="n">03</span><span class="l">Stawki</span></li>
+          <li><span class="n">04</span><span class="l">Wynik</span></li>
+        </ol>
+      </div>
+
+      <form class="calc-form" id="calc" novalidate action="wynik.html">
+
+        <!-- KROK 1 -->
+        <section class="step" data-step="1" aria-labelledby="q1">
+          <fieldset>
+            <legend><h2 class="t-h3" id="q1" tabindex="-1">Jak dziś przewozisz ładunki w&nbsp;zakładzie?</h2></legend>
+            <p class="t-body-sm c-ash q-help">Wybierz sposób, który przeważa. Od niego zależy, jakie koszty policzymy.</p>
+            <div class="opts">
+              <label class="opt">
+                <input type="radio" name="transport" value="wozki-widlowe" checked>
+                <span><span class="ot">Wózki widłowe</span><span class="od">Operator jeździ wózkiem z&nbsp;napędem.</span></span>
+                <span class="ov"><b class="sel">wybrane</b>ludzie, wózki, energia</span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="transport" value="wozki-paletowe">
+                <span><span class="ot">Wózki paletowe</span><span class="od">Ręczne albo elektryczne, operator idzie obok.</span></span>
+                <span class="ov"><b class="sel">wybrane</b>ludzie, wózki</span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="transport" value="recznie">
+                <span><span class="ot">Ręcznie, bez wózków</span><span class="od">Kartony i&nbsp;pojemniki przenoszą ludzie.</span></span>
+                <span class="ov"><b class="sel">wybrane</b>ludzie</span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="transport" value="czesciowo-auto" disabled aria-describedby="auto-why">
+                <span><span class="ot">Częściowo zautomatyzowany</span><span class="od" id="auto-why">Przenośniki lub AGV już jeżdżą. Tego kalkulator nie policzy, omówimy to na rozmowie.</span></span>
+                <span class="ov"><b>—</b></span>
+              </label>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- KROK 2 -->
+        <section class="step" data-step="2" aria-labelledby="q2" hidden>
+          <h2 class="t-h3" id="q2" tabindex="-1">Ile osób i&nbsp;ile zmian pracuje przy transporcie?</h2>
+          <p class="t-body-sm c-ash q-help">Licz tylko osoby, które przewożą ładunki, np. operatorów wózków.</p>
+          <div class="stack">
+            <div class="field">
+              <label for="osoby">Osoby przy transporcie na jednej zmianie</label>
+              <div class="inp">
+                <input id="osoby" name="osoby" type="text" inputmode="numeric" autocomplete="off" value="3"
+                  data-min="1" data-max="200" data-step="1"
+                  data-msg-empty="Wpisz liczbę osób, np. 3." data-msg-range="Wpisz liczbę od 1 do 200."
+                  aria-describedby="osoby-help osoby-err">
+                <span class="u" aria-hidden="true">os.</span>
+                <button type="button" class="stepper" data-dir="-" aria-label="Zmniejsz liczbę osób">−</button>
+                <button type="button" class="stepper" data-dir="+" aria-label="Zwiększ liczbę osób">+</button>
+              </div>
+              <p class="help" id="osoby-help">Wartość przykładowa, zmień na swoją.</p>
+              <p class="help err" id="osoby-err" hidden></p>
+            </div>
+            <fieldset>
+            <legend class="t-label">Zmiany na dobę</legend>
+            <div class="opts">
+              <label class="opt">
+                <input type="radio" name="zmiany" value="1">
+                <span><span class="ot">1 zmiana</span><span class="od">8&nbsp;godzin pracy na dobę</span></span>
+                <span class="ov"><b class="sel">wybrane</b></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="zmiany" value="2" checked>
+                <span><span class="ot">2 zmiany</span><span class="od">16&nbsp;godzin pracy na dobę</span></span>
+                <span class="ov"><b class="sel">wybrane</b></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="zmiany" value="3">
+                <span><span class="ot">3 zmiany</span><span class="od">Praca całą dobę</span></span>
+                <span class="ov"><b class="sel">wybrane</b></span>
+              </label>
+            </div>
+            </fieldset>
+            <div class="field">
+              <label for="dni">Dni pracy w&nbsp;roku</label>
+              <div class="inp">
+                <input id="dni" name="dni" type="text" inputmode="numeric" autocomplete="off" value="250"
+                  data-min="1" data-max="366" data-step="1"
+                  data-msg-empty="Wpisz liczbę dni, np. 250." data-msg-range="Rok ma najwyżej 366 dni. Wpisz liczbę od 1 do 366."
+                  aria-describedby="dni-help dni-err">
+                <span class="u" aria-hidden="true">dni</span>
+                <button type="button" class="stepper" data-dir="-" aria-label="Zmniejsz liczbę dni">−</button>
+                <button type="button" class="stepper" data-dir="+" aria-label="Zwiększ liczbę dni">+</button>
+              </div>
+              <p class="help" id="dni-help">Założenie: 250 dni. Zmień, jeśli pracujecie w&nbsp;weekendy.</p>
+              <p class="help err" id="dni-err" hidden></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- KROK 3 -->
+        <section class="step" data-step="3" aria-labelledby="q3" hidden>
+          <h2 class="t-h3" id="q3" tabindex="-1">Ile kosztuje praca i&nbsp;wózki?</h2>
+          <p class="t-body-sm c-ash q-help">Wpisz pełne koszty pracodawcy. Jeśli ich nie znasz, zostaw wartości przykładowe.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="stawka">Średni koszt godziny pracy z&nbsp;narzutami pracodawcy</label>
+              <div class="inp">
+                <input id="stawka" name="stawka" type="text" inputmode="decimal" autocomplete="off" value="42"
+                  data-min="1" data-max="500" data-step="1"
+                  data-msg-empty="Wpisz koszt godziny, np. 42." data-msg-range="Wpisz kwotę od 1 do 500 zł za godzinę."
+                  aria-describedby="stawka-help stawka-err">
+                <span class="u" aria-hidden="true">zł/h</span>
+                <button type="button" class="stepper" data-dir="-" aria-label="Zmniejsz koszt godziny o 1 zł">−</button>
+                <button type="button" class="stepper" data-dir="+" aria-label="Zwiększ koszt godziny o 1 zł">+</button>
+              </div>
+              <p class="help" id="stawka-help">Wartość przykładowa, zmień na swoją.</p>
+              <p class="help err" id="stawka-err" hidden></p>
+            </div>
+            <div class="field" data-needs="wozki">
+              <label for="wozki">Liczba wózków</label>
+              <div class="inp">
+                <input id="wozki" name="wozki" type="text" inputmode="numeric" autocomplete="off" value="3"
+                  data-min="1" data-max="100" data-step="1"
+                  data-msg-empty="Wpisz liczbę wózków, np. 3." data-msg-range="Wpisz liczbę od 1 do 100."
+                  aria-describedby="wozki-help wozki-err">
+                <span class="u" aria-hidden="true">szt.</span>
+                <button type="button" class="stepper" data-dir="-" aria-label="Zmniejsz liczbę wózków">−</button>
+                <button type="button" class="stepper" data-dir="+" aria-label="Zwiększ liczbę wózków">+</button>
+              </div>
+              <p class="help" id="wozki-help">Wartość przykładowa, zmień na swoją.</p>
+              <p class="help err" id="wozki-err" hidden></p>
+            </div>
+            <div class="field" data-needs="wozki">
+              <label for="leasing">Leasing i&nbsp;serwis jednego wózka rocznie</label>
+              <div class="inp">
+                <input id="leasing" name="leasing" type="text" inputmode="numeric" autocomplete="off" value="24&#160;000"
+                  data-min="0" data-max="500000" data-step="1000"
+                  data-msg-empty="Wpisz kwotę, np. 24 000. Jeśli wózki są kupione, wpisz sam serwis." data-msg-range="Wpisz kwotę od 0 do 500 000 zł."
+                  aria-describedby="leasing-help leasing-err">
+                <span class="u" aria-hidden="true">zł/rok</span>
+                <button type="button" class="stepper" data-dir="-" aria-label="Zmniejsz kwotę o 1000 zł">−</button>
+                <button type="button" class="stepper" data-dir="+" aria-label="Zwiększ kwotę o 1000 zł">+</button>
+              </div>
+              <p class="help" id="leasing-help">Wartość przykładowa, zmień na swoją.</p>
+              <p class="help err" id="leasing-err" hidden></p>
+            </div>
+          </div>
+        </section>
+
+        <div class="actions" id="step-actions">
+          <button type="button" class="btn btn-secondary" id="back" hidden>Wstecz</button>
+          <button type="submit" class="btn btn-primary" id="next"><span id="next-t">Dalej</span></button>
         </div>
-      </section>
-
-      <section class="q-group" aria-labelledby="g1">
-        <header class="q-group-head">
-          <h2 id="g1">Obowiązkowe</h2>
-          <p>Bez nich nie policzymy kosztu orientacyjnego. Wystarczy odpowiedź szacunkowa. Formularz przepuści Cię dalej nawet bez nich, a&nbsp;koszt ustalimy wtedy na rozmowie.</p>
-        </header>
-        <ol class="q-list" start="1">
-          <li data-n="1"><strong>Rodzaj ładunku</strong><span>Kartony, worki, pojemniki, palety. Od tego zależy typ przenośnika i&nbsp;sposób chwytania.</span></li>
-          <li data-n="2"><strong>Wymiary ładunku</strong><span>Szerokość i&nbsp;rozstaw rolek, wielkość windy, gabaryty celi.</span></li>
-          <li data-n="3"><strong>Nośnik logistyczny</strong><span>Paleta EUR, przemysłowa, pojemnik albo bez nośnika. Decyduje o&nbsp;wyborze przenośnika rolkowego lub łańcuchowego.</span></li>
-          <li data-n="4"><strong>Masa</strong><span>Napędy, konstrukcja nośna, udźwig windy i&nbsp;robota.</span></li>
-          <li data-n="5"><strong>Wydajność średnia i&nbsp;szczytowa</strong><span>Prędkości, liczba torów i&nbsp;buforów, czasem drugi robot.</span></li>
-          <li data-n="6"><strong>Wejście, wyjście i&nbsp;długość trasy</strong><span>Liczba modułów, zakręty, antresole, przejścia przez ściany.</span></li>
-          <li data-n="7"><strong>Funkcje</strong><span>Podnoszenie, obracanie, sortowanie, paletyzacja, owijanie. Każda funkcja to osobna maszyna.</span></li>
-          <li data-n="8"><strong>Zakres dostawy</strong><span>Sama mechanika czy pełna integracja z&nbsp;automatyką, bezpieczeństwem i&nbsp;siecią.</span></li>
-        </ol>
-      </section>
-
-      <section class="q-group" aria-labelledby="g2">
-        <header class="q-group-head">
-          <h2 id="g2">„Nie wiem” wystarczy</h2>
-          <p>Jeśli nie wiesz, pole trafi do zapytania jako „do ustalenia na pierwszej rozmowie”.</p>
-        </header>
-        <ol class="q-list" start="9">
-          <li data-n="9"><strong>Stabilność i&nbsp;opakowanie</strong><span>Czy ładunek wymaga prowadnic, owijania, łagodnego startu.</span></li>
-          <li data-n="10"><strong>Identyfikacja i&nbsp;śledzenie</strong><span>Kody, RFID, skanery i&nbsp;wymiana danych.</span></li>
-          <li data-n="11"><strong>Środowisko</strong><span>Mroźnia, wilgoć, pył, strefa ATEX: inne komponenty i&nbsp;obudowy.</span></li>
-          <li data-n="12"><strong>Ograniczenia hali</strong><span>Wysokość, nośność posadzki, słupy, drogi pożarowe.</span></li>
-          <li data-n="13"><strong>Greenfield czy brownfield</strong><span>Nowa hala czy praca obok istniejących maszyn.</span></li>
-          <li data-n="14"><strong>Styk z&nbsp;ludźmi</strong><span>Gdzie ludzie wchodzą w&nbsp;strefę linii. Od tego zależą środki bezpieczeństwa.</span></li>
-          <li data-n="15"><strong>Czas pracy</strong><span>Liczba zmian, obciążenie napędów, serwis.</span></li>
-          <li data-n="16"><strong>Połączenie z&nbsp;IT</strong><span>WMS, ERP, zakres wymiany danych i&nbsp;zasady sieci.</span></li>
-          <li data-n="17"><strong>Termin i&nbsp;okno montażowe</strong><span>Czy montaż w&nbsp;trakcie produkcji, praca w&nbsp;weekendy.</span></li>
-        </ol>
-      </section>
-
-      <section class="q-group" aria-labelledby="g3">
-        <header class="q-group-head">
-          <h2 id="g3">Opcjonalne</h2>
-          <p>Pomagają dobrać wariant i&nbsp;policzyć zwrot z&nbsp;inwestycji.</p>
-        </header>
-        <ol class="q-list" start="18">
-          <li data-n="18"><strong>Standardy klienta</strong><span>Na przykład preferowany producent sterowników lub komponentów bezpieczeństwa.</span></li>
-          <li data-n="19"><strong>Budżet orientacyjny</strong><span>Pomaga dobrać wariant rozwiązania.</span></li>
-          <li data-n="20"><strong>Obecny koszt czynności</strong><span>Pozwala policzyć zwrot z&nbsp;inwestycji przed zarządem.</span></li>
-        </ol>
-      </section>
-
-      <p class="q-foot">Szacunek z&nbsp;kwestionariusza jest niewiążący i&nbsp;nie jest ofertą. Projekt koncepcyjny: firma Synergy Engineering jest fikcyjna.</p>
+        <p class="t-caption c-ash calc-note">Szacunek niewiążący, to nie jest oferta. Na tej stronie niczego nie wysyłamy.</p>
+      </form>
     </div>
   </main>
-  <script>
-    // lista pytań jako zwykły tekst do wklejenia w mail lub notatkę
-    (function () {
-      const btn = document.getElementById('copy');
-      const label = btn.textContent;
-      function listText() {
-        return [...document.querySelectorAll('.q-group')].map(function (g) {
-          const head = g.querySelector('h2').textContent;
-          const items = [...g.querySelectorAll('.q-list li')].map(function (li) {
-            return li.dataset.n + '. ' + li.querySelector('strong').textContent + ': ' + li.querySelector('span').textContent;
-          });
-          return head.toUpperCase() + '\n' + items.join('\n');
-        }).join('\n\n');
-      }
-      function selectList() {
-        const r = document.createRange();
-        r.setStartBefore(document.querySelector('.q-group'));
-        r.setEndAfter([...document.querySelectorAll('.q-group')].pop());
-        const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-      }
-      function done(text) { btn.textContent = text; setTimeout(function () { btn.textContent = label; }, 2400); }
-      btn.addEventListener('click', function () {
-        const text = listText();
-        const fallback = function () { selectList(); done('Zaznaczono listę, skopiuj Ctrl+C'); };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () { done('Skopiowano 20 pytań'); }, fallback);
-        } else {
-          fallback();
-        }
-      });
-    })();
-  </script>
+
+  <footer class="wrap site-foot">
+    <div class="in">
+      <p class="t-caption c-ash">Projekt koncepcyjny: firma Synergy Engineering i&nbsp;przykłady na tej stronie są fikcyjne.</p>
+      <p class="t-caption c-ash">Materiał stanowi jedynie informację i&nbsp;nie zawiera porad prawnych.</p>
+    </div>
+  </footer>
+
+  <script src="js/synergy-ui.js?v=20261123"></script>
+  <script src="js/kalkulator.js?v=20261123"></script>
 </body>
 </html>

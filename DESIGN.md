@@ -1,5 +1,11 @@
 # DESIGN: Synergy Engineering, landing „Oszacuj koszt swojej linii”
 
+> **Od 2026-11-19 nowe ekrany buduje skill `synergy-ui`** (`.claude/skills/synergy-ui/`). Ten plik zostaje, ale obowiązuje tylko częściowo:
+> - **Zastąpione przez skill:** typografia (§4), geometria i rytm (§6), język detali (§7) i komponenty interfejsu. W nowych ekranach nie używaj Archivo, JetBrains Mono, kantów 2 px ani kreskowania i tabliczki rysunkowej jako ozdoby.
+> - **Zostaje:** kolory (§5), koncepcja sceny 3D i jej ruch (§1, §8) oraz storyboard (§2–3). Dwie zmiany w kolorach: `--signal-red` oznacza też błąd w formularzu, a tekst błędu ma jaśniejszy odcień `--signal-red-text` #FF8A80 (decyzja Rafała, 2026-11-19).
+> - **Nieaktualne:** §9. Kalkulator B2 zastąpi `oszacuj-koszt.html` (decyzja Rafała, 2026-11-19).
+> - `index.html` i scena 3D są na razie w starym stylu i nadal opisują je §4, §6 i §7. Nie przerabiaj ich bez zgody Rafała.
+
 > Specyfikacja projektowa. Decyzje i ich źródła: `LANDING_BRIEF.md`. Prompt wykonawczy: `LANDING_PROMPT.md`.
 > Status: plan przeczytany i poprawiony przez Rafała (2026-10-26): nowy przebieg linii, kontrola konturu, skaner QR, HMI, styczniki i złączki DIN, sekcja „Zakres” A–G, animacja izolacji sieci OT. Budowa w toku.
 
