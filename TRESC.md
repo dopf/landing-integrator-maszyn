@@ -186,3 +186,159 @@ Szacunek z kwestionariusza jest niewiążący i nie jest ofertą. Projekt koncep
 - **Arkusz 02 · numery pozycji:** 1–11 jak na liście w karcie arkusza 02
 - **Tabliczka rysunkowa:** Arkusz NN / 06 · Warstwa · Status (Projekt, Montaż, Uruchamianie, Praca, STOP) · „Przykładowa linia · dane fikcyjne”
 - **Panel warstw:** Hala · Mechanika · Automatyka · Bezpieczeństwo · Sieć OT (w finale: „Warstwy · przełącz”)
+
+
+## Ścieżka kalkulatora i wyceny (Prototype Forge, do przeglądu, 2026-11-24)
+
+> Teksty zmienionych i nowych ekranów. Model, wzory i źródła są w `PROTOTYP.md`.
+> Wartości w nawiasach klamrowych `{…}` liczy strona. Tu wpisałem przykłady dla danych domyślnych (przypadki T1 i A1 z `PROTOTYP.md`).
+> Poprawiaj jak wyżej: wprost albo liniami `>>`.
+> Sekcja „Podstrona Oszacuj koszt” powyżej opisuje stary kwestionariusz sprzed questa System Weaver i jest nieaktualna.
+
+### Kalkulator: wejście (kalkulator.html), zmiany
+
+**Pod H1:** Podaj, ile osób i wózków pracuje przy transporcie, a zobaczysz roczny koszt i budżet systemu, który zwróci się w 1–3 lata.
+**Karta „Koszt obecnego transportu”:** Pracę ludzi, którzy wożą ładunki, razem z zastępstwami za urlopy i zwolnienia, oraz wózki i ich energię. Rocznie, w złotych.
+**Karta „Jawne założenia”:** Liczby, których nie podasz, mają odznakę „Szacunek” i źródło. Wzory oraz to, czego nie liczymy, opisujemy pod wynikiem.
+**Karta „To nie jest oferta”:** bez zmian.
+**Opis strony dla wyszukiwarki:** Policz, ile kosztuje Cię obecny transport wewnętrzny, i zobacz budżet systemu, który zwróci się w 1–3 lata. Szacunek niewiążący.
+
+### Kalkulator: pytania (oszacuj-koszt.html), zmiany
+
+**Pod H1:** Trzy krótkie kroki. Wynik policzymy z Twoich odpowiedzi.
+**Pasek kroków:** Transport, Ludzie i zmiany, Koszty (było: Stawki), Wynik.
+
+**Krok 1:** bez zmian. Przy „Wózki paletowe” dopisek: ludzie, wózki, energia.
+
+**Krok 2, nagłówek:** Ile osób i ile zmian pracuje przy transporcie?
+- **Osoby przy transporcie na jednej zmianie.** Pomoc: Licz stanowiska, np. operatorów wózków. Zastępstwa za urlopy i zwolnienia doliczymy sami.
+- **Zmiany na dobę** i **Dni pracy w roku:** bez zmian.
+- **Nowe pole: Osoby na zmianę po automatyzacji.** Pomoc: Zwykle zostaje ktoś, kto odbiera ładunki z końca przenośnika i odwozi je do regałów. Wartość przykładowa: 1.
+  - Błąd, puste pole: Wpisz liczbę osób, np. 1. Jeśli nikt nie zostanie, wpisz 0.
+  - Błąd, za dużo: Po automatyzacji nie może pracować więcej osób niż dziś. Wpisz liczbę od 0 do {3}.
+
+**Krok 3, nagłówek:** Ile kosztuje praca i wózki?
+Wpisz pełne koszty pracodawcy. Jeśli ich nie znasz, zostaw wartości przykładowe.
+- **Miesięczny koszt pracodawcy na jedną osobę** (zamiast kosztu godziny), jednostka zł/mies. Pomoc: Wynagrodzenie brutto i składki pracodawcy. Przykład: mediana dla operatora wózka to 6 260 zł brutto, a ze składkami około 7 500 zł. Błąd: Wpisz kwotę od 1 000 do 50 000 zł.
+- **Liczba wózków:** bez zmian.
+- **Wynajem lub leasing i serwis jednego wózka rocznie** (było: Leasing i serwis jednego wózka rocznie). Pomoc: Szacunek: około 2 000 zł miesięcznie za wózek z serwisem. Wpisz swoją kwotę.
+
+### Kalkulator: wynik (wynik.html), zmiany
+
+**Nad nagłówkiem:** Wynik kalkulatora
+**H1:** Ile kosztuje Cię obecny sposób
+**Przełącznik:** Zwrot w: 1 rok, 2 lata, 3 lata. Domyślnie 2 lata.
+**Liczba 1:** {737 000 zł}. Rocznie kosztuje Cię dziś transport wewnętrzny. Odznaka: Szacunek.
+**Liczba 2:** {455 000 zł}. Możliwa oszczędność rocznie, gdy przy transporcie zostanie {1 osoba} na zmianę. Odznaka: Szacunek.
+**Liczba 3:** {910 000 zł}. Budżet systemu, który zwróci się w {2 lata}. Odznaka: Szacunek.
+**Komunikat:** Szacunek niewiążący, to nie jest oferta. To budżet, w którym system się zwróci, a nie jego cena. Ogólną cenę dla Twojej hali policzymy w następnym kroku.
+**Komunikat, gdy nie ma oszczędności (zamiast liczb 2 i 3):** Przy tych danych automatyzacja nie obniży kosztu, bo przy transporcie zostaje tyle samo osób co dziś. Zmień liczbę osób po automatyzacji. O innych korzyściach, np. o bezpieczeństwie, porozmawiasz z inżynierem.
+**Odznaka, gdy ktoś wejdzie na wynik bez odpowiedzi:** Dane przykładowe.
+
+**Pas z tabelą, nagłówek:** Skąd {737 000 zł} rocznie
+- Składnik | Podstawa | Dziś | Po automatyzacji
+- Praca przy transporcie | {3} os. × {2} zmiany × 8 h × {250} dni ÷ 1 716 h = {7,0} etatu × {7 500} zł × 12 | {629 000 zł} | {210 000 zł}
+- Wózki: wynajem lub leasing i serwis | {3} wózki × {24 000} zł | {72 000 zł} | {24 000 zł}
+- Energia wózków | 3 kWh na godzinę pracy × 1,00 zł za kWh | {36 000 zł} | {12 000 zł}
+- Utrzymanie systemu: serwis, części, energia | 4% budżetu rocznie | 0 zł | {36 000 zł}
+- Razem | | {737 000 zł} | {282 000 zł}
+- Oszczędność rocznie | | | {455 000 zł}
+
+**Pod tabelą, „Jak liczymy”:**
+- Etat to 1 716 godzin pracy w roku: 2 008 godzin wymiaru w 2026 r., minus 26 dni urlopu i średnio 10,5 dnia roboczego zwolnień lekarskich.
+- Wózków po automatyzacji ubywa w tej samej proporcji co osób. Wynik zaokrąglamy w górę.
+- Budżet to oszczędność roczna razy liczba lat zwrotu. To prosty okres zwrotu, bez finansowania, amortyzacji i podatków.
+
+**„Czego nie liczymy”:** Szkód i przestojów przez wózki, kosztów rekrutacji ani przestoju podczas montażu. Oszczędność na pracy jest prawdziwa tylko wtedy, gdy przeniesione osoby zastąpią planowane zatrudnienie albo odejdą naturalnie.
+**Źródła (linki):** wymiar czasu pracy 2026, Kodeks pracy art. 154, ZUS: absencja chorobowa w 2025 r., Sedlak & Sedlak: wynagrodzenia operatorów wózków, składki ZUS pracodawcy, zużycie energii w teście VDI 60.
+
+**Dalej, nagłówek:** Sprawdźmy, ile kosztowałby system w Twojej hali.
+Odpowiesz na 8 pytań o ładunek, trasę i zakres. Po podaniu danych kontaktowych od razu zobaczysz ogólną cenę, termin i zwrot.
+[Przycisk] Poproś o ogólną wycenę dla Twojej hali
+[Przycisk] Zmień dane
+
+### Wycena: pytania (wycena.html), nowy ekran
+
+**H1:** Ogólna wycena systemu transportu
+Cztery krótkie kroki. Na końcu podasz dane kontaktowe i od razu zobaczysz ogólną cenę, termin i zakres.
+**Pasek kroków:** Ładunek, Trasa, Zakres, Kontakt, Wycena.
+
+**Krok 1, nagłówek:** Co będzie jechać przenośnikiem?
+Od ładunku zależy typ przenośnika i jego cena.
+- Palety EUR | 1200 × 800 mm
+- Palety przemysłowe | 1200 × 1000 mm
+- Pojemniki i kartony | Do 50 kg na sztukę
+
+**Masa palety z ładunkiem** (tylko przy paletach):
+- Do 1000 kg
+- 1000–1500 kg | Mocniejsze rolki i napędy
+- Nie wiem | Policzymy jak do 1000 kg i ustalimy na rozmowie
+
+**Krok 2, nagłówek:** Jak wygląda trasa?
+Wystarczy szacunek. Dokładne wymiary ustalimy na wizji lokalnej.
+- **Długość trasy** (m). Pomoc: Wartość przykładowa, np. od linii pakowania do magazynu. Błąd: Wpisz długość od 5 do 500 m.
+- **Zmiany kierunku** (szt.). Pomoc: Każdy skręt o 90° to jedna krzyżownica. Błąd: Wpisz liczbę od 0 do 20.
+- **Miejsca odbioru i podania** (szt.). Pomoc: Miejsca, w których ładunek wjeżdża na przenośnik albo z niego zjeżdża, np. 2 linie pakowania i magazyn. Błąd: Wpisz liczbę od 2 do 20.
+- **Czy trasa zmienia poziom?** Jeden poziom | Zmienia poziom: antresola albo winda. Windy nie ma w tej kwocie, wycenimy ją po rozmowie.
+
+**Krok 3, nagłówek:** Czego potrzebujesz od nas?
+- Pełna integracja | Mechanika, sterowanie, bezpieczeństwo i CE, montaż, uruchomienie, szkolenie.
+- Sama mechanika | Przenośniki z montażem. Sterowanie oraz ocena ryzyka i CE dla całości po Twojej stronie.
+
+**Połączenie z systemem magazynowym (WMS):** Tak | Nie | Nie wiem: ustalimy na rozmowie.
+
+**Krok 4, nagłówek:** Z kim mamy omówić wycenę?
+Ogólną cenę zobaczysz od razu. Inżynier sprzedaży zadzwoni, żeby ją z Tobą omówić.
+- Imię i nazwisko. Błąd: Wpisz imię i nazwisko.
+- Firma. Błąd: Wpisz nazwę firmy.
+- E-mail służbowy. Błąd: Wpisz adres e-mail, np. imie.nazwisko@firma.pl.
+- Telefon. Błąd: Wpisz numer telefonu, np. 600 100 200.
+- [Pole wyboru] Zgadzam się na kontakt w sprawie tej wyceny. Klauzula informacyjna (wersja pokazowa). Błąd: Zaznacz zgodę, żeby zobaczyć wycenę.
+
+**Informacja:** To wersja pokazowa. Dane kontaktowe nie są nigdzie wysyłane ani zapisywane.
+[Przycisk w ostatnim kroku] Pokaż wycenę
+**Pod formularzem:** Wycena niewiążąca, to nie jest oferta.
+
+### Wycena: wynik (wycena-wynik.html), nowy ekran
+
+**Nad nagłówkiem:** Ogólna wycena
+**H1:** System transportu {palet} dla Twojej hali
+**Liczba 1:** {680–950 tys. zł}. Netto za cały system z integracją. Odznaka: Szacunek.
+**Liczba 2:** {18–24 tygodnie}. Od zamówienia do uruchomienia. Odznaka: Szacunek.
+**Liczba 3:** {1,5–2,1 roku}. Zwrot inwestycji, policzony z Twoich danych z kalkulatora. Odznaka: Szacunek.
+**Komunikat:** Wycena orientacyjna i niewiążąca, to nie jest oferta. Wiążącą ofertę przygotuje inżynier sprzedaży po rozmowie i wizji lokalnej.
+
+Zamiast liczby 3 w szczególnych przypadkach:
+- **Bez danych z kalkulatora:** Zwrotu nie policzymy bez kosztu obecnego transportu. [Link] Policz koszt obecnego transportu
+- **Przy samej mechanice:** Zwrot policzymy na rozmowie, bo sterowanie i CE są po Twojej stronie.
+- **Gdy system się nie zwraca:** Przy tych danych system nie zwróci się w ciągu 5 lat. Porozmawiaj z inżynierem: czasem wystarczy krótsza trasa albo mniej miejsc odbioru.
+
+**Pas z tabelą, nagłówek:** Z czego składa się {759 000 zł}
+- Pozycja | Podstawa | Kwota
+- Przenośniki rolkowe | {70} m × {4 000} zł | {280 000 zł}
+- Krzyżownice | {2} × {45 000} zł | {90 000 zł}
+- Miejsca odbioru i podania | {3} × {20 000} zł | {60 000 zł}
+- Sterowanie: szafa, PLC, HMI, oprogramowanie | 25% mechaniki | {108 000 zł}
+- Bezpieczeństwo i CE: ocena ryzyka, osłony, kurtyny, deklaracja | 30 000 zł + {3} × 10 000 zł | {60 000 zł}
+- Projekt i inżynieria | 10% mechaniki i sterowania | {54 000 zł}
+- Montaż | 15% mechaniki | {64 000 zł}
+- Uruchomienie i testy | ryczałt | {35 000 zł}
+- Szkolenie | ryczałt | {8 000 zł}
+- Razem | | {759 000 zł}
+
+**Pod tabelą:** Widełki od −10% do +25%, bo pierwsze szacunki częściej rosną, niż maleją. Stawki są fikcyjne.
+**W zakresie:** Przenośniki, krzyżownice, miejsca odbioru i podania, sterowanie i szafa, ocena ryzyka i deklaracja zgodności CE dla całego systemu, projekt, montaż, uruchomienie, szkolenie, dokumentacja. {Połączenie z WMS.}
+**W zakresie przy samej mechanice:** Przenośniki, krzyżownice, miejsca odbioru i podania, projekt, montaż mechaniczny, deklaracja włączenia maszyny nieukończonej (dyrektywa 2006/42/WE, link do EUR-Lex).
+**Poza zakresem:** Prace budowlane i fundamenty. Doprowadzenie zasilania do szafy. Demontaż obecnych urządzeń. {Połączenie z WMS.} {Przy samej mechanice: sterowanie oraz ocena ryzyka i deklaracja zgodności CE dla całości.}
+**Do ustalenia na rozmowie:** Wydajność i wymiary ładunku. {Masa palety.} {Połączenie z WMS: może dodać około 60 tys. zł i 2 tygodnie.} {Winda albo antresola.}
+
+**Dalej, nagłówek:** Omówmy tę wycenę.
+Inżynier sprzedaży sprawdzi założenia i zapyta o to, czego formularz nie wie, np. o wydajność i ograniczenia hali.
+[Przycisk] Umów rozmowę z inżynierem sprzedaży
+[Przycisk] Zmień odpowiedzi
+**Po kliknięciu:** To wersja pokazowa. Umawianie rozmów jeszcze nie działa.
+
+### Strona główna (index.html)
+
+Teksty bez zmian. 5 przycisków „Oszacuj koszt swojej linii” prowadzi do kalkulator.html.
+>> Uwaga agenta: sekcja „Jak pracujemy” obiecuje „Około 20 pytań” i specyfikację wstępną. Nowa ścieżka ma 8 pól w kalkulatorze i 8 pytań w wycenie, bez specyfikacji. Do decyzji później.
