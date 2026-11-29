@@ -1,7 +1,8 @@
 # Prototyp: od kosztu transportu do ogólnej wyceny
 
-**Quest:** Prototype Forge (Q3.2-OWN0). **Wersja:** v1 do przeglądu, 2026-11-24. **Gałąź:** `prototype-forge` (powstanie w etapie 2).
+**Quest:** Prototype Forge (Q3.2-OWN0). **Wersja:** v2 po odpowiedziach Rafała, 2026-11-29. **Gałąź:** `prototype-forge`.
 **Decyzja:** Rafał, 2026-11-16 i 2026-11-24: ścieżka B2 i A, bez zmiany zakresu. Okres zwrotu 1, 2 albo 3 lata. Zamiast stałych 75% oszczędności model liczy z realnych składników.
+**Decyzja:** Rafał, 2026-11-29: stawki A zostają. Wózki to środek trwały firmy, a nie wynajem. Energię liczymy według napędu wózka, a klient może zmienić jej cenę. Odpowiedzi są w sekcji 8.
 
 Firma Synergy Engineering jest fikcyjna. Każda liczba ma jedną z odznak:
 - **Źródło:** wartość z publicznych danych, link w sekcji 7.
@@ -28,7 +29,7 @@ Kierownik utrzymania ruchu w zakładzie produkcyjnym. Dyrektor powierzył mu aut
 Ekrany opisuje sekcja 2.
 
 **4. Jakich danych i funkcji potrzebujemy?**
-- 8 pól kalkulatora B2 (sekcja 3) i 8 pytań wywiadu A (sekcja 4).
+- 10 pól kalkulatora B2 (sekcja 3) i 8 pytań wywiadu A (sekcja 4).
 - Dane kontaktowe.
 - Model kosztów w kodzie strony.
 - Przenoszenie odpowiedzi B2 do A w adresie strony, żeby A policzyło zwrot.
@@ -63,7 +64,7 @@ Lista z Live 5:
 | # | Plik | Co widzi kierownik | Zmiana |
 |---|---|---|---|
 | 1 | `kalkulator.html` | Wejście: po co jest kalkulator, jak liczymy | teksty: 1–3 lata, jawne założenia |
-| 2 | `oszacuj-koszt.html` | 3 kroki pytań B2 | nowe pole „osoby po automatyzacji”, koszt pracy miesięcznie zamiast godzinowego |
+| 2 | `oszacuj-koszt.html` | 3 kroki pytań B2 | nowe pola: napęd wózków, cena energii lub paliwa, osoby po automatyzacji; koszt pracy miesięcznie zamiast godzinowego; koszt posiadania wózka zamiast wynajmu |
 | 3 | `wynik.html` | Koszt dziś, oszczędność, budżet; tabela „dziś i po automatyzacji” | liczby z odpowiedzi, przełącznik 1/2/3 lata, nowy złoty przycisk |
 | 4 | `wycena.html` | 4 kroki: ładunek, trasa, zakres, kontakt | nowy |
 | 5 | `wycena-wynik.html` | Cena, termin, zwrot; rozbicie ceny; w zakresie i poza zakresem | nowy |
@@ -79,13 +80,15 @@ Lista z Live 5:
 | Pole | Domyślnie | Uwagi |
 |---|---|---|
 | Sposób transportu | wózki widłowe | wózki widłowe, wózki paletowe, ręcznie; „częściowo zautomatyzowany” wyłączony jak dziś |
+| **Napęd wózków widłowych** (nowe) | elektryczny | elektryczny, gazowy (propan-butan), diesel; tylko przy wózkach widłowych. Wózki paletowe liczymy jako elektryczne |
 | Osoby przy transporcie na jednej zmianie | 3 | stanowiska, bez zastępstw |
 | Zmiany na dobę | 2 | 1, 2, 3 |
 | Dni pracy w roku | 250 | 1–366 |
 | **Osoby na zmianę po automatyzacji** (nowe) | 1 | od 0 do liczby osób dziś; zwykle ktoś odbiera palety z końca przenośnika |
 | **Miesięczny koszt pracodawcy na osobę** (zamiast stawki godzinowej) | 7 500 zł | wynagrodzenie brutto i składki pracodawcy |
 | Liczba wózków | 3 | ukryte przy „ręcznie” |
-| Wynajem lub leasing i serwis jednego wózka rocznie | 24 000 zł | ukryte przy „ręcznie” |
+| **Roczny koszt posiadania jednego wózka** (zamiast wynajmu) | 17 000 zł (widłowy), 5 000 zł (paletowy) | amortyzacja, serwis i przeglądy UDT; ukryte przy „ręcznie” |
+| **Cena energii lub paliwa** (nowe) | 0,88 zł/kWh; 70 zł za butlę 11 kg; 5,87 zł/l | netto, zależnie od napędu; ukryte przy „ręcznie” |
 
 ### Założenia
 
@@ -96,10 +99,15 @@ Lista z Live 5:
 | Urlop | 26 dni | Źródło | Kodeks pracy, art. 154 § 1, staż od 10 lat [S5]; przy krótszym stażu 20 dni |
 | Zwolnienia lekarskie | 10,5 dnia roboczego | Szacunek | ZUS: 14,76 dnia kalendarzowego na ubezpieczonego w 2025 r. [S6] × 5/7 |
 | **Godziny pracy na etat rocznie** | **1 716 h** | Szacunek | 2 008 − 26 × 8 − 10,5 × 8 |
-| Wynajem i serwis wózka | 2 000 zł/mies. | Szacunek | pojedyncze ogłoszenia 990–1 950 zł/mies. [S9]; brak cennika rynkowego |
-| Energia wózka widłowego | 3 kWh na godzinę pracy | Szacunek | test VDI 60 dla wózków 2 t: 4,4–5,8 kWh/h [S7]; zwykła zmiana jest mniej intensywna niż test |
-| Energia wózka paletowego | 0,5 kWh na godzinę pracy | Szacunek | bez źródła; mała bateria 24 V |
-| Cena energii dla firmy | 1,00 zł/kWh netto | Szacunek | URE: sama energia 0,495 zł/kWh netto (gospodarstwa) plus dystrybucja [S8]; średniej dla firm nie znalazłem |
+| Koszt posiadania wózka widłowego | 17 000 zł/rok | Szacunek | amortyzacja 14% rocznie [S17] × 80 000 zł (nowe wózki LPG 2,5 t w ogłoszeniach: 72–74 tys. zł netto [S9]) = 11 200 zł; serwis i części 5 000 zł (bez źródła, Rafał przyjął 29.11); badanie okresowe UDT 250–400 zł [S16] |
+| Koszt posiadania wózka paletowego | 5 000 zł/rok | Szacunek | bez źródła |
+| Prąd: wózek widłowy elektryczny | 3 kWh na godzinę pracy | Szacunek | około 60% wyniku testu VDI 60 dla wózków 2 t: 4,4–5,8 kWh/h [S7]; zwykła zmiana jest spokojniejsza niż test |
+| Gaz: wózek widłowy gazowy | 2 kg na godzinę pracy (butla 11 kg na około 5,5 h) | Szacunek | około 60% wyniku testu VDI 60: Jungheinrich TFG 425, 3,6 kg/h [S13] |
+| Olej napędowy: wózek widłowy diesel | 2 l na godzinę pracy | Szacunek | około 60% wyniku testu VDI 60: Jungheinrich DFG 425, 3,5 l/h [S13] |
+| Prąd: wózek paletowy | 0,5 kWh na godzinę pracy | Szacunek | bez źródła; mała bateria 24 V |
+| Cena prądu dla firmy | 0,88 zł/kWh netto | Źródło | Eurostat: firmy zużywające 500–1 999 MWh rocznie, I półrocze 2026, z dystrybucją i opłatami, bez VAT [S8]. Przy 20–499 MWh: 1,12 zł, przy 2 000–19 999 MWh: 0,77 zł |
+| Cena butli propan-butan 11 kg | 70 zł netto | Szacunek | hurt: 54–61 zł netto za butlę, wrzesień 2026 [S14]; detal: około 95 zł brutto [S15] |
+| Cena oleju napędowego | 5,87 zł/l netto | Źródło | średnia na stacjach 25.11.2026: 7,22 zł/l brutto [S18], podzielone przez 1,23 |
 | Utrzymanie systemu: serwis, części, energia | 4% budżetu rocznie | Szacunek | 3% kosztu inwestycji rocznie na utrzymanie przenośników [S10] plus około 1% na energię |
 
 ### Wzory
@@ -107,8 +115,13 @@ Lista z Live 5:
 ```
 etaty            = osoby × zmiany × dni × 8 h ÷ 1 716 h
 praca            = etaty × 12 × koszt miesięczny
-wózki            = liczba wózków × koszt wózka rocznie          (ręcznie: 0)
-energia          = osoby × zmiany × 8 h × dni × kWh na godzinę × 1,00 zł
+wózki            = liczba wózków × koszt posiadania wózka rocznie   (ręcznie: 0)
+godziny wózków   = osoby × zmiany × 8 h × dni
+energia          = godziny wózków × zużycie na godzinę × cena       (ręcznie: 0)
+                   elektryczny: 3 kWh × cena za kWh
+                   gazowy:      2 kg × cena butli ÷ 11 kg
+                   diesel:      2 l × cena za litr
+                   paletowy:    0,5 kWh × cena za kWh
 KOSZT DZIŚ       = praca + wózki + energia
 
 po automatyzacji: te same wzory dla „osób po automatyzacji”;
@@ -128,6 +141,8 @@ OSZCZĘDNOŚĆ      = OSZCZĘDNOŚĆ BRUTTO − utrzymanie
 
 - Szkód i przestojów przez wózki. Bez danych klienta byłaby to liczba z powietrza, dlatego wypadła z wersji System Weaver (było 15 000 zł).
 - Kosztów rekrutacji, przestoju na czas montażu i finansowania.
+- Sprzedaży zbędnych wózków po automatyzacji. To jednorazowy wpływ, a nie oszczędność roczna.
+- **Wózki zamortyzowane:** jeśli firma nie planuje ich wymiany, amortyzacja nie jest realną oszczędnością. Podpowiedź przy polu mówi, żeby wpisać wtedy tylko serwis i przeglądy.
 - **Warunek:** oszczędność na pracy jest prawdziwa tylko wtedy, gdy przeniesione osoby zastąpią planowane zatrudnienie albo odejdą naturalnie.
 
 ### Stany
@@ -160,9 +175,9 @@ Ceny netto. Publicznych cenników nowych przenośników paletowych nie znalazłe
 | Stawka | Palety | Pojemniki i kartony |
 |---|---|---|
 | Przenośnik rolkowy napędzany, za metr | 4 000 zł | 1 800 zł |
-| Zmiana kierunku (krzyżownica, przekładak) | 45 000 zł | 12 000 zł |
+| Zmiana kierunku (krzyżówka albo obrotnica) | 45 000 zł | 12 000 zł |
 | Miejsce odbioru lub podania | 20 000 zł | 6 000 zł |
-| Mnożnik dla palet 1000–1500 kg (przenośnik i krzyżownice) | × 1,15 | nie dotyczy |
+| Mnożnik dla palet 1000–1500 kg (przenośnik, krzyżówki i obrotnice) | × 1,15 | nie dotyczy |
 | Sterowanie: szafa, PLC, HMI, okablowanie, oprogramowanie | 25% mechaniki | tak samo |
 | Bezpieczeństwo i CE: ocena ryzyka, osłony, kurtyny z mutingiem, dokumentacja, deklaracja | 30 000 zł + 10 000 zł za każde miejsce odbioru lub podania | tak samo |
 | Projekt i inżynieria | 10% (mechanika + sterowanie) | tak samo |
@@ -218,25 +233,30 @@ zwrot [lata] = cena ÷ (OSZCZĘDNOŚĆ BRUTTO z B2 − 4% × cena), osobno dla o
 
 | # | Dane | Koszt dziś | Po automatyzacji (bez utrzymania) | Oszczędność / budżet: 1 rok | 2 lata | 3 lata |
 |---|---|---|---|---|---|---|
-| T1 | wózki widłowe, 3 os., 2 zmiany, 250 dni, 7 500 zł, 3 wózki × 24 000 zł, po: 1 os. | 737 000 zł (praca 629 000, wózki 72 000, energia 36 000; 6,99 etatu) | 246 000 zł (praca 210 000, 1 wózek 24 000, energia 12 000) | 472 000 / 472 000 zł | 455 000 / 910 000 zł | 438 000 / 1 314 000 zł |
+| T1 | wózki widłowe elektryczne, 3 os., 2 zmiany, 250 dni, 7 500 zł, 3 wózki × 17 000 zł, 0,88 zł/kWh, po: 1 os. (wartości domyślne) | 712 000 zł (praca 629 000, wózki 51 000, prąd 32 000; 6,99 etatu) | 238 000 zł (praca 210 000, 1 wózek 17 000, prąd 11 000) | 456 000 / 456 000 zł | 439 000 / 878 000 zł | 423 000 / 1 269 000 zł |
+| T1g | jak T1, ale gazowe, 70 zł za butlę | 833 000 zł (gaz 153 000) | 278 000 zł (gaz 51 000) | 534 000 / 534 000 zł | 514 000 / 1 028 000 zł | 496 000 / 1 488 000 zł |
+| T1g2 | jak T1g, ale 90 zł za butlę (zmiana ceny przez klienta) | 876 000 zł (gaz 196 000) | 292 000 zł (gaz 65 000) | 562 000 / 562 000 zł | 541 000 / 1 082 000 zł | 521 000 / 1 563 000 zł |
+| T1d | jak T1, ale diesel, 5,87 zł/l | 821 000 zł (olej 141 000) | 274 000 zł (olej 47 000) | 526 000 / 526 000 zł | 506 000 / 1 012 000 zł | 488 000 / 1 464 000 zł |
 | T2 | ręcznie, 4 os., 1 zmiana, 250 dni, 6 500 zł, po: 1 os. | 364 000 zł | 91 000 zł | 263 000 / 263 000 zł | 253 000 / 506 000 zł | 244 000 / 732 000 zł |
-| T3 | jak T1, ale po: 3 os. | 737 000 zł | 737 000 zł | stan „brak oszczędności” | | |
-| T4 | wózki paletowe, 2 os., 3 zmiany, 300 dni, 7 000 zł, 2 wózki × 15 000 zł, po: 1 os. | 742 000 zł (8,39 etatu) | 372 000 zł | 356 000 / 356 000 zł | 343 000 / 686 000 zł | 330 000 / 990 000 zł |
+| T3 | jak T1, ale po: 3 os. | 712 000 zł | 712 000 zł | stan „brak oszczędności” | | |
+| T4 | wózki paletowe, 2 os., 3 zmiany, 300 dni, 7 000 zł, 2 wózki × 5 000 zł, 0,88 zł/kWh, po: 1 os. | 721 000 zł (praca 705 000, wózki 10 000, prąd 6 000; 8,39 etatu) | 360 000 zł | 347 000 / 347 000 zł | 334 000 / 668 000 zł | 322 000 / 966 000 zł |
 
-Utrzymanie w T1: 19 000, 36 000 i 53 000 zł rocznie dla 1, 2 i 3 lat.
+Utrzymanie w T1: 18 000, 35 000 i 51 000 zł rocznie dla 1, 2 i 3 lat.
 
 ### A
 
 | # | Dane | Cena (suma) | Widełki | Termin | Zwrot z T1 |
 |---|---|---|---|---|---|
-| A1 | palety EUR do 1000 kg, 70 m, 2 skręty, 3 miejsca, pełna integracja, WMS nie | 759 000 zł | 680–950 tys. zł | 18–24 tyg. | 1,5–2,1 roku |
-| A2 | jak A1, ale 1000–1500 kg i WMS tak | 903 000 zł | 810–1 130 tys. zł | 20–26 tyg. | 1,8–2,5 roku |
+| A1 | palety EUR do 1000 kg, 70 m, 2 skręty, 3 miejsca, pełna integracja, WMS nie | 759 000 zł | 680–950 tys. zł | 18–24 tyg. | 1,5–2,2 roku |
+| A2 | jak A1, ale 1000–1500 kg i WMS tak | 903 000 zł | 810–1 130 tys. zł | 20–26 tyg. | 1,8–2,6 roku |
 | A3 | jak A1, ale sama mechanika | 516 000 zł | 460–650 tys. zł | 14–20 tyg. | nie liczymy |
 | A4 | pojemniki, 40 m, 1 skręt, 2 miejsca, pełna integracja (z T2) | 239 000 zł | 210–300 tys. zł | 15–21 tyg. | 0,8–1,1 roku |
 
+Zwrot A1 przy wózkach gazowych (T1g) wynosi 1,3–1,8 roku, a przy wózkach diesla (T1d) 1,3–1,9 roku.
+
 Rozbicie A1:
 - przenośniki 280 000 zł;
-- krzyżownice 90 000 zł;
+- krzyżówki i obrotnice 90 000 zł;
 - miejsca odbioru i podania 60 000 zł;
 - sterowanie 108 000 zł;
 - bezpieczeństwo i CE 60 000 zł;
@@ -245,7 +265,7 @@ Rozbicie A1:
 - uruchomienie 35 000 zł;
 - szkolenie 8 000 zł.
 
-**Porównanie:** `materials.md` z 16.11 podawał dla tego scenariusza 420–610 tys. zł. Moje stawki dają 680–950 tys. zł. Którą wersję uważasz za bliższą rynkowi, rozstrzygasz Ty.
+**Porównanie:** `materials.md` z 16.11 podawał dla tego scenariusza 420–610 tys. zł. Stawki agenta dają 680–950 tys. zł. Rafał 29.11: bliższa rynkowi jest wersja ze stawkami agenta. Projekty, które widział, często przekraczały około 1 mln zł, choć to zależy od zakresu.
 
 ---
 
@@ -254,6 +274,7 @@ Rozbicie A1:
 **Działa naprawdę:**
 - przejście całej ścieżki: 5 ekranów, kroki, walidacja pól;
 - obliczenia B2 i A w przeglądarce, według jawnych wzorów, bez AI;
+- wybór napędu wózka i własna cena prądu, gazu albo oleju;
 - przełącznik zwrotu 1, 2 i 3 lata;
 - zakres i komunikaty zależne od odpowiedzi;
 - zwrot w A liczony z danych z B2.
@@ -277,7 +298,7 @@ Rozbicie A1:
 
 ## 7. Źródła
 
-Znalezione w wyszukiwarce 2026-11-24. Liczby pochodzą z wyników wyszukiwania, a samych stron nie otwierałem. W etapie 2, zanim linki trafią na stronę wyniku, otworzę każdy i sprawdzę liczbę.
+Znalezione w wyszukiwarce 2026-11-24 i 2026-11-29. Otwarte i sprawdzone 29.11: S8 (dane z API Eurostatu), S13 (karta PDF) i S14 (strona e-petrol). Pozostałe liczby pochodzą z wyników wyszukiwania. W etapie 2, zanim linki trafią na stronę wyniku, otworzę każdy i sprawdzę liczbę.
 
 - [S1] Płaca minimalna 2026: 4 806 zł brutto (Dz.U. 2025 poz. 1242). [bankier.pl](https://www.bankier.pl/wiadomosc/Placa-minimalna-w-gore-od-stycznia-2026-Znamy-stawke-9009373.html). Tylko punkt odniesienia; nie wchodzi do wzorów.
 - [S2] Operator wózka widłowego, mediana wynagrodzenia całkowitego 6 260 zł brutto, połowa zarabia 5 590–7 000 zł. Sedlak & Sedlak, Ogólnopolskie Badanie Wynagrodzeń; strona nie podaje roku badania. [wynagrodzenia.pl](https://wynagrodzenia.pl/moja-placa/ile-zarabia-operator-wozka-widlowego)
@@ -286,24 +307,26 @@ Znalezione w wyszukiwarce 2026-11-24. Liczby pochodzą z wyników wyszukiwania, 
 - [S5] Kodeks pracy, art. 154 § 1: 20 dni urlopu przy stażu poniżej 10 lat, 26 dni od 10 lat. [ISAP](https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19740240141)
 - [S6] ZUS, „Absencja chorobowa w 2025 roku”: 14,76 dnia na jednego ubezpieczonego (2024: 14,65). [zus.pl, PDF](https://www.zus.pl/documents/10182/39590/Raport+Absencja+chorobowa+w+2025+roku.pdf/b2b8893f-049d-0782-1787-415168d381b3?t=1790249197211)
 - [S7] Zużycie energii w teście VDI 60, wózki elektryczne 2 t: Yale ERP2.0 4,75–5,8 kWh/h ([karta](https://www.yale.com/globalassets/coms/yale/apac/product-brochures/erp20-35mxlg---tech-guide-builder.pdf)), Hyworth 2 t 4,4 kWh/h ([karta](https://hyworthforklifts.com.au/wp-content/uploads/2024/10/A-Hyworth-Forklifts-Info-Fact-Sheets-2T-3-Wheel-Electric-v1-4.pdf)).
-- [S8] Ceny prądu 2026: energia w taryfach URE 495,16 zł/MWh netto, dystrybucja średnio +9,36%. Dotyczy gospodarstw domowych; dla firm średniej nie znalazłem. [infor.pl](https://www.infor.pl/prawo/nowosci-prawne/7482689,ceny-pradu-2026-koniec-z-mrozeniem-ure-gospodarstwa-domowe-zaplaca-w-sumie-3-wiecej-niz-teraz-tanszy-prad-49516-zl-netto-za-1-mwh-drozsza-dystrybucja.html)
-- [S9] Wynajem wózków, pojedyncze ogłoszenia z 11.2026:
-  - Jungheinrich EJC 14 od 990 zł netto/mies.;
-  - Cesab M318 (LPG) od 1 950 zł netto/mies., [otomoto.pl](https://www.otomoto.pl/maszyny-budowlane/oferta/cesab-m318-ID6HTsGx.html).
-
-  To słabe źródło. Lepiej wziąć stawkę z oferty wypożyczalni.
+- [S8] Eurostat, ceny prądu dla odbiorców innych niż gospodarstwa domowe (zbiór `nrg_pc_205`), Polska, I półrocze 2026, w złotych, bez VAT i podatków podlegających odliczeniu. Zużycie 20–499 MWh rocznie: 1,1243 zł/kWh; 500–1 999 MWh: 0,8780 zł/kWh; 2 000–19 999 MWh: 0,7685 zł/kWh. [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table)
+- [S9] Nowe wózki widłowe LPG 2,5 t, pojedyncze ogłoszenia z 11.2026: Heli CPYD25, 74 000 zł netto ([otomoto.pl](https://www.otomoto.pl/oferta/heli-cpyd25-ku1rg3-nowy-wozek-heli-cpyd25-ku1rg3-2-5tony-premium-przesuw-boczny-kabina-ID6I9fqC.html)); Hangcha CPYD25, 72 000 zł netto. Cen nowych wózków elektrycznych nie znalazłem. Słabe źródło.
 - [S10] Utrzymanie przenośników: 3% kosztu inwestycji rocznie, [analiza stanu Kolorado dla przenośnika w kopalni](https://dnrweblink.state.co.us/DRMSSearch/0/doc/741062/Page9.aspx). Wytyczna CEMA (2% konstrukcji, 5% taśmy) jest znana tylko z [forum](https://www.bulk-online.com/en/node/76766). Źródła dotyczą przenośników taśmowych, nie rolkowych paletowych.
 - [S11] Przenośniki paletowe: w ogłoszeniach maszyn używanych są głównie ceny odsprzedaży, np. [machineseeker](https://www.machineseeker.ie/mss/pallet+roller+conveyor?page=2). Cen nowych systemów publicznie nie ma.
 - [S12] Dyrektywa 2006/42/WE, deklaracja włączenia maszyny nieukończonej. [EUR-Lex](https://eur-lex.europa.eu/eli/dir/2006/42/oj)
+- [S13] Jungheinrich DFG/TFG 425–435, karta według VDI 2198 (06/2010). Zużycie w cyklu VDI: DFG 425 (diesel) 2,5 l/h przy 45 cyklach na godzinę i 3,5 l/h przy 60; TFG 425 (gaz) 2,6 kg/h przy 45 cyklach i 3,6 kg/h przy 60. [karta PDF](https://secondowner.com/storage/attachments/dfg_tfg425_435_en(265).pdf)
+- [S14] e-petrol, hurtowe ceny butli LPG 11 kg, 8.09.2026 (tydzień 37): 54,43–60,70 zł netto za butlę, zależnie od województwa. Darmowa strona pokazuje dane przykładowe; aktualne są po zalogowaniu. [e-petrol.pl](https://www.e-petrol.pl/notowania/notowania-cen-hurtowych-butli-lpg)
+- [S15] Cena gazu w butli 11 kg w sprzedaży detalicznej: 85–110 zł brutto, do wózków około 95 zł brutto. Strona bez daty. [pomoc-instalacja.pl](https://pomoc-instalacja.pl/cena-gazu-propan-butan-butla-11-kg)
+- [S16] Badanie okresowe UDT wózka widłowego do 10 t: 250–400 zł, co rok; orientacyjny cennik oddziału UDT w Poznaniu z serwisu pośredniego, niesprawdzony na stronie UDT. [formularze.net](https://formularze.net/instytucje/udt/poznan)
+- [S17] Stawka amortyzacji wózków widłowych: 14% rocznie. [poradnikprzedsiebiorcy.pl](https://poradnikprzedsiebiorcy.pl/-amortyzacja-wozka-widlowego-jaka-metode-wybrac). Przed publikacją sprawdzić w wykazie stawek w ustawie o CIT.
+- [S18] Średnia cena oleju napędowego na stacjach, e-petrol, 25.11.2026: 7,22 zł/l brutto. [motoguru.pl](https://motoguru.pl/na-czasie/ceny-paliw-23-29-listopada-diesel-nawet-po-729-zl-lpg-nizej/)
 - Okres zwrotu: artykuły branżowe podają około 1–2 lat dla prostych systemów przenośnikowych i 3–4 lata dla bardziej złożonych ([Bastian Solutions](https://bastiansolutions.com/blog/roi-factors-in-a-material-handling-automation-project), [TT News](https://ttnews.com/articles/warehouse-automation)). Liczby pochodzą z podsumowania wyszukiwarki i nie sprawdziłem, który artykuł je podaje. Na stronie ich nie używamy.
 
 ---
 
-## 8. Pytania do Rafała
+## 8. Odpowiedzi Rafała (2026-11-29)
 
-1. **Stawki A:** przenośnik paletowy 4 000 zł/m, krzyżownica 45 000 zł, miejsce odbioru lub podania 20 000 zł, sterowanie 25% mechaniki. Czy to blisko rynku?
-2. **Wynajem i serwis wózka:** 24 000 zł rocznie. Znasz lepszą liczbę?
-3. **Energia wózka:** 3 kWh na godzinę pracy i 1,00 zł/kWh netto. Czy przyjąć wózki elektryczne jako domyślne, czy też LPG?
-4. **Utrzymanie systemu:** 4% budżetu rocznie.
-5. **Osoby po automatyzacji:** domyślnie 1 na zmianę.
-6. **Kryterium sukcesu testu** z sekcji 1, pytanie 6: czy tak je zapisać?
+1. **Stawki A:** zostają stawki agenta. Nazewnictwo: nie „krzyżownice”, tylko „krzyżówki, obrotnice”.
+2. **Wózki:** to zwykle środek trwały kupiony przez firmę, a nie wynajem. Liczymy koszt posiadania: amortyzację, serwis i przeglądy UDT (sekcja 3). Rafał przyjął serwis 5 000 zł rocznie.
+3. **Energia:** rozdzielona według napędu: elektryczny, gazowy (propan-butan) i diesel. Klient wybiera napęd i może zmienić cenę domyślną. Rafał przyjął 2 kg gazu na godzinę pracy. Domyślnie wózki elektryczne.
+4. **Utrzymanie systemu:** 4% budżetu rocznie, przyjęte.
+5. **Osoby po automatyzacji:** 1 na zmianę, przyjęte.
+6. **Kryterium sukcesu testu:** przyjęte w brzmieniu z sekcji 1.

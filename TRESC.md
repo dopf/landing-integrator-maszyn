@@ -198,7 +198,7 @@ Szacunek z kwestionariusza jest niewiążący i nie jest ofertą. Projekt koncep
 ### Kalkulator: wejście (kalkulator.html), zmiany
 
 **Pod H1:** Podaj, ile osób i wózków pracuje przy transporcie, a zobaczysz roczny koszt i budżet systemu, który zwróci się w 1–3 lata.
-**Karta „Koszt obecnego transportu”:** Pracę ludzi, którzy wożą ładunki, razem z zastępstwami za urlopy i zwolnienia, oraz wózki i ich energię. Rocznie, w złotych.
+**Karta „Koszt obecnego transportu”:** Pracę ludzi, którzy wożą ładunki, razem z zastępstwami za urlopy i zwolnienia, oraz koszt posiadania wózków i ich prąd albo paliwo. Rocznie, w złotych.
 **Karta „Jawne założenia”:** Liczby, których nie podasz, mają odznakę „Szacunek” i źródło. Wzory oraz to, czego nie liczymy, opisujemy pod wynikiem.
 **Karta „To nie jest oferta”:** bez zmian.
 **Opis strony dla wyszukiwarki:** Policz, ile kosztuje Cię obecny transport wewnętrzny, i zobacz budżet systemu, który zwróci się w 1–3 lata. Szacunek niewiążący.
@@ -209,6 +209,13 @@ Szacunek z kwestionariusza jest niewiążący i nie jest ofertą. Projekt koncep
 **Pasek kroków:** Transport, Ludzie i zmiany, Koszty (było: Stawki), Wynik.
 
 **Krok 1:** bez zmian. Przy „Wózki paletowe” dopisek: ludzie, wózki, energia.
+
+**Nowe pytanie w kroku 1, tylko przy „Wózki widłowe”:** Jaki napęd mają wózki?
+- Elektryczny | Akumulator ładowany z sieci
+- Gazowy | Butle z propanem-butanem
+- Diesel | Olej napędowy
+
+Domyślnie: Elektryczny.
 
 **Krok 2, nagłówek:** Ile osób i ile zmian pracuje przy transporcie?
 - **Osoby przy transporcie na jednej zmianie.** Pomoc: Licz stanowiska, np. operatorów wózków. Zastępstwa za urlopy i zwolnienia doliczymy sami.
@@ -221,36 +228,44 @@ Szacunek z kwestionariusza jest niewiążący i nie jest ofertą. Projekt koncep
 Wpisz pełne koszty pracodawcy. Jeśli ich nie znasz, zostaw wartości przykładowe.
 - **Miesięczny koszt pracodawcy na jedną osobę** (zamiast kosztu godziny), jednostka zł/mies. Pomoc: Wynagrodzenie brutto i składki pracodawcy. Przykład: mediana dla operatora wózka to 6 260 zł brutto, a ze składkami około 7 500 zł. Błąd: Wpisz kwotę od 1 000 do 50 000 zł.
 - **Liczba wózków:** bez zmian.
-- **Wynajem lub leasing i serwis jednego wózka rocznie** (było: Leasing i serwis jednego wózka rocznie). Pomoc: Szacunek: około 2 000 zł miesięcznie za wózek z serwisem. Wpisz swoją kwotę.
+- **Roczny koszt posiadania jednego wózka** (było: Leasing i serwis jednego wózka rocznie), jednostka zł/rok. Pomoc: Amortyzacja, serwis i przeglądy UDT. Przykład dla wózka widłowego: 14% ceny zakupu 80 000 zł, około 5 000 zł serwisu i badanie UDT, razem około 17 000 zł. Jeśli wózki są już zamortyzowane i nie planujesz ich wymiany, wpisz tylko serwis i przeglądy. Wartość przykładowa dla wózka paletowego: 5 000 zł.
+- **Nowe pole, zależne od napędu:**
+  - Przy wózkach elektrycznych i paletowych: **Cena prądu**, zł/kWh netto. Pomoc: Średnia dla firm, które zużywają 500–1 999 MWh rocznie, razem z dystrybucją i opłatami (Eurostat, I półrocze 2026). Jeśli znasz swoją stawkę, wpisz ją. Błąd: Wpisz cenę od 0,30 do 3,00 zł za kWh.
+  - Przy wózkach gazowych: **Cena butli gazu 11 kg**, zł netto. Pomoc: Szacunek: około 70 zł netto za butlę. Wpisz cenę od swojego dostawcy. Błąd: Wpisz cenę od 30 do 300 zł.
+  - Przy wózkach diesla: **Cena oleju napędowego**, zł/l netto. Pomoc: Średnia na stacjach 25.11.2026 to 7,22 zł brutto, czyli 5,87 zł netto. Błąd: Wpisz cenę od 3 do 15 zł za litr.
 
 ### Kalkulator: wynik (wynik.html), zmiany
 
 **Nad nagłówkiem:** Wynik kalkulatora
 **H1:** Ile kosztuje Cię obecny sposób
 **Przełącznik:** Zwrot w: 1 rok, 2 lata, 3 lata. Domyślnie 2 lata.
-**Liczba 1:** {737 000 zł}. Rocznie kosztuje Cię dziś transport wewnętrzny. Odznaka: Szacunek.
-**Liczba 2:** {455 000 zł}. Możliwa oszczędność rocznie, gdy przy transporcie zostanie {1 osoba} na zmianę. Odznaka: Szacunek.
-**Liczba 3:** {910 000 zł}. Budżet systemu, który zwróci się w {2 lata}. Odznaka: Szacunek.
+**Liczba 1:** {712 000 zł}. Rocznie kosztuje Cię dziś transport wewnętrzny. Odznaka: Szacunek.
+**Liczba 2:** {439 000 zł}. Możliwa oszczędność rocznie, gdy przy transporcie zostanie {1 osoba} na zmianę. Odznaka: Szacunek.
+**Liczba 3:** {878 000 zł}. Budżet systemu, który zwróci się w {2 lata}. Odznaka: Szacunek.
 **Komunikat:** Szacunek niewiążący, to nie jest oferta. To budżet, w którym system się zwróci, a nie jego cena. Ogólną cenę dla Twojej hali policzymy w następnym kroku.
 **Komunikat, gdy nie ma oszczędności (zamiast liczb 2 i 3):** Przy tych danych automatyzacja nie obniży kosztu, bo przy transporcie zostaje tyle samo osób co dziś. Zmień liczbę osób po automatyzacji. O innych korzyściach, np. o bezpieczeństwie, porozmawiasz z inżynierem.
 **Odznaka, gdy ktoś wejdzie na wynik bez odpowiedzi:** Dane przykładowe.
 
-**Pas z tabelą, nagłówek:** Skąd {737 000 zł} rocznie
+**Pas z tabelą, nagłówek:** Skąd {712 000 zł} rocznie
 - Składnik | Podstawa | Dziś | Po automatyzacji
 - Praca przy transporcie | {3} os. × {2} zmiany × 8 h × {250} dni ÷ 1 716 h = {7,0} etatu × {7 500} zł × 12 | {629 000 zł} | {210 000 zł}
-- Wózki: wynajem lub leasing i serwis | {3} wózki × {24 000} zł | {72 000 zł} | {24 000 zł}
-- Energia wózków | 3 kWh na godzinę pracy × 1,00 zł za kWh | {36 000 zł} | {12 000 zł}
-- Utrzymanie systemu: serwis, części, energia | 4% budżetu rocznie | 0 zł | {36 000 zł}
-- Razem | | {737 000 zł} | {282 000 zł}
-- Oszczędność rocznie | | | {455 000 zł}
+- Wózki: amortyzacja, serwis, przeglądy UDT | {3} wózki × {17 000} zł | {51 000 zł} | {17 000 zł}
+- Prąd dla wózków | {3 kWh} na godzinę pracy × {0,88} zł za kWh | {32 000 zł} | {11 000 zł}
+  - przy gazie wiersz nazywa się „Gaz dla wózków”: {2 kg} na godzinę pracy × {70} zł za butlę 11 kg;
+  - przy dieslu „Olej napędowy dla wózków”: {2 l} na godzinę pracy × {5,87} zł za litr.
+- Utrzymanie systemu: serwis, części, energia | 4% budżetu rocznie | 0 zł | {35 000 zł}
+- Razem | | {712 000 zł} | {273 000 zł}
+- Oszczędność rocznie | | | {439 000 zł}
 
 **Pod tabelą, „Jak liczymy”:**
 - Etat to 1 716 godzin pracy w roku: 2 008 godzin wymiaru w 2026 r., minus 26 dni urlopu i średnio 10,5 dnia roboczego zwolnień lekarskich.
 - Wózków po automatyzacji ubywa w tej samej proporcji co osób. Wynik zaokrąglamy w górę.
+- Koszt posiadania wózka to amortyzacja (14% ceny zakupu rocznie), serwis i przeglądy UDT.
+- Zużycie prądu, gazu i oleju to około 60% wyniku z testu VDI 60, bo zwykła zmiana jest spokojniejsza niż test.
 - Budżet to oszczędność roczna razy liczba lat zwrotu. To prosty okres zwrotu, bez finansowania, amortyzacji i podatków.
 
-**„Czego nie liczymy”:** Szkód i przestojów przez wózki, kosztów rekrutacji ani przestoju podczas montażu. Oszczędność na pracy jest prawdziwa tylko wtedy, gdy przeniesione osoby zastąpią planowane zatrudnienie albo odejdą naturalnie.
-**Źródła (linki):** wymiar czasu pracy 2026, Kodeks pracy art. 154, ZUS: absencja chorobowa w 2025 r., Sedlak & Sedlak: wynagrodzenia operatorów wózków, składki ZUS pracodawcy, zużycie energii w teście VDI 60.
+**„Czego nie liczymy”:** Szkód i przestojów przez wózki, kosztów rekrutacji, przestoju podczas montażu ani sprzedaży zbędnych wózków. Oszczędność na pracy jest prawdziwa tylko wtedy, gdy przeniesione osoby zastąpią planowane zatrudnienie albo odejdą naturalnie.
+**Źródła (linki):** wymiar czasu pracy 2026, Kodeks pracy art. 154, ZUS: absencja chorobowa w 2025 r., Sedlak & Sedlak: wynagrodzenia operatorów wózków, składki ZUS pracodawcy, zużycie energii w teście VDI 60, Eurostat: ceny prądu dla firm, e-petrol: ceny butli gazowych i oleju napędowego, stawka amortyzacji wózków.
 
 **Dalej, nagłówek:** Sprawdźmy, ile kosztowałby system w Twojej hali.
 Odpowiesz na 8 pytań o ładunek, trasę i zakres. Po podaniu danych kontaktowych od razu zobaczysz ogólną cenę, termin i zwrot.
@@ -277,7 +292,7 @@ Od ładunku zależy typ przenośnika i jego cena.
 **Krok 2, nagłówek:** Jak wygląda trasa?
 Wystarczy szacunek. Dokładne wymiary ustalimy na wizji lokalnej.
 - **Długość trasy** (m). Pomoc: Wartość przykładowa, np. od linii pakowania do magazynu. Błąd: Wpisz długość od 5 do 500 m.
-- **Zmiany kierunku** (szt.). Pomoc: Każdy skręt o 90° to jedna krzyżownica. Błąd: Wpisz liczbę od 0 do 20.
+- **Zmiany kierunku** (szt.). Pomoc: Każdy skręt o 90° to jedna krzyżówka albo obrotnica. Błąd: Wpisz liczbę od 0 do 20.
 - **Miejsca odbioru i podania** (szt.). Pomoc: Miejsca, w których ładunek wjeżdża na przenośnik albo z niego zjeżdża, np. 2 linie pakowania i magazyn. Błąd: Wpisz liczbę od 2 do 20.
 - **Czy trasa zmienia poziom?** Jeden poziom | Zmienia poziom: antresola albo winda. Windy nie ma w tej kwocie, wycenimy ją po rozmowie.
 
@@ -305,7 +320,7 @@ Ogólną cenę zobaczysz od razu. Inżynier sprzedaży zadzwoni, żeby ją z Tob
 **H1:** System transportu {palet} dla Twojej hali
 **Liczba 1:** {680–950 tys. zł}. Netto za cały system z integracją. Odznaka: Szacunek.
 **Liczba 2:** {18–24 tygodnie}. Od zamówienia do uruchomienia. Odznaka: Szacunek.
-**Liczba 3:** {1,5–2,1 roku}. Zwrot inwestycji, policzony z Twoich danych z kalkulatora. Odznaka: Szacunek.
+**Liczba 3:** {1,5–2,2 roku}. Zwrot inwestycji, policzony z Twoich danych z kalkulatora. Odznaka: Szacunek.
 **Komunikat:** Wycena orientacyjna i niewiążąca, to nie jest oferta. Wiążącą ofertę przygotuje inżynier sprzedaży po rozmowie i wizji lokalnej.
 
 Zamiast liczby 3 w szczególnych przypadkach:
@@ -316,7 +331,7 @@ Zamiast liczby 3 w szczególnych przypadkach:
 **Pas z tabelą, nagłówek:** Z czego składa się {759 000 zł}
 - Pozycja | Podstawa | Kwota
 - Przenośniki rolkowe | {70} m × {4 000} zł | {280 000 zł}
-- Krzyżownice | {2} × {45 000} zł | {90 000 zł}
+- Krzyżówki i obrotnice | {2} × {45 000} zł | {90 000 zł}
 - Miejsca odbioru i podania | {3} × {20 000} zł | {60 000 zł}
 - Sterowanie: szafa, PLC, HMI, oprogramowanie | 25% mechaniki | {108 000 zł}
 - Bezpieczeństwo i CE: ocena ryzyka, osłony, kurtyny, deklaracja | 30 000 zł + {3} × 10 000 zł | {60 000 zł}
@@ -327,8 +342,8 @@ Zamiast liczby 3 w szczególnych przypadkach:
 - Razem | | {759 000 zł}
 
 **Pod tabelą:** Widełki od −10% do +25%, bo pierwsze szacunki częściej rosną, niż maleją. Stawki są fikcyjne.
-**W zakresie:** Przenośniki, krzyżownice, miejsca odbioru i podania, sterowanie i szafa, ocena ryzyka i deklaracja zgodności CE dla całego systemu, projekt, montaż, uruchomienie, szkolenie, dokumentacja. {Połączenie z WMS.}
-**W zakresie przy samej mechanice:** Przenośniki, krzyżownice, miejsca odbioru i podania, projekt, montaż mechaniczny, deklaracja włączenia maszyny nieukończonej (dyrektywa 2006/42/WE, link do EUR-Lex).
+**W zakresie:** Przenośniki, krzyżówki i obrotnice, miejsca odbioru i podania, sterowanie i szafa, ocena ryzyka i deklaracja zgodności CE dla całego systemu, projekt, montaż, uruchomienie, szkolenie, dokumentacja. {Połączenie z WMS.}
+**W zakresie przy samej mechanice:** Przenośniki, krzyżówki i obrotnice, miejsca odbioru i podania, projekt, montaż mechaniczny, deklaracja włączenia maszyny nieukończonej (dyrektywa 2006/42/WE, link do EUR-Lex).
 **Poza zakresem:** Prace budowlane i fundamenty. Doprowadzenie zasilania do szafy. Demontaż obecnych urządzeń. {Połączenie z WMS.} {Przy samej mechanice: sterowanie oraz ocena ryzyka i deklaracja zgodności CE dla całości.}
 **Do ustalenia na rozmowie:** Wydajność i wymiary ładunku. {Masa palety.} {Połączenie z WMS: może dodać około 60 tys. zł i 2 tygodnie.} {Winda albo antresola.}
 
@@ -341,4 +356,4 @@ Inżynier sprzedaży sprawdzi założenia i zapyta o to, czego formularz nie wie
 ### Strona główna (index.html)
 
 Teksty bez zmian. 5 przycisków „Oszacuj koszt swojej linii” prowadzi do kalkulator.html.
->> Uwaga agenta: sekcja „Jak pracujemy” obiecuje „Około 20 pytań” i specyfikację wstępną. Nowa ścieżka ma 8 pól w kalkulatorze i 8 pytań w wycenie, bez specyfikacji. Do decyzji później.
+>> Uwaga agenta: sekcja „Jak pracujemy” obiecuje „Około 20 pytań” i specyfikację wstępną. Nowa ścieżka ma 10 pól w kalkulatorze i 8 pytań w wycenie, bez specyfikacji. Do decyzji później.
