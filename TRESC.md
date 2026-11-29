@@ -247,7 +247,6 @@ Wpisz pełne koszty pracodawcy. Jeśli ich nie znasz, zostaw wartości przykład
 **Odznaka, gdy ktoś wejdzie na wynik bez odpowiedzi:** Dane przykładowe.
 **Komunikat przy braku oszczędności, zamiast drugiego zdania zastrzeżenia:** Liczymy z Twoich odpowiedzi i jawnych założeń opisanych pod tabelą.
 **Liczba 2, gdy po automatyzacji nikt nie zostaje:** Możliwa oszczędność rocznie, gdy przy transporcie nie zostanie nikt.
-**Po kliknięciu „Poproś o ogólną wycenę”, dopóki ekranu wyceny nie ma:** Ten ekran jeszcze powstaje. Ogólna wycena będzie gotowa w następnej części budowy prototypu.
 
 **Pas z tabelą, nagłówek:** Skąd {712 000 zł} rocznie
 - Składnik | Podstawa | Dziś | Po automatyzacji
@@ -303,7 +302,7 @@ Wystarczy szacunek. Dokładne wymiary ustalimy na wizji lokalnej.
 - Pełna integracja | Mechanika, sterowanie, bezpieczeństwo i CE, montaż, uruchomienie, szkolenie.
 - Sama mechanika | Przenośniki z montażem. Sterowanie oraz ocena ryzyka i CE dla całości po Twojej stronie.
 
-**Połączenie z systemem magazynowym (WMS):** Tak | Nie | Nie wiem: ustalimy na rozmowie.
+**Połączenie z systemem magazynowym (WMS)**, tylko przy pełnej integracji: Tak | Nie | Nie wiem: ustalimy na rozmowie.
 
 **Krok 4, nagłówek:** Z kim mamy omówić wycenę?
 Ogólną cenę zobaczysz od razu. Inżynier sprzedaży zadzwoni, żeby ją z Tobą omówić.
@@ -311,7 +310,8 @@ Ogólną cenę zobaczysz od razu. Inżynier sprzedaży zadzwoni, żeby ją z Tob
 - Firma. Błąd: Wpisz nazwę firmy.
 - E-mail służbowy. Błąd: Wpisz adres e-mail, np. imie.nazwisko@firma.pl.
 - Telefon. Błąd: Wpisz numer telefonu, np. 600 100 200.
-- [Pole wyboru] Zgadzam się na kontakt w sprawie tej wyceny. Klauzula informacyjna (wersja pokazowa). Błąd: Zaznacz zgodę, żeby zobaczyć wycenę.
+- [Pole wyboru] Zgadzam się na kontakt w sprawie tej wyceny. Błąd: Zaznacz zgodę, żeby zobaczyć wycenę.
+- [Rozwijane] Klauzula informacyjna (wersja pokazowa). Po rozwinięciu: Miejsce na klauzulę informacyjną RODO. Firma Synergy Engineering jest fikcyjna, a w tej wersji pokazowej dane kontaktowe nie są nigdzie wysyłane ani zapisywane.
 
 **Informacja:** To wersja pokazowa. Dane kontaktowe nie są nigdzie wysyłane ani zapisywane.
 [Przycisk w ostatnim kroku] Pokaż wycenę
@@ -321,8 +321,8 @@ Ogólną cenę zobaczysz od razu. Inżynier sprzedaży zadzwoni, żeby ją z Tob
 
 **Nad nagłówkiem:** Ogólna wycena
 **H1:** System transportu {palet} dla Twojej hali
-**Liczba 1:** {680–950 tys. zł}. Netto za cały system z integracją. Odznaka: Szacunek.
-**Liczba 2:** {18–24 tygodnie}. Od zamówienia do uruchomienia. Odznaka: Szacunek.
+**Liczba 1:** {680–950 tys. zł}. Netto za cały system z integracją (przy samej mechanice: netto za przenośniki z montażem, bez sterowania i CE). Odznaka: Szacunek.
+**Liczba 2:** {18–24 tygodnie}. Od zamówienia do uruchomienia (przy samej mechanice: od zamówienia do montażu). Odznaka: Szacunek.
 **Liczba 3:** {1,5–2,2 roku}. Zwrot inwestycji, policzony z Twoich danych z kalkulatora. Odznaka: Szacunek.
 **Komunikat:** Wycena orientacyjna i niewiążąca, to nie jest oferta. Wiążącą ofertę przygotuje inżynier sprzedaży po rozmowie i wizji lokalnej.
 
@@ -331,24 +331,27 @@ Zamiast liczby 3 w szczególnych przypadkach:
 - **Przy samej mechanice:** Zwrot policzymy na rozmowie, bo sterowanie i CE są po Twojej stronie.
 - **Gdy system się nie zwraca:** Przy tych danych system nie zwróci się w ciągu 5 lat. Porozmawiaj z inżynierem: czasem wystarczy krótsza trasa albo mniej miejsc odbioru.
 
-**Pas z tabelą, nagłówek:** Z czego składa się {759 000 zł}
+**Pas z tabelą, nagłówek:** Z czego składa się {760 000 zł}. Odznaka: Założenie: stawki Synergy.
 - Pozycja | Podstawa | Kwota
 - Przenośniki rolkowe | {70} m × {4 000} zł | {280 000 zł}
 - Krzyżówki i obrotnice | {2} × {45 000} zł | {90 000 zł}
 - Miejsca odbioru i podania | {3} × {20 000} zł | {60 000 zł}
-- Sterowanie: szafa, PLC, HMI, oprogramowanie | 25% mechaniki | {108 000 zł}
+- Sterowanie: szafa, PLC, HMI, oprogramowanie | 25% mechaniki ({430 000 zł}) | {108 000 zł}
 - Bezpieczeństwo i CE: ocena ryzyka, osłony, kurtyny, deklaracja | 30 000 zł + {3} × 10 000 zł | {60 000 zł}
 - Projekt i inżynieria | 10% mechaniki i sterowania | {54 000 zł}
-- Montaż | 15% mechaniki | {64 000 zł}
+- Montaż | 15% mechaniki | {65 000 zł}
 - Uruchomienie i testy | ryczałt | {35 000 zł}
-- Szkolenie | ryczałt | {8 000 zł}
-- Razem | | {759 000 zł}
+- Szkolenie operatorów i utrzymania ruchu | ryczałt | {8 000 zł}
+- {Połączenie z WMS | ryczałt | 60 000 zł}
+- Razem | | {760 000 zł}
+- Przy samej mechanice zamiast sterowania, CE, uruchomienia i szkolenia: Projekt i inżynieria | 10% mechaniki; Montaż mechaniczny | 10% mechaniki.
 
-**Pod tabelą:** Widełki od −10% do +25%, bo pierwsze szacunki częściej rosną, niż maleją. Stawki są fikcyjne.
+**Pod tabelą:** Widełki od −10% do +25%, bo pierwsze szacunki częściej rosną, niż maleją. Stawki są fikcyjne. Ceny netto.
+**Sekcja z zakresem, nagłówek:** Co obejmuje ta kwota. Trzy karty: W zakresie, Poza zakresem, Do ustalenia na rozmowie.
 **W zakresie:** Przenośniki, krzyżówki i obrotnice, miejsca odbioru i podania, sterowanie i szafa, ocena ryzyka i deklaracja zgodności CE dla całego systemu, projekt, montaż, uruchomienie, szkolenie, dokumentacja. {Połączenie z WMS.}
-**W zakresie przy samej mechanice:** Przenośniki, krzyżówki i obrotnice, miejsca odbioru i podania, projekt, montaż mechaniczny, deklaracja włączenia maszyny nieukończonej (dyrektywa 2006/42/WE, link do EUR-Lex).
+**W zakresie przy samej mechanice:** Przenośniki, krzyżówki i obrotnice, miejsca odbioru i podania, projekt, montaż mechaniczny, deklaracja włączenia maszyny nieukończonej (dyrektywa 2006/42/WE z linkiem do EUR-Lex; od 20.01.2027 rozporządzenie 2023/1230). Poza zakresem dopisek: Robi je klient albo inny integrator.
 **Poza zakresem:** Prace budowlane i fundamenty. Doprowadzenie zasilania do szafy. Demontaż obecnych urządzeń. {Połączenie z WMS.} {Przy samej mechanice: sterowanie oraz ocena ryzyka i deklaracja zgodności CE dla całości.}
-**Do ustalenia na rozmowie:** Wydajność i wymiary ładunku. {Masa palety.} {Połączenie z WMS: może dodać około 60 tys. zł i 2 tygodnie.} {Winda albo antresola.}
+**Do ustalenia na rozmowie:** Wydajność i wymiary ładunku. {Masa palety: liczymy jak do 1000 kg.} {Połączenie z WMS: może dodać około 60 tys. zł i 2 tygodnie.} {Winda albo antresola: nie ma ich w tej kwocie.}
 
 **Dalej, nagłówek:** Omówmy tę wycenę.
 Inżynier sprzedaży sprawdzi założenia i zapyta o to, czego formularz nie wie, np. o wydajność i ograniczenia hali.

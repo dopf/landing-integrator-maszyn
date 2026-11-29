@@ -50,6 +50,8 @@
         input.dispatchEvent(new Event('input', { bubbles: true }));
       });
     });
+    // spacje tysięcy po wyjściu z pola tylko w polach liczbowych (nie w telefonie, e-mailu ani nazwisku)
+    if (input.inputMode !== 'numeric' && input.inputMode !== 'decimal') return;
     input.addEventListener('blur', function () {
       var n = parseNum(input.value);
       if (!isNaN(n)) input.value = formatNum(n);

@@ -25,6 +25,8 @@
   // ---------- stałe części ekranu ----------
   $('dane-przykladowe').hidden = !wej.przyklad;
   $('zmien').href = 'oszacuj-koszt.html?' + M.doParametrow(d);
+  // do wyceny przekazujemy odpowiedzi z kalkulatora, żeby wycena policzyła zwrot (bez danych przykładowych)
+  $('do-wyceny').href = wej.przyklad ? 'wycena.html' : 'wycena.html?' + M.doParametrow(d);
   $('n-dzis').textContent = zl(w.dzis.suma);
   $('t-suma').textContent = zl(w.dzis.suma);
 

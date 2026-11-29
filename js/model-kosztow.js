@@ -41,7 +41,9 @@
   var LATA = [1, 2, 3];
 
   // ---------- pomocnicze ----------
-  function r1000(x) { return Math.round(x / 1000) * 1000; }   // wiersze tabeli zaokrąglamy do 1 000 zł
+  // Wiersze tabeli zaokrąglamy do 1 000 zł, połówki w górę. Najpierw do pełnych groszy, bo komputer liczy
+  // np. 2 × 45 000 × 1,15 jako 103 499,999…, a to musi dać 104 000 zł, nie 103 000 zł.
+  function r1000(x) { return Math.round(Math.round(x * 100) / 100 / 1000) * 1000; }
 
   // Rodzaj energii: elektryczny, gazowy, diesel, paletowy albo null (ręcznie).
   function rodzajEnergii(d) {
@@ -157,7 +159,142 @@
     return p.toString();
   }
 
+  // =====================================================================
+  // Model A: ogólna wycena systemu (PROTOTYP.md, sekcja 4).
+  // Stawki to Założenie Synergy: fikcyjna firma, liczby wpisał agent, Rafał przyjął 2026-11-29.
+  // =====================================================================
+  var STAWKI_A = {
+    palety:    { metr: 4000, kierunek: 45000, miejsce: 20000 },
+    pojemniki: { metr: 1800, kierunek: 12000, miejsce: 6000 }
+  };
+  var A = {
+    MNOZNIK_CIEZKIE: 1.15,  // palety 1000–1500 kg: przenośnik, krzyżówki i obrotnice
+    STEROWANIE: 0.25,       // szafa, PLC, HMI, okablowanie, oprogramowanie: 25 % mechaniki
+    CE_STALA: 30000,        // ocena ryzyka, osłony, kurtyny z mutingiem, dokumentacja, deklaracja
+    CE_MIEJSCE: 10000,      // + za każde miejsce odbioru lub podania
+    PROJEKT: 0.10,          // projekt i inżynieria: 10 % (mechanika + sterowanie); sama mechanika: 10 % mechaniki
+    MONTAZ: 0.15,           // montaż: 15 % mechaniki; sama mechanika: 10 % mechaniki
+    MONTAZ_MECH: 0.10,
+    URUCHOMIENIE: 35000,
+    SZKOLENIE: 8000,
+    WMS: 60000,
+    DOL: 0.90, GORA: 1.25,  // widełki ceny: od −10 % do +25 %, do pełnych 10 000 zł
+    ZWROT_MAX: 5            // dłuższy zwrot: komunikat, że system się nie zwróci
+  };
+  var POLA_A = {
+    dlugosc: { def: 70, min: 5, max: 500 },
+    skrety:  { def: 2,  min: 0, max: 20 },
+    miejsca: { def: 3,  min: 2, max: 20 }
+  };
+  var WYBORY_A = {
+    ladunek: ['palety-eur', 'palety-przem', 'pojemniki'],
+    masa:    ['do1000', 'do1500', 'niewiem'],
+    poziom:  ['jeden', 'zmienia'],
+    zakres:  ['pelna', 'mechanika'],
+    wms:     ['nie', 'tak', 'niewiem']
+  };
+
+  function domyslneA(transport) {
+    return {
+      ladunek: transport === 'recznie' ? 'pojemniki' : 'palety-eur',
+      masa: 'do1000', dlugosc: 70, skrety: 2, miejsca: 3,
+      poziom: 'jeden', zakres: 'pelna', wms: 'nie'
+    };
+  }
+  function potrzebneA(a) {
+    var p = ['ladunek', 'dlugosc', 'skrety', 'miejsca', 'poziom', 'zakres'];
+    if (a.ladunek !== 'pojemniki') p.push('masa');
+    if (a.zakres === 'pelna') p.push('wms');
+    return p;
+  }
+
+  function zParametrowA(search, transport) {
+    var p = new URLSearchParams(search || '');
+    var a = domyslneA(transport);
+    var przyklad = false;
+    if (WYBORY_A.ladunek.indexOf(p.get('ladunek')) >= 0) a.ladunek = p.get('ladunek'); else przyklad = true;
+    if (WYBORY_A.zakres.indexOf(p.get('zakres')) >= 0) a.zakres = p.get('zakres'); else przyklad = true;
+    potrzebneA(a).forEach(function (k) {
+      if (k === 'ladunek' || k === 'zakres') return;
+      var raw = p.get(k);
+      if (WYBORY_A[k]) {
+        if (WYBORY_A[k].indexOf(raw) >= 0) a[k] = raw; else przyklad = true;
+      } else {
+        var v = raw === null || raw.trim() === '' ? NaN : Number(raw);
+        var f = POLA_A[k];
+        if (isFinite(v) && Math.round(v) === v && v >= f.min && v <= f.max) a[k] = v; else przyklad = true;
+      }
+    });
+    return { dane: a, przyklad: przyklad };
+  }
+  function doParametrowA(a) {
+    var p = new URLSearchParams();
+    potrzebneA(a).forEach(function (k) { p.set(k, String(a[k])); });
+    return p.toString();
+  }
+
+  // Czy w adresie są poprawne odpowiedzi z kalkulatora B2 (potrzebne do zwrotu).
+  function maB2(search) {
+    var p = new URLSearchParams(search || '');
+    return p.has('transport') && !zParametrow(search).przyklad;
+  }
+
+  // mechanika = metry × stawka × mnożnik + zmiany kierunku × stawka × mnożnik + miejsca × stawka
+  // pełna integracja: + sterowanie + bezpieczeństwo i CE + projekt + montaż + uruchomienie + szkolenie (+ WMS)
+  // sama mechanika:   + projekt 10 % mechaniki + montaż mechaniczny 10 % mechaniki
+  // Procenty liczymy od zaokrąglonych wierszy, które widać w tabeli, żeby tabela się sumowała.
+  function liczA(a, brutto) {
+    var palety = a.ladunek !== 'pojemniki';
+    var s = STAWKI_A[palety ? 'palety' : 'pojemniki'];
+    var mn = palety && a.masa === 'do1500' ? A.MNOZNIK_CIEZKIE : 1;
+    var pelna = a.zakres === 'pelna';
+    var wms = pelna && a.wms === 'tak';
+    var poz = {};
+    poz.przenosniki = r1000(a.dlugosc * s.metr * mn);
+    poz.kierunki = r1000(a.skrety * s.kierunek * mn);
+    poz.miejsca = r1000(a.miejsca * s.miejsce);
+    var mechanika = poz.przenosniki + poz.kierunki + poz.miejsca;
+    if (pelna) {
+      poz.sterowanie = r1000(A.STEROWANIE * mechanika);
+      poz.ce = A.CE_STALA + A.CE_MIEJSCE * a.miejsca;
+      poz.projekt = r1000(A.PROJEKT * (mechanika + poz.sterowanie));
+      poz.montaz = r1000(A.MONTAZ * mechanika);
+      poz.uruchomienie = A.URUCHOMIENIE;
+      poz.szkolenie = A.SZKOLENIE;
+      if (wms) poz.wms = A.WMS;
+    } else {
+      poz.projekt = r1000(A.PROJEKT * mechanika);
+      poz.montaz = r1000(A.MONTAZ_MECH * mechanika);
+    }
+    var cena = 0;
+    Object.keys(poz).forEach(function (k) { cena += poz[k]; });
+    var od = Math.floor(cena * A.DOL / 10000 + 1e-9) * 10000;
+    var doo = Math.ceil(cena * A.GORA / 10000 - 1e-9) * 10000;
+
+    // termin [tyg.] = 12 + w górę(metry ÷ 20) + zmiany kierunku (+ 2 przy WMS) (− 4 przy samej mechanice)
+    var termin = 12 + Math.ceil(a.dlugosc / 20 - 1e-9) + a.skrety + (wms ? 2 : 0) - (pelna ? 0 : 4);
+
+    // zwrot [lata] = cena ÷ (OSZCZĘDNOŚĆ BRUTTO z B2 − 4 % × cena), osobno dla obu końców widełek
+    var zwrot = null, bezZwrotu = null;
+    if (!pelna) bezZwrotu = 'mechanika';
+    else if (brutto === null || brutto === undefined) bezZwrotu = 'brak-b2';
+    else {
+      var mOd = brutto - UTRZYMANIE * od, mDo = brutto - UTRZYMANIE * doo;
+      var zOd = mOd > 0 ? od / mOd : Infinity, zDo = mDo > 0 ? doo / mDo : Infinity;
+      if (zOd > A.ZWROT_MAX || !isFinite(zDo)) bezZwrotu = 'nie-zwraca';
+      else zwrot = { od: Math.round(zOd * 10) / 10, do: Math.round(zDo * 10) / 10 };
+    }
+    return {
+      dane: a, palety: palety, mnoznik: mn, pelna: pelna, wms: wms, stawki: s,
+      pozycje: poz, mechanika: mechanika, cena: cena, od: od, do: doo,
+      termin: { od: termin, do: termin + 6 }, zwrot: zwrot, bezZwrotu: bezZwrotu
+    };
+  }
+
   var api = {
+    STAWKI_A: STAWKI_A, A: A, POLA_A: POLA_A, WYBORY_A: WYBORY_A,
+    domyslneA: domyslneA, potrzebneA: potrzebneA, zParametrowA: zParametrowA, doParametrowA: doParametrowA,
+    maB2: maB2, liczA: liczA,
     POLA: POLA, KOSZT_WOZKA: KOSZT_WOZKA, ZUZYCIE: ZUZYCIE, LATA: LATA,
     GODZINY_ETATU: GODZINY_ETATU, GODZINY_ZMIANY: GODZINY_ZMIANY, UTRZYMANIE: UTRZYMANIE, BUTLA_KG: BUTLA_KG,
     CALKOWITE: CALKOWITE, domyslne: domyslne, potrzebne: potrzebne, rodzajEnergii: rodzajEnergii,

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Synergy Engineering · Ogólna wycena systemu transportu: pytania</title>
+  <meta name="description" content="Cztery krótkie kroki: ładunek, trasa, zakres i kontakt. Od razu zobaczysz ogólną cenę, termin i zakres. Wycena niewiążąca, to nie jest oferta.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/synergy-ui.css?v=20261129d">
+</head>
+<body>
+  <a class="skip" href="#main">Przejdź do treści</a>
+
+  <header class="wrap">
+    <div class="nav">
+      <a class="logo" href="index.html" aria-label="Synergy Engineering, strona główna">SYNERGY<small>ENGINEERING</small></a>
+      <nav class="links" aria-label="Główna">
+        <a href="index.html">Jak powstaje linia</a>
+        <a href="kalkulator.html">Kalkulator</a>
+        <a href="kalkulator.html#jak-liczymy">Jak liczymy</a>
+      </nav>
+      <button type="button" class="chip menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+    <nav class="menu-panel" id="menu" aria-label="Główna" hidden>
+      <ul>
+        <li><a href="index.html">Jak powstaje linia</a></li>
+        <li><a href="kalkulator.html">Kalkulator</a></li>
+        <li><a href="kalkulator.html#jak-liczymy">Jak liczymy</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- c14: pojawia się, gdy nagłówek i przyciski kroku są poza ekranem -->
+  <div class="bar" id="bar" hidden>
+    <p><span class="name">Ogólna wycena systemu</span><span class="t-label" id="bar-step">Krok 1 z 5</span></p>
+    <button type="button" class="btn btn-primary btn-sm" id="bar-next">Dalej</button>
+  </div>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="calc-head" id="calc-head">
+        <h1 class="t-display-02">Ogólna wycena systemu transportu</h1>
+        <p class="t-body-sm c-ash intro">Cztery krótkie kroki. Na końcu podasz dane kontaktowe i&nbsp;od razu zobaczysz ogólną cenę, termin i&nbsp;zakres.</p>
+
+        <p class="steps-sum" aria-hidden="true"><span class="t-label" id="sum-n">Krok 1 z 5</span><span class="now" id="sum-l">Ładunek</span></p>
+        <ol class="steps" id="steps" aria-label="Kroki wyceny">
+          <li aria-current="step"><span class="n">01</span><span class="l">Ładunek</span></li>
+          <li><span class="n">02</span><span class="l">Trasa</span></li>
+          <li><span class="n">03</span><span class="l">Zakres</span></li>
+          <li><span class="n">04</span><span class="l">Kontakt</span></li>
+          <li><span class="n">05</span><span class="l">Wycena</span></li>
+        </ol>
+      </div>
+
+      <form class="calc-form" id="wycena" novalidate action="wycena-wynik.html" data-last-label="Pokaż wycenę">
+
+        <!-- KROK 1: ładunek -->
+        <section class="step" data-step="1" aria-labelledby="q1">
+          <fieldset>
+            <legend><h2 class="t-h3" id="q1" tabindex="-1">Co będzie jechać przenośnikiem?</h2></legend>
+            <p class="t-body-sm c-ash q-help">Od ładunku zależy typ przenośnika i&nbsp;jego cena.</p>
+            <div class="opts">
+              <label class="opt">
+                <input type="radio" name="ladunek" value="palety-eur" checked>
+                <span><span class="ot">Palety EUR</span><span class="od">1200&nbsp;×&nbsp;800&nbsp;mm</span></span>
+                <span class="ov"><b class="sel">wybrane</b></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="ladunek" value="palety-przem">
+                <span><span class="ot">Palety przemysłowe</span><span class="od">1200&nbsp;×&nbsp;1000&nbsp;mm</span></span>
+                <span class="ov"><b class="sel">wybrane</b></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="ladunek" value="pojemniki">
+                <span><span class="ot">Pojemniki i&nbsp;kartony</span><span class="od">Do 50&nbsp;kg na sztukę</span></span>
+                <span class="ov"><b class="sel">wybrane</b></span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="sub-q" data-needs="palety">
+            <legend class="t-label">Masa palety z&nbsp;ładunkiem</legend>
+            <div class="opts">
+              <label class="opt">
+                <input type="radio" name="masa" value="do1000" checked>
+                <span><span class="ot">Do 1000&nbsp;kg</span></span>
+                <span class="ov"><b class="sel">wybrane</b></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="masa" value="do1500">
+                <span><span class="ot">1000–1500&nbsp;kg</span><span class="od">Mocniejsze rolki i&nbsp;napędy</span></span>
+                <span class="ov"><b class="sel">wybrane</b></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="masa" value="niewiem">
+                <span><span class="ot">Nie wiem</span><span class="od">Policzymy jak do 1000&nbsp;kg i&nbsp;ustalimy na rozmowie</span></span>
+                <span class="ov"><b class="sel">wybrane</b></span>
+              </label>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- KROK 2: trasa -->
+        <section class="step" data-step="2" aria-labelledby="q2" hidden>
+          <h2 class="t-h3" id="q2" tabindex="-1">Jak wygląda trasa?</h2>
+          <p class="t-body-sm c-ash q-help">Wystarczy szacunek. Dokładne wymiary ustalimy na wizji lokalnej.</p>
+          <div class="stack">
+            <div class="field">
+              <label for="dlugosc">Długość trasy</label>
+              <div class="inp">
+                <input id="dlugosc" name="dlugosc" type="text" inputmode="numeric" autocomplete="off" value="70"
+                  data-min="5" data-max="500" data-step="5" data-int
+                  data-msg-empty="Wpisz długość od 5 do 500 m." data-msg-range="Wpisz długość od 5 do 500 m."
+                  aria-describedby="dlugosc-help dlugosc-err">
+                <span class="u" aria-hidden="true">m</span>
+                <button type="button" class="stepper" data-dir="-" aria-label="Skróć trasę o 5 m">−</button>
+                <button type="button" class="stepper" data-dir="+" aria-label="Wydłuż trasę o 5 m">+</button>
+              </div>
+              <p class="help" id="dlugosc-help">Wartość przykładowa, np. od linii pakowania do magazynu.</p>
+              <p class="help err" id="dlugosc-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="skrety">Zmiany kierunku</label>
+              <div class="inp">
+                <input id="skrety" name="skrety" type="text" inputmode="numeric" autocomplete="off" value="2"
+                  data-min="0" data-max="20" data-step="1" data-int
+                  data-msg-empty="Wpisz liczbę od 0 do 20." data-msg-range="Wpisz liczbę od 0 do 20."
+                  aria-describedby="skrety-help skrety-err">
+                <span class="u" aria-hidden="true">szt.</span>
+                <button type="button" class="stepper" data-dir="-" aria-label="Zmniejsz liczbę zmian kierunku">−</button>
+                <button type="button" class="stepper" data-dir="+" aria-label="Zwiększ liczbę zmian kierunku">+</button>
+              </div>
+              <p class="help" id="skrety-help">Każdy skręt o&nbsp;90° to jedna krzyżówka albo obrotnica.</p>
+              <p class="help err" id="skrety-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="miejsca">Miejsca odbioru i&nbsp;podania</label>
+              <div class="inp">
+                <input id="miejsca" name="miejsca" type="text" inputmode="numeric" autocomplete="off" value="3"
+                  data-min="2" data-max="20" data-step="1" data-int
+                  data-msg-empty="Wpisz liczbę od 2 do 20." data-msg-range="Wpisz liczbę od 2 do 20."
+                  aria-describedby="miejsca-help miejsca-err">
+                <span class="u" aria-hidden="true">szt.</span>
+                <button type="button" class="stepper" data-dir="-" aria-label="Zmniejsz liczbę miejsc odbioru i podania">−</button>
+                <button type="button" class="stepper" data-dir="+" aria-label="Zwiększ liczbę miejsc odbioru i podania">+</button>
+              </div>
+              <p class="help" id="miejsca-help">Miejsca, w&nbsp;których ładunek wjeżdża na przenośnik albo z&nbsp;niego zjeżdża, np. 2&nbsp;linie pakowania i&nbsp;magazyn.</p>
+              <p class="help err" id="miejsca-err" hidden></p>
+            </div>
+            <fieldset>
+              <legend class="t-label">Czy trasa zmienia poziom?</legend>
+              <div class="opts">
+                <label class="opt">
+                  <input type="radio" name="poziom" value="jeden" checked>
+                  <span><span class="ot">Jeden poziom</span></span>
+                  <span class="ov"><b class="sel">wybrane</b></span>
+                </label>
+                <label class="opt">
+                  <input type="radio" name="poziom" value="zmienia">
+                  <span><span class="ot">Zmienia poziom</span><span class="od">Antresola albo winda. Windy nie ma w&nbsp;tej kwocie, wycenimy ją po rozmowie.</span></span>
+                  <span class="ov"><b class="sel">wybrane</b></span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <!-- KROK 3: zakres -->
+        <section class="step" data-step="3" aria-labelledby="q3" hidden>
+          <fieldset>
+            <legend><h2 class="t-h3" id="q3" tabindex="-1">Czego potrzebujesz od nas?</h2></legend>
+            <div class="opts">
+              <label class="opt">
+                <input type="radio" name="zakres" value="pelna" checked>
+                <span><span class="ot">Pełna integracja</span><span class="od">Mechanika, sterowanie, bezpieczeństwo i&nbsp;CE, montaż, uruchomienie, szkolenie.</span></span>
+                <span class="ov"><b class="sel">wybrane</b></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="zakres" value="mechanika">
+                <span><span class="ot">Sama mechanika</span><span class="od">Przenośniki z&nbsp;montażem. Sterowanie oraz ocena ryzyka i&nbsp;CE dla całości po Twojej stronie.</span></span>
+                <span class="ov"><b class="sel">wybrane</b></span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="sub-q" data-needs="pelna">
+            <legend class="t-label">Połączenie z&nbsp;systemem magazynowym (WMS)</legend>
+            <div class="opts">
+              <label class="opt">
+                <input type="radio" name="wms" value="tak">
+                <span><span class="ot">Tak</span></span>
+                <span class="ov"><b class="sel">wybrane</b></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="wms" value="nie" checked>
+                <span><span class="ot">Nie</span></span>
+                <span class="ov"><b class="sel">wybrane</b></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="wms" value="niewiem">
+                <span><span class="ot">Nie wiem</span><span class="od">Ustalimy na rozmowie</span></span>
+                <span class="ov"><b class="sel">wybrane</b></span>
+              </label>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- KROK 4: kontakt. Dane nie trafiają do adresu strony, nie są nigdzie wysyłane ani zapisywane. -->
+        <section class="step" data-step="4" aria-labelledby="q4" hidden>
+          <h2 class="t-h3" id="q4" tabindex="-1">Z&nbsp;kim mamy omówić wycenę?</h2>
+          <p class="t-body-sm c-ash q-help">Ogólną cenę zobaczysz od razu. Inżynier sprzedaży zadzwoni, żeby ją z&nbsp;Tobą omówić.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="imie">Imię i&nbsp;nazwisko</label>
+              <div class="inp">
+                <input id="imie" type="text" autocomplete="name" data-kind="text"
+                  data-msg-empty="Wpisz imię i nazwisko." aria-describedby="imie-err">
+              </div>
+              <p class="help err" id="imie-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="firma">Firma</label>
+              <div class="inp">
+                <input id="firma" type="text" autocomplete="organization" data-kind="text"
+                  data-msg-empty="Wpisz nazwę firmy." aria-describedby="firma-err">
+              </div>
+              <p class="help err" id="firma-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="email">E-mail służbowy</label>
+              <div class="inp">
+                <input id="email" type="email" inputmode="email" autocomplete="email" data-kind="email"
+                  data-msg-empty="Wpisz adres e-mail, np. imie.nazwisko@firma.pl." data-msg-range="Wpisz adres e-mail, np. imie.nazwisko@firma.pl."
+                  aria-describedby="email-err">
+              </div>
+              <p class="help err" id="email-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="telefon">Telefon</label>
+              <div class="inp">
+                <input id="telefon" type="tel" inputmode="tel" autocomplete="tel" data-kind="tel"
+                  data-msg-empty="Wpisz numer telefonu, np. 600 100 200." data-msg-range="Wpisz numer telefonu, np. 600 100 200."
+                  aria-describedby="telefon-err">
+              </div>
+              <p class="help err" id="telefon-err" hidden></p>
+            </div>
+            <div class="field field-chk">
+              <label class="chk">
+                <input type="checkbox" id="zgoda" data-kind="check"
+                  data-msg-empty="Zaznacz zgodę, żeby zobaczyć wycenę." aria-describedby="zgoda-err">
+                <span class="box" aria-hidden="true"></span>
+                <span class="t">Zgadzam się na kontakt w&nbsp;sprawie tej wyceny.</span>
+              </label>
+              <p class="help err" id="zgoda-err" hidden></p>
+              <details class="clause">
+                <summary>Klauzula informacyjna (wersja pokazowa)</summary>
+                <p class="t-caption c-ash">Miejsce na klauzulę informacyjną RODO. Firma Synergy Engineering jest fikcyjna, a&nbsp;w&nbsp;tej wersji pokazowej dane kontaktowe nie są nigdzie wysyłane ani zapisywane.</p>
+              </details>
+            </div>
+          </div>
+          <div class="callout form-info">
+            <span class="ic" aria-hidden="true">i</span>
+            <p><b>To wersja pokazowa.</b> <span>Dane kontaktowe nie są nigdzie wysyłane ani zapisywane.</span></p>
+          </div>
+        </section>
+
+        <div class="actions" id="step-actions">
+          <button type="button" class="btn btn-secondary" id="back" hidden>Wstecz</button>
+          <button type="submit" class="btn btn-primary" id="next"><span id="next-t">Dalej</span></button>
+        </div>
+        <p class="t-caption c-ash calc-note">Wycena niewiążąca, to nie jest oferta.</p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="wrap site-foot">
+    <div class="in">
+      <p class="t-caption c-ash">Projekt koncepcyjny: firma Synergy Engineering i&nbsp;przykłady na tej stronie są fikcyjne.</p>
+      <p class="t-caption c-ash">Materiał stanowi jedynie informację i&nbsp;nie zawiera porad prawnych.</p>
+    </div>
+  </footer>
+
+  <script src="js/synergy-ui.js?v=20261129b"></script>
+  <script src="js/model-kosztow.js?v=20261129d"></script>
+  <script src="js/kroki.js?v=20261129b"></script>
+  <script src="js/wycena.js?v=20261129b"></script>
+</body>
+</html>

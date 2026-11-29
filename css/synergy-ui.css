@@ -208,6 +208,29 @@ button,input{font:inherit;color:inherit}
 @media (max-width:600px){ .field{max-width:none} }
 
 /* --------------------------------------------------------------------------
+   c17 Pole wyboru (zgoda). Prawdziwy checkbox ukryty wizualnie, kwadrat 22 px, r 3.
+   Zaznaczone: wypełnienie gold i znaczek ink (stan wybrany). Błąd: ramka 2 px signal-red.
+   -------------------------------------------------------------------------- */
+.chk{position:relative;display:flex;gap:12px;align-items:flex-start;cursor:pointer;font:400 16px/22px var(--sans);color:var(--bone)}
+.chk input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.chk .box{flex:none;width:22px;height:22px;border-radius:var(--r-in);border:1px solid var(--graphite-2);background:var(--carbon);display:grid;place-items:center;transition:border-color .15s,background-color .15s}
+.chk:hover .box{border-color:var(--ash)}
+.chk input:checked + .box{background:var(--gold);border-color:var(--gold)}
+.chk input:checked + .box::after{content:"";width:6px;height:11px;margin-top:-3px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.chk input:focus-visible + .box{outline:2px solid var(--gold-hi);outline-offset:3px}
+.chk input[aria-invalid="true"] + .box{border:2px solid var(--signal-red)}
+.field label.chk{font:400 16px/22px var(--sans)}   /* treść zgody zwykłym tekstem, nie jak etykieta pola */
+.field-chk{max-width:none}
+.field-chk .help{padding-left:34px}
+.clause{padding-left:34px;font:400 13px/18px var(--sans);color:var(--ash)}
+.clause summary{list-style:none}                       /* bez trójkąta przeglądarki: żadnych strzałek */
+.clause summary::-webkit-details-marker{display:none}
+.clause summary{cursor:pointer;color:var(--bone);text-decoration:underline;text-decoration-color:var(--graphite-2);text-underline-offset:3px;width:max-content;max-width:100%}
+.clause summary:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:var(--r)}
+.clause p{margin-top:8px;max-width:56ch}
+.step .form-info{margin-top:32px}
+
+/* --------------------------------------------------------------------------
    c08 Kroki. Telefon: same linie + „Krok 2 z 4” nad nimi.
    -------------------------------------------------------------------------- */
 .steps{display:flex;list-style:none;margin:0;padding:0;border-top:1px solid var(--graphite-2)}
@@ -240,6 +263,14 @@ button,input{font:inherit;color:inherit}
 .res .num.decision{color:var(--gold)}            /* tylko jedna liczba: ta, o którą chodzi w decyzji */
 .res .cap{font:400 15px/22px var(--sans);color:var(--ash);margin-top:10px}
 .res .tag{margin-top:12px}
+/* Liczba z zakresem i jednostką (wycena): „680–950” w 72 px, „tys. zł” mniejsze, jak jednostka na odczycie.
+   Jednostka może zejść do następnego wiersza, sama liczba nie łamie się w środku. */
+.res .num.rng{white-space:normal}
+.res .num.rng .v{white-space:nowrap}
+.res .num.rng small{font:600 30px/1 var(--cond);margin-left:.05em;white-space:nowrap}
+@media (max-width:900px){ .res .num.rng small{font-size:24px} }
+.res > .res-note{display:flex;align-items:center}
+.res .res-note .callout{width:100%}
 @media (max-width:1100px) and (min-width:901px){ .res .num{font-size:60px;line-height:62px} }
 @media (max-width:900px){
   .res{grid-template-columns:1fr}
@@ -285,6 +316,8 @@ table.cost tr.tot td{border-bottom:0;font-weight:600;color:var(--gold-hi);border
 .callout.error .ic{border-color:var(--signal-red);color:var(--signal-red)}
 .callout b{color:var(--bone);font-weight:600}
 .callout span{color:var(--ash)}
+.callout a{color:var(--bone);text-decoration:underline;text-decoration-color:var(--ash);text-underline-offset:3px}
+.callout a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:var(--r-tag)}
 
 /* --------------------------------------------------------------------------
    c13 Karta treści i karta-scena
@@ -397,6 +430,18 @@ table.cost tr.sav td{font-weight:600;border-bottom:0}
   table.cost.cmp th:last-child,table.cost.cmp td:last-child{padding-right:0}
   table.cost.cmp .sub{font-size:13px;line-height:18px}
 }
+/* Wycena: zakres w kartach c13 (na czerni) i rozmowa na pasie c16. Rytm: liczby, pas z tabelą, zakres, pas z rozmową. */
+.scope{padding-top:96px}
+.scope h2{margin-bottom:24px}
+.scope .card h3{margin-bottom:12px}
+.scope ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.scope a{color:var(--bone);text-decoration-color:var(--ash);text-underline-offset:3px}
+.scope a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.talk{margin-top:96px}
+.talk .t-body-sm{margin-top:8px;max-width:36em}
+.talk .actions{margin-top:28px}
+.talk .callout{margin-top:20px;max-width:640px}
+@media (max-width:900px){ .scope{padding-top:64px} .talk{margin-top:64px} }
 /* Długi przycisk na telefonie łamie się na dwie linie zamiast poszerzać stronę (reguła 12 skilla). */
 @media (max-width:600px){
   .actions .btn{white-space:normal;height:auto;min-height:var(--h-lg);padding-top:12px;padding-bottom:12px;line-height:22px;text-align:center}

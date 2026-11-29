@@ -1,0 +1,141 @@
+// Wycena A, wynik (wycena-wynik.html). Czyta odpowiedzi z adresu strony, liczy je w js/model-kosztow.js
+// i wypełnia cenę, termin, zwrot, tabelę rozbicia ceny i zakres. Zwrot liczy z odpowiedzi kalkulatora B2.
+(function () {
+  'use strict';
+  var M = window.SynergyModel, UI = window.SynergyUI;
+  if (!M || !UI || !document.getElementById('wycena-liczby')) return;
+
+  var NB = ' ';
+  function $(id) { return document.getElementById(id); }
+  function zl(n) { return UI.formatNum(n) + NB + 'zł'; }
+  function tys(n) { return UI.formatNum(Math.round(n / 1000)); }
+  function dziesietna(n) { return n.toFixed(1).replace('.', ','); }
+  function odmiana(n, jeden, kilka, wiele) {
+    if (n === 1) return jeden;
+    var j = n % 10, d = n % 100;
+    return j >= 2 && j <= 4 && (d < 12 || d > 14) ? kilka : wiele;
+  }
+  function zakresTxt(od, doo, f) { return od === doo ? f(od) : f(od) + '–' + f(doo); }
+  function liczbaZJednostka(el, wartosc, jednostka) {
+    el.innerHTML = '<span class="v"></span> <small></small>';   // spacja: tu jednostka może zejść do nowego wiersza
+    el.querySelector('.v').textContent = wartosc;
+    el.querySelector('small').textContent = jednostka;
+  }
+  function lista(el, punkty) {
+    el.innerHTML = '';
+    punkty.forEach(function (p) {
+      var li = document.createElement('li');
+      if (typeof p === 'string') li.textContent = p; else li.appendChild(p);
+      el.appendChild(li);
+    });
+  }
+
+  var search = window.location.search;
+  var b2 = M.maB2(search) ? M.zParametrow(search).dane : null;
+  var wej = M.zParametrowA(search, b2 && b2.transport);
+  var a = wej.dane;
+  var w = M.liczA(a, b2 ? M.liczB2(b2).brutto : null);
+
+  // ---------- nagłówek i liczby ----------
+  $('dane-przykladowe').hidden = !wej.przyklad;
+  $('h-ladunek').textContent = w.palety ? 'palet' : 'pojemników i' + NB + 'kartonów';
+  $('zmien').href = 'wycena.html?' + (b2 ? M.doParametrow(b2) + '&' : '') + M.doParametrowA(a);
+
+  liczbaZJednostka($('n-cena'), zakresTxt(w.od, w.do, tys), 'tys.' + NB + 'zł');
+  $('c-cena').textContent = w.pelna ? 'netto za cały system z integracją' : 'netto za przenośniki z montażem, bez sterowania i CE';
+  liczbaZJednostka($('n-termin'), w.termin.od + '–' + w.termin.do, odmiana(w.termin.do, 'tydzień', 'tygodnie', 'tygodni'));
+  $('c-termin').textContent = w.pelna ? 'od zamówienia do uruchomienia' : 'od zamówienia do montażu';
+
+  var msg = $('zwrot-msg-t');
+  if (w.zwrot) {
+    liczbaZJednostka($('n-zwrot'), zakresTxt(w.zwrot.od, w.zwrot.do, dziesietna), 'roku');
+  } else {
+    $('zwrot-num').hidden = true;
+    $('zwrot-msg').hidden = false;
+    var b = document.createElement('b'), s = document.createElement('span');
+    if (w.bezZwrotu === 'brak-b2') {
+      b.textContent = 'Zwrotu nie policzymy bez kosztu obecnego transportu.';
+      var link = document.createElement('a');
+      link.href = 'oszacuj-koszt.html';
+      link.textContent = 'Policz koszt obecnego transportu';
+      s.appendChild(link);
+    } else if (w.bezZwrotu === 'mechanika') {
+      b.textContent = 'Zwrot policzymy na rozmowie,';
+      s.textContent = 'bo sterowanie i CE są po Twojej stronie.';
+    } else {
+      b.textContent = 'Przy tych danych system nie zwróci się w ciągu ' + M.A.ZWROT_MAX + ' lat.';
+      s.textContent = 'Porozmawiaj z inżynierem: czasem wystarczy krótsza trasa albo mniej miejsc odbioru.';
+    }
+    msg.appendChild(b); msg.appendChild(document.createTextNode(' ')); msg.appendChild(s);
+  }
+
+  // ---------- tabela rozbicia ceny ----------
+  var st = w.stawki, P = w.pozycje;
+  var mn = w.mnoznik !== 1 ? ' × ' + String(w.mnoznik).replace('.', ',') : '';
+  var rows = [];
+  function row(nazwa, podstawa, kwota, klasa) { rows.push([nazwa, podstawa, kwota, klasa]); }
+  row(w.palety ? 'Przenośniki rolkowe' : 'Przenośniki rolkowe do pojemników', a.dlugosc + NB + 'm × ' + zl(st.metr) + mn, P.przenosniki);
+  if (a.skrety > 0) row('Krzyżówki i obrotnice', a.skrety + ' × ' + zl(st.kierunek) + mn, P.kierunki);
+  row('Miejsca odbioru i podania', a.miejsca + ' × ' + zl(st.miejsce), P.miejsca);
+  if (w.pelna) {
+    row('Sterowanie: szafa, PLC, HMI, oprogramowanie', Math.round(M.A.STEROWANIE * 100) + NB + '% mechaniki (' + zl(w.mechanika) + ')', P.sterowanie);
+    row('Bezpieczeństwo i CE: ocena ryzyka, osłony, kurtyny, deklaracja', zl(M.A.CE_STALA) + ' + ' + a.miejsca + ' × ' + zl(M.A.CE_MIEJSCE), P.ce);
+    row('Projekt i inżynieria', Math.round(M.A.PROJEKT * 100) + NB + '% mechaniki i sterowania (' + zl(w.mechanika + P.sterowanie) + ')', P.projekt);
+    row('Montaż', Math.round(M.A.MONTAZ * 100) + NB + '% mechaniki', P.montaz);
+    row('Uruchomienie i testy', 'ryczałt', P.uruchomienie);
+    row('Szkolenie operatorów i utrzymania ruchu', 'ryczałt', P.szkolenie);
+    if (w.wms) row('Połączenie z WMS', 'ryczałt', P.wms);
+  } else {
+    row('Projekt i inżynieria', Math.round(M.A.PROJEKT * 100) + NB + '% mechaniki (' + zl(w.mechanika) + ')', P.projekt);
+    row('Montaż mechaniczny', Math.round(M.A.MONTAZ_MECH * 100) + NB + '% mechaniki', P.montaz);
+  }
+  row('Razem', '', w.cena, 'tot');
+  var body = $('t-body');
+  body.innerHTML = '';
+  rows.forEach(function (r) {
+    var tr = document.createElement('tr');
+    if (r[3]) tr.className = r[3];
+    [r[0], r[1], zl(r[2])].forEach(function (t, i) {
+      var td = document.createElement('td');
+      td.textContent = t;
+      if (i === 2) td.className = 'n';
+      // na telefonie kolumna „Podstawa” znika, a jej treść stoi pod nazwą pozycji
+      if (i === 0 && r[1]) {
+        var sub = document.createElement('span');
+        sub.className = 'sub';
+        sub.textContent = r[1];
+        td.appendChild(sub);
+      }
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+  $('t-cena').textContent = zl(w.cena);
+
+  // ---------- zakres ----------
+  var wZakresie, poza = ['Prace budowlane i fundamenty.', 'Doprowadzenie zasilania do szafy.', 'Demontaż obecnych urządzeń.'];
+  var ustal = ['Wydajność i wymiary ładunku.'];
+  if (w.pelna) {
+    wZakresie = ['Przenośniki, krzyżówki i obrotnice, miejsca odbioru i podania.', 'Sterowanie i szafa.',
+      'Ocena ryzyka i deklaracja zgodności CE dla całego systemu.', 'Projekt, montaż, uruchomienie, szkolenie, dokumentacja.'];
+    if (w.wms) wZakresie.push('Połączenie z WMS.');
+    if (a.wms === 'nie') poza.push('Połączenie z WMS.');
+    if (a.wms === 'niewiem') ustal.push('Połączenie z WMS: może dodać około 60 tys. zł i 2 tygodnie.');
+  } else {
+    var dekl = document.createElement('span');
+    dekl.appendChild(document.createTextNode('Deklaracja włączenia maszyny nieukończonej ('));
+    var eur = document.createElement('a');
+    eur.href = 'https://eur-lex.europa.eu/eli/dir/2006/42/oj';
+    eur.textContent = 'dyrektywa 2006/42/WE';
+    eur.rel = 'noopener';
+    dekl.appendChild(eur);
+    dekl.appendChild(document.createTextNode('; od 20.01.2027 rozporządzenie 2023/1230).'));
+    wZakresie = ['Przenośniki, krzyżówki i obrotnice, miejsca odbioru i podania.', 'Projekt i montaż mechaniczny.', dekl];
+    poza.push('Sterowanie oraz ocena ryzyka i deklaracja zgodności CE dla całości. Robi je klient albo inny integrator.');
+  }
+  if (w.palety && a.masa === 'niewiem') ustal.push('Masa palety: liczymy jak do 1000 kg.');
+  if (a.poziom === 'zmienia') ustal.push('Winda albo antresola: nie ma ich w tej kwocie.');
+  lista($('l-w'), wZakresie);
+  lista($('l-poza'), poza);
+  lista($('l-ustal'), ustal);
+})();

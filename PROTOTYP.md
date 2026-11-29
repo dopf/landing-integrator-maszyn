@@ -168,7 +168,7 @@ OSZCZĘDNOŚĆ      = OSZCZĘDNOŚĆ BRUTTO − utrzymanie
 | 2 | Miejsca odbioru i podania | 2–20 | 3 |
 | 2 | Czy trasa zmienia poziom? | jeden poziom; zmienia poziom (antresola, winda) | jeden poziom |
 | 3 Zakres | Czego potrzebujesz? | pełna integracja; sama mechanika z montażem | pełna integracja |
-| 3 | Połączenie z systemem magazynowym (WMS) | tak; nie; nie wiem | nie |
+| 3 | Połączenie z systemem magazynowym (WMS), tylko przy pełnej integracji | tak; nie; nie wiem | nie |
 | 4 Kontakt | Imię i nazwisko, firma, e-mail służbowy, telefon, zgoda na kontakt | wymagane; nic nie jest wysyłane ani zapisywane | puste |
 
 ### Stawki (Założenie Synergy, do poprawy przez Rafała)
@@ -250,12 +250,14 @@ Utrzymanie w T1: 18 000, 35 000 i 51 000 zł rocznie dla 1, 2 i 3 lat.
 
 | # | Dane | Cena (suma) | Widełki | Termin | Zwrot z T1 |
 |---|---|---|---|---|---|
-| A1 | palety EUR do 1000 kg, 70 m, 2 skręty, 3 miejsca, pełna integracja, WMS nie | 759 000 zł | 680–950 tys. zł | 18–24 tyg. | 1,5–2,2 roku |
-| A2 | jak A1, ale 1000–1500 kg i WMS tak | 903 000 zł | 810–1 130 tys. zł | 20–26 tyg. | 1,8–2,6 roku |
+| A1 | palety EUR do 1000 kg, 70 m, 2 skręty, 3 miejsca, pełna integracja, WMS nie | 760 000 zł | 680–950 tys. zł | 18–24 tyg. | 1,5–2,2 roku |
+| A2 | jak A1, ale 1000–1500 kg i WMS tak | 905 000 zł | 810–1 140 tys. zł | 20–26 tyg. | 1,8–2,7 roku |
 | A3 | jak A1, ale sama mechanika | 516 000 zł | 460–650 tys. zł | 14–20 tyg. | nie liczymy |
 | A4 | pojemniki, 40 m, 1 skręt, 2 miejsca, pełna integracja (z T2) | 239 000 zł | 210–300 tys. zł | 15–21 tyg. | 0,8–1,1 roku |
 
 Zwrot A1 przy wózkach gazowych (T1g) wynosi 1,3–1,8 roku, a przy wózkach diesla (T1d) 1,3–1,9 roku.
+
+Przypadki A policzone 2026-11-29 w przeglądarce (`js/model-kosztow.js`). Procenty liczymy od zaokrąglonych wierszy, które widać w tabeli, a połówki zaokrąglamy w górę. Dlatego A1 to 760 000 zł, a nie 759 000 zł z pierwszej wersji (montaż 64 500 zł daje 65 000 zł), a A2 to 905 000 zł.
 
 Rozbicie A1:
 - przenośniki 280 000 zł;
@@ -264,7 +266,7 @@ Rozbicie A1:
 - sterowanie 108 000 zł;
 - bezpieczeństwo i CE 60 000 zł;
 - projekt 54 000 zł;
-- montaż 64 000 zł;
+- montaż 65 000 zł;
 - uruchomienie 35 000 zł;
 - szkolenie 8 000 zł.
 
