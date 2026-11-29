@@ -754,7 +754,7 @@ Proporcja 24 : 14 w logo jest decyzją Rafała [P]. Wersaliki w logo są wpisane
 
 **Typografia**: liczba Semi Condensed 600, 72 / 72, cyfry tabelaryczne; podpis Barlow 400, 15 / 22, ash [P].
 
-**Zachowanie i treść.** Liczby nie łamią się na dwa wiersze [P]. Przełącznik „Zwrot w” podmienia liczbę decyzji [A]. **Wszystkie liczby są przykładowe** i nie zależą jeszcze od odpowiedzi; prawdziwy model obliczeń powstanie w kolejnym etapie [P]. Podpis mówi, czym jest liczba („rocznie kosztuje Cię dziś transport wewnętrzny”) [P].
+**Zachowanie i treść.** Liczby nie łamią się na dwa wiersze [P]. Przełącznik „Zwrot w” (1, 2 albo 3 lata) przelicza oszczędność i liczbę decyzji [A]. W v1 wszystkie liczby były przykładowe; od 2026-11-29 (quest Prototype Forge) liczy je `js/model-kosztow.js` z odpowiedzi kalkulatora, a bez odpowiedzi wynik ma odznakę „Dane przykładowe” [A]. Podpis mówi, czym jest liczba („rocznie kosztuje Cię dziś transport wewnętrzny”) [P].
 
 **Zalecane i niewskazane**
 

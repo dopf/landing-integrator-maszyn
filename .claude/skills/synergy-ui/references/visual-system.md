@@ -72,7 +72,7 @@ Odrzucone: niebieski Apple `#0071E3` (rolę przejmuje złoto), kanty 0 px Carbon
 1. Główne CTA (złoty przycisk). Najwyżej jedno na ekranie.
 2. Stan wybrany i aktywny: ramka karty wyboru, aktywny filtr, aktywny segment przełącznika, fokus pola.
 3. Aktualny krok w krokach (c08).
-4. Liczba, o którą chodzi w decyzji (np. budżet systemu, który zwróci się w 1–2 lata).
+4. Liczba, o którą chodzi w decyzji (np. budżet systemu, który zwróci się w 1–3 lata).
 
 Do tego dwa użycia pochodne: eyebrow w złocie na ekranie „jedna myśl” i nad wynikiem (c15, c09) oraz jedno wyróżnione słowo w haśle (c02). Odznaki nie są złote. Złoto nigdy nie służy jako gradient, połysk, ornament, tło sekcji ani kolor wszystkich liczb wyniku.
 

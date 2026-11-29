@@ -38,13 +38,15 @@ Komponenty: c08 + c06 + c07 + c14 (+ c05, c12). Wzory: [c08](specimens/c08-steps
 Komponenty: c09 + c10 + c11 + c12 + c16 (+ c05, c03). Wzory: [c09](specimens/c09-res.png), [c10](specimens/c10-table.png), [c11](specimens/c11-tag.png), [c12](specimens/c12-callout.png), [c16](specimens/c16-band.png).
 
 - Eyebrow `t-kicker` w złocie („Wynik kalkulatora”), pod nim nagłówek `t-h2`, po prawej przełącznik c05.
-- 2–3 liczby `t-num-xl` w rzędzie, rozdzielone cienkimi liniami jak odczyty na panelu. Każda: podpis 15 ash pod spodem i odznaka c11 („Liczba przykładowa”, „Założenie: 250 dni”, „Szacunek”). **Złota jest tylko jedna**: liczba decyzji, czyli budżet systemu, który zwróci się w 1–2 lata. Roczny koszt obecnego stanu jest bone.
+- 2–3 liczby `t-num-xl` w rzędzie, rozdzielone cienkimi liniami jak odczyty na panelu. Każda: podpis 15 ash pod spodem i odznaka c11 („Liczba przykładowa”, „Założenie: 250 dni”, „Szacunek”). **Złota jest tylko jedna**: liczba decyzji, czyli budżet systemu, który zwróci się w 1–3 lata. Roczny koszt obecnego stanu jest bone.
 - Kolejność mechanizmu B2: najpierw korzyść, potem cena. Pierwsza liczba to roczny koszt obecnego sposobu, dopiero potem budżet systemu i czas zwrotu.
 - Tuż przy liczbach (obok albo bezpośrednio pod nimi, przed tabelą) komunikat c12: **„Szacunek niewiążący, to nie jest oferta.”** Nie chowaj go na dole strony.
 - Pod liczbami, na pasie c16 z linią urwania (odstęp 72 px nad linią), tabela c10: składnik / podstawa / rocznie, wiersz „Razem” z linią `--gold-lo` i tekstem gold-hi. W kolumnie „Podstawa” założenia jawnie („założenie: 250 dni pracy”). Pod tabelą „Wszystkie kwoty przykładowe”.
 - Opcjonalnie przełącznik c05 („1 rok / 2 lata”, „rocznie / miesięcznie”) nad liczbami (aktywny segment ma tekst gold-hi: to stan wybrany, nie drugie CTA).
 - Jedno złote CTA na końcu, np. „Umów rozmowę z inżynierem”. Obok najwyżej przycisk drugi („Zmień dane”).
-- **Liczby są stałe i przykładowe** (System Weaver). Nie licz ich w JavaScripcie na podstawie wymyślonych stawek; prawdziwy model z jawnymi wzorami powstanie w questcie Prototype Forge. Liczby muszą być ze sobą spójne (suma tabeli = liczba roczna).
+- **Liczby liczy model** `js/model-kosztow.js` (Prototype Forge, 2026-11-29) z odpowiedzi w adresie strony; ekran tylko je wyświetla. Bez odpowiedzi w adresie: wartości domyślne i odznaka „Dane przykładowe”. Liczby muszą być ze sobą spójne (suma tabeli = liczba roczna), więc wiersze zaokrągla model, a sumy liczy z zaokrąglonych wierszy.
+- Tabela „dziś i po automatyzacji” ma 4 kolumny: składnik / podstawa / dziś / po automatyzacji, a pod nią wiersz „Oszczędność rocznie” (pogrubiony, bez złota). Na telefonie (≤ 600 px) kolumna „Podstawa” znika, a jej treść stoi pod nazwą składnika (`.sub`), żeby obie kwoty były widoczne bez przewijania.
+- Stan „brak oszczędności” (po automatyzacji tyle samo osób co dziś): komunikat c12 zamiast liczb 2 i 3, bez przełącznika lat, a złotym przyciskiem jest „Zmień dane”.
 - Telefon: liczby jedna pod drugą (52/54) z linią między nimi, w tabeli kwoty widoczne bez przewijania (zawija się „Podstawa”), komunikat c12 zaraz pod liczbami.
 
 ## 4. Treść i wyjaśnienia („Jak liczymy”, „Zakres”)
@@ -94,7 +96,7 @@ Otwórz każdy zrzut i obok niego obrazy wzorcowe użytych komponentów z `speci
 - [ ] Najwyżej jedno złote CTA widoczne na ekranie (licz też nawigację i pasek c14).
 - [ ] Pas c16: co druga funkcja, na całą szerokość okna (lewa krawędź 0, prawa = `innerWidth`), linia urwania `--gold-lo` dokładnie na górnej krawędzi pasa, zygzak pośrodku; ekran z jedną funkcją bez pasa.
 - [ ] Żadnych pigułek: wszystkie zaokrąglenia to 4 px (`--r`), 3 px (`--r-in`) albo 2 px (odznaka); żadnych cieni. Skryptem: zbiór `borderTopLeftRadius` wszystkich widocznych elementów (wyjątek: ukryte `input type=radio`, 50 %).
-- [ ] Brak przewijania strony w bok na 390 px i 320 px (sprawdź `document.documentElement.scrollWidth <= innerWidth`; przy emulacji telefonu za szeroka treść poszerza `innerWidth`, np. 329 zamiast 320). W tabeli kwoty widoczne bez przewijania.
+- [ ] Brak przewijania strony w bok na 390 px i 320 px. Porównuj z **zadaną szerokością**, nie z `innerWidth`: `scrollWidth <= 390 && innerWidth === 390`, bo przy emulacji telefonu za szeroka treść poszerza też `innerWidth` (np. 402 zamiast 390) i porównanie z nim zawsze wychodzi dobrze. Sprawdź też, czy nic w `<main>` (poza samym `.wrap`) nie wchodzi na prawy margines 24 px. Przejdź **każdy krok** formularza, nie tylko pierwszy. W tabeli kwoty widoczne bez przewijania.
 - [ ] Polskie znaki w długim haśle wyglądają dobrze (ogonki, kreski nad literami nie są ucięte).
 - [ ] Stany: fokus, wybrane, błąd, nieaktywne są widoczne i działają (nie tylko narysowane).
 - [ ] Każda zmyślona liczba ma odznakę („Założenie”, „Szacunek”, „Liczba przykładowa”).

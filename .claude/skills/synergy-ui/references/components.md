@@ -118,7 +118,7 @@ Kartę buduj jako `<label class="opt">` z ukrytym wizualnie `<input type="radio"
 .field{display:flex;flex-direction:column;gap:8px;max-width:340px}
 .field label,.field .lbl{font:600 16px/22px var(--sans);color:var(--bone)}
 .inp{display:flex;align-items:center;height:var(--h-lg);border-radius:var(--r);background:var(--carbon);border:1px solid var(--graphite-2);padding:0 5px 0 16px;gap:8px}
-.inp input{flex:1;min-width:0;background:transparent;border:0;color:var(--bone);font:500 18px/1 var(--sans);font-variant-numeric:tabular-nums;outline:none}
+.inp input{flex:1;width:0;min-width:0;background:transparent;   /* width:0: bez wrodzonej szerokości pola (reguła 15) */border:0;color:var(--bone);font:500 18px/1 var(--sans);font-variant-numeric:tabular-nums;outline:none}
 .inp .u{font:400 15px/1 var(--sans);color:var(--ash);white-space:nowrap}
 .inp .stepper{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:var(--r-in);background:var(--void);color:var(--bone);font:500 20px/1 var(--sans);border:1px solid var(--graphite-2);cursor:pointer}
 .inp .stepper:hover{border-color:var(--ash)}
