@@ -53,9 +53,11 @@ Lista z Live 5:
 | 1. Określ, co chcesz sprawdzić | sekcja 1, pytania 1–2 |
 | 2. Wybierz zadanie użytkownika | sekcja 1, pytania 2–3, i sekcja 2 |
 | 3. Zdecyduj, co musi działać | sekcje 3, 4 i 6 |
-| 4. Zbuduj prototyp z agentem | etapy 2 i 3 |
-| 5. Przejdź zadanie samodzielnie | etap 4: Twoje przejście i karta zapisu |
-| 6. Pokaż prototyp na Circle | etap 4: szkic posta z sekcji 1 i 6 |
+| 4. Zbuduj prototyp z agentem | najpierw kalkulator (ekrany 1–3), potem wycena (ekrany 4–5); małe zmiany sprawdzane w przeglądarce |
+| 5. Przejdź zadanie samodzielnie | Twoje przejście ścieżki i karta zapisu |
+| 6. Pokaż prototyp na Circle | screenshot do questa i post ze szkicem z sekcji 1 i 6 |
+
+Kroki 1–3 zamknięte 2026-11-29. Dalej numerujemy pracę krokami questa, bez osobnych etapów.
 
 ---
 
@@ -134,7 +136,8 @@ OSZCZĘDNOŚĆ      = OSZCZĘDNOŚĆ BRUTTO − utrzymanie
 (sprawdzenie: BUDŻET = lata × OSZCZĘDNOŚĆ)
 ```
 
-- Wiersze tabeli zaokrąglamy do 1 000 zł, a sumy liczymy z zaokrąglonych wierszy, żeby tabela się sumowała.
+- Wiersze tabeli zaokrąglamy do 1 000 zł (połówki w górę, np. 10 500 zł do 11 000 zł), a sumy liczymy z zaokrąglonych wierszy, żeby tabela się sumowała.
+- Wzory są w `js/model-kosztow.js`. Przypadki z sekcji 5 sprawdza w przeglądarce test z 2026-11-29.
 - Okres zwrotu jest prosty: bez finansowania, amortyzacji i podatków.
 
 ### Czego nie liczymy (napiszemy to pod tabelą)
@@ -237,7 +240,7 @@ zwrot [lata] = cena ÷ (OSZCZĘDNOŚĆ BRUTTO z B2 − 4% × cena), osobno dla o
 | T1g | jak T1, ale gazowe, 70 zł za butlę | 833 000 zł (gaz 153 000) | 278 000 zł (gaz 51 000) | 534 000 / 534 000 zł | 514 000 / 1 028 000 zł | 496 000 / 1 488 000 zł |
 | T1g2 | jak T1g, ale 90 zł za butlę (zmiana ceny przez klienta) | 876 000 zł (gaz 196 000) | 292 000 zł (gaz 65 000) | 562 000 / 562 000 zł | 541 000 / 1 082 000 zł | 521 000 / 1 563 000 zł |
 | T1d | jak T1, ale diesel, 5,87 zł/l | 821 000 zł (olej 141 000) | 274 000 zł (olej 47 000) | 526 000 / 526 000 zł | 506 000 / 1 012 000 zł | 488 000 / 1 464 000 zł |
-| T2 | ręcznie, 4 os., 1 zmiana, 250 dni, 6 500 zł, po: 1 os. | 364 000 zł | 91 000 zł | 263 000 / 263 000 zł | 253 000 / 506 000 zł | 244 000 / 732 000 zł |
+| T2 | ręcznie, 4 os., 1 zmiana, 250 dni, 6 500 zł, po: 1 os. | 364 000 zł | 91 000 zł | 262 000 / 262 000 zł | 253 000 / 506 000 zł | 244 000 / 732 000 zł |
 | T3 | jak T1, ale po: 3 os. | 712 000 zł | 712 000 zł | stan „brak oszczędności” | | |
 | T4 | wózki paletowe, 2 os., 3 zmiany, 300 dni, 7 000 zł, 2 wózki × 5 000 zł, 0,88 zł/kWh, po: 1 os. | 721 000 zł (praca 705 000, wózki 10 000, prąd 6 000; 8,39 etatu) | 360 000 zł | 347 000 / 347 000 zł | 334 000 / 668 000 zł | 322 000 / 966 000 zł |
 
@@ -298,7 +301,7 @@ Rozbicie A1:
 
 ## 7. Źródła
 
-Znalezione w wyszukiwarce 2026-11-24 i 2026-11-29. Otwarte i sprawdzone 29.11: S8 (dane z API Eurostatu), S13 (karta PDF) i S14 (strona e-petrol). Pozostałe liczby pochodzą z wyników wyszukiwania. W etapie 2, zanim linki trafią na stronę wyniku, otworzę każdy i sprawdzę liczbę.
+Znalezione w wyszukiwarce 2026-11-24 i 2026-11-29. Otwarte i sprawdzone 29.11: S8 (dane z API Eurostatu), S13 (karta PDF) i S14 (strona e-petrol). Pozostałe liczby pochodzą z wyników wyszukiwania. W kroku 4, zanim linki trafią na stronę wyniku, otworzę każdy i sprawdzę liczbę.
 
 - [S1] Płaca minimalna 2026: 4 806 zł brutto (Dz.U. 2025 poz. 1242). [bankier.pl](https://www.bankier.pl/wiadomosc/Placa-minimalna-w-gore-od-stycznia-2026-Znamy-stawke-9009373.html). Tylko punkt odniesienia; nie wchodzi do wzorów.
 - [S2] Operator wózka widłowego, mediana wynagrodzenia całkowitego 6 260 zł brutto, połowa zarabia 5 590–7 000 zł. Sedlak & Sedlak, Ogólnopolskie Badanie Wynagrodzeń; strona nie podaje roku badania. [wynagrodzenia.pl](https://wynagrodzenia.pl/moja-placa/ile-zarabia-operator-wozka-widlowego)
