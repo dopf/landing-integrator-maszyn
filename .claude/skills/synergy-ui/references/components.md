@@ -1,4 +1,4 @@
-# Komponenty Synergy (c01–c16)
+# Komponenty Synergy (c01–c17)
 
 Każdy komponent ma obraz wzorcowy w `specimens/`. **Od 2026-11-19 obrazy pokazują styl B „przemysłowy”** (Barlow, narożniki 4 px, bez Mono i pigułek). Wyrenderowano je z wzornika `specimens/wzornik.html`, który używa prawdziwego arkusza projektu `css/synergy-ui.css`. **Otwórz obraz narzędziem do podglądu, zanim zbudujesz komponent.** Nazwa pliku nie zastępuje patrzenia.
 
@@ -28,6 +28,7 @@ Wartości w nawiasach to tokeny z `assets/tokens.css`.
 | c14 | Przypięty pasek | [c14-bar.png](specimens/c14-bar.png) | Pojawia się po przewinięciu; nazwa kalkulatora (Semi Condensed 600 18) + „Krok 2 z 4” (`t-label` ash); po prawej złote CTA sm albo przełącznik; tło `rgba(18,18,20,.8)` + `backdrop-filter: blur(20px)`, r 4 | — | Apple |
 | c15 | Ekran „jedna myśl” | [c15-hero.png](specimens/c15-hero.png) | Eyebrow `t-kicker` złoty, hasło display, jedno zdanie body-lg, jedno CTA + najwyżej jedno drugie; reszta niżej | Telefon: hasło 48 px | Apple |
 | c16 | Pas sekcji i linia urwania | [c16-band.png](specimens/c16-band.png) | Sekcja na całą szerokość okna, tło carbon, treść w `.wrap`; na górnej krawędzi linia 1 px `--gold-lo` z zygzakiem 18 × 20 px pośrodku, jak linia urwania na rysunku technicznym. Karty w pasie: tło void | Co druga funkcja ekranu; ekran z jedną funkcją bez pasa. Padding 88 / 96 px (telefon 64 / 72) | rysunek techniczny (linia urwania); decyzja Rafała 2026-11-23 |
+| c17 | Pole wyboru i pole tekstowe | [c17-chk.png](specimens/c17-chk.png) | Pole wyboru: prawdziwy `checkbox` ukryty wizualnie, kwadrat 22 px, r 3, ramka `--graphite-2`, treść obok Barlow 400 16 bone (nie jak etykieta pola). Pole tekstowe: c07 bez jednostki i bez − / + (imię, firma, e-mail, telefon) | Pole wyboru: zaznaczone gold ze znaczkiem `--ink` (stan wybrany) / fokus obwódka gold-hi / błąd ramka 2 px `--signal-red` + komunikat, co zrobić. Rozwijana klauzula (`details`) bez trójkąta przeglądarki | wycena A, Prototype Forge 2026-11-29 |
 
 ## Wzorcowy CSS
 
@@ -254,3 +255,18 @@ Decyzja Rafała 2026-11-23 (wariant 3 z tablicy): ekran na samej czerni „ma ma
 ```
 
 Pas to sekcja pełnej szerokości z `.wrap` w środku. Nie rozciągaj `.wrap` przez `100vw`: `100vw` liczy też pasek przewijania i przesuwa stronę w bok. Linia jest tylko w `--gold-lo`, nigdy w pełnym `--gold` (konkurowałaby ze złotym przyciskiem). Jeden zygzak pośrodku, bez strzałek, numerów i podpisów przy linii.
+
+### c17 Pole wyboru i pole tekstowe
+
+```css
+.chk{position:relative;display:flex;gap:12px;align-items:flex-start;cursor:pointer;font:400 16px/22px var(--sans);color:var(--bone)}
+.chk input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.chk .box{flex:none;width:22px;height:22px;border-radius:var(--r-in);border:1px solid var(--graphite-2);background:var(--carbon);display:grid;place-items:center}
+.chk input:checked + .box{background:var(--gold);border-color:var(--gold)}
+.chk input:checked + .box::after{content:"";width:6px;height:11px;margin-top:-3px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.chk input:focus-visible + .box{outline:2px solid var(--gold-hi);outline-offset:3px}
+.chk input[aria-invalid="true"] + .box{border:2px solid var(--signal-red)}
+.field label.chk{font:400 16px/22px var(--sans)}
+```
+
+Pole wyboru buduj jako `<label class="chk">` z `<input type="checkbox">`, pustym `<span class="box">` i treścią. Komunikat błędu (`.help.err`) i rozwijana klauzula stoją pod spodem z wcięciem 34 px. Pole tekstowe to `.inp` z samym `<input>` (`type="email"` / `"tel"`, `autocomplete`), bez jednostki i − / +. **Dane kontaktowe nie mają atrybutu `name`**: przeglądarka nie dopisze ich do adresu strony nawet bez JavaScriptu, a skrypt sprawdza je tylko w przeglądarce.

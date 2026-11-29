@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wzornik synergy-ui</title>
   <!--
-    Wzornik komponentów c01–c16 w stylu B „przemysłowy” (2026-11-19, c16 od 2026-11-23).
+    Wzornik komponentów c01–c17 w stylu B „przemysłowy” (2026-11-19, c16 od 2026-11-23, c17 od 2026-11-29).
     Używa prawdziwego arkusza projektu, więc otwieraj go przez lokalny serwer
     uruchomiony w katalogu projektu, np.:
       python -m http.server 8080
       http://localhost:8080/.claude/skills/synergy-ui/references/specimens/wzornik.html
-    Obrazy c01…c16.png w tym folderze to zrzuty sekcji tej strony przy szerokości 1440 px.
-    Po zmianie stylu odśwież obrazy: zrzut elementu każdej sekcji (#c01 … #c16).
+    Obrazy c01…c17.png w tym folderze to zrzuty sekcji tej strony przy szerokości 1440 px.
+    Po zmianie stylu odśwież obrazy: zrzut elementu każdej sekcji (#c01 … #c17).
   -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../../../../css/synergy-ui.css?v=20261129">
+  <link rel="stylesheet" href="../../../../../css/synergy-ui.css?v=20261129d">
   <style>
     body{padding:24px 0}
     .sp{width:1200px;margin:0 auto 24px;padding:32px;background:var(--void);border:1px solid var(--graphite)}
@@ -257,6 +257,36 @@
     </div>
   </div>
   <p class="sp-note">Pas: cała szerokość okna, tło carbon, co druga funkcja ekranu. Na górnej krawędzi linia 1&nbsp;px w&nbsp;ciemnym złocie (gold-lo) z&nbsp;zygzakiem pośrodku, jak linia urwania na rysunku technicznym. Karty w&nbsp;pasie mają tło void.</p>
+</section>
+
+<section class="sp" id="c17">
+  <p class="sp-h">c17 Pole wyboru i&nbsp;pole tekstowe (dane kontaktowe, od 2026-11-29)</p>
+  <div class="sp-cols">
+    <div class="field">
+      <label for="t1">E-mail służbowy</label>
+      <div class="inp"><input id="t1" type="email" value="jan.kowalski@firma.pl"></div>
+      <p class="help">Pole tekstowe: c07 bez jednostki i&nbsp;bez − / +.</p>
+    </div>
+    <div class="field">
+      <label for="t2">Telefon</label>
+      <div class="inp"><input id="t2" type="tel" value="600 100" aria-invalid="true"></div>
+      <p class="help err">Wpisz numer telefonu, np. 600 100 200.</p>
+    </div>
+    <div></div>
+  </div>
+  <div class="sp-cols" style="margin-top:28px">
+    <div class="field field-chk">
+      <label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="t">Zgadzam się na kontakt w&nbsp;sprawie tej wyceny.</span></label>
+    </div>
+    <div class="field field-chk">
+      <label class="chk"><input type="checkbox" checked><span class="box" aria-hidden="true"></span><span class="t">Zgadzam się na kontakt w&nbsp;sprawie tej wyceny.</span></label>
+    </div>
+    <div class="field field-chk">
+      <label class="chk"><input type="checkbox" aria-invalid="true"><span class="box" aria-hidden="true"></span><span class="t">Zgadzam się na kontakt w&nbsp;sprawie tej wyceny.</span></label>
+      <p class="help err">Zaznacz zgodę, żeby zobaczyć wycenę.</p>
+    </div>
+  </div>
+  <p class="sp-note">Pole wyboru: kwadrat 22&nbsp;px, r&nbsp;3, ramka graphite-2; zaznaczone: wypełnienie gold i&nbsp;znaczek ink (stan wybrany); błąd: ramka 2&nbsp;px signal-red i&nbsp;komunikat, co zrobić. Treść zgody zwykłym tekstem, nie jak etykieta pola.</p>
 </section>
 
 </body>
