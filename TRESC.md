@@ -226,10 +226,10 @@ Domyślnie: Elektryczny.
 
 **Krok 3, nagłówek:** Ile kosztuje praca i wózki?
 Wpisz pełne koszty pracodawcy. Jeśli ich nie znasz, zostaw wartości przykładowe.
-- **Miesięczny koszt pracodawcy na jedną osobę** (zamiast kosztu godziny), jednostka zł/mies. Pomoc: Wynagrodzenie brutto i składki pracodawcy. Przykład: mediana dla operatora wózka to 6 260 zł brutto, a ze składkami około 7 500 zł. Błąd: Wpisz kwotę od 1 000 do 50 000 zł.
+- **Miesięczny koszt pracodawcy na jedną osobę** (zamiast kosztu godziny), jednostka zł/mies. Pomoc: Wynagrodzenie brutto i składki pracodawcy. Przykład: mediana dla operatora wózka to 6 260 zł brutto, a ze składkami około 7 500 zł. Błąd: Wpisz kwotę od 1 000 do 50 000 zł. Błąd, puste pole: Wpisz kwotę, np. 7 500.
 - **Liczba wózków:** bez zmian.
-- **Roczny koszt posiadania jednego wózka** (było: Leasing i serwis jednego wózka rocznie), jednostka zł/rok. Pomoc: Amortyzacja, serwis i przeglądy UDT. Przykład dla wózka widłowego: 14% ceny zakupu 80 000 zł, około 5 000 zł serwisu i badanie UDT, razem około 17 000 zł. Jeśli wózki są już zamortyzowane i nie planujesz ich wymiany, wpisz tylko serwis i przeglądy. Wartość przykładowa dla wózka paletowego: 5 000 zł.
-- **Nowe pole, zależne od napędu:**
+- **Roczny koszt posiadania jednego wózka** (było: Leasing i serwis jednego wózka rocznie), jednostka zł/rok. Pomoc: Amortyzacja, serwis i przeglądy UDT. Przykład dla wózka widłowego: 14% ceny zakupu 80 000 zł, około 5 000 zł serwisu i badanie UDT, razem około 17 000 zł. Jeśli wózki są już zamortyzowane i nie planujesz ich wymiany, wpisz tylko serwis i przeglądy. Wartość przykładowa dla wózka paletowego: 5 000 zł. Błąd: Wpisz kwotę od 0 do 500 000 zł. Błąd, puste pole: Wpisz kwotę, np. 17 000. Przy zmianie wózków widłowych na paletowe wartość przykładowa zmienia się sama, jeśli nie wpisałeś własnej.
+- **Nowe pole, zależne od napędu** (przy pustym polu błąd: Wpisz cenę, np. 0,88 / 70 / 5,87):
   - Przy wózkach elektrycznych i paletowych: **Cena prądu**, zł/kWh netto. Pomoc: Średnia dla firm, które zużywają 500–1 999 MWh rocznie, razem z dystrybucją i opłatami (Eurostat, I półrocze 2026). Jeśli znasz swoją stawkę, wpisz ją. Błąd: Wpisz cenę od 0,30 do 3,00 zł za kWh.
   - Przy wózkach gazowych: **Cena butli gazu 11 kg**, zł netto. Pomoc: Szacunek: około 70 zł netto za butlę. Wpisz cenę od swojego dostawcy. Błąd: Wpisz cenę od 30 do 300 zł.
   - Przy wózkach diesla: **Cena oleju napędowego**, zł/l netto. Pomoc: Średnia na stacjach 25.11.2026 to 7,22 zł brutto, czyli 5,87 zł netto. Błąd: Wpisz cenę od 3 do 15 zł za litr.
@@ -245,6 +245,9 @@ Wpisz pełne koszty pracodawcy. Jeśli ich nie znasz, zostaw wartości przykład
 **Komunikat:** Szacunek niewiążący, to nie jest oferta. To budżet, w którym system się zwróci, a nie jego cena. Ogólną cenę dla Twojej hali policzymy w następnym kroku.
 **Komunikat, gdy nie ma oszczędności (zamiast liczb 2 i 3):** Przy tych danych automatyzacja nie obniży kosztu, bo przy transporcie zostaje tyle samo osób co dziś. Zmień liczbę osób po automatyzacji. O innych korzyściach, np. o bezpieczeństwie, porozmawiasz z inżynierem.
 **Odznaka, gdy ktoś wejdzie na wynik bez odpowiedzi:** Dane przykładowe.
+**Komunikat przy braku oszczędności, zamiast drugiego zdania zastrzeżenia:** Liczymy z Twoich odpowiedzi i jawnych założeń opisanych pod tabelą.
+**Liczba 2, gdy po automatyzacji nikt nie zostaje:** Możliwa oszczędność rocznie, gdy przy transporcie nie zostanie nikt.
+**Po kliknięciu „Poproś o ogólną wycenę”, dopóki ekranu wyceny nie ma:** Ten ekran jeszcze powstaje. Ogólna wycena będzie gotowa w następnej części budowy prototypu.
 
 **Pas z tabelą, nagłówek:** Skąd {712 000 zł} rocznie
 - Składnik | Podstawa | Dziś | Po automatyzacji

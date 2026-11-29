@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Synergy Engineering · Kalkulator kosztu transportu: wynik</title>
-  <meta name="description" content="Przykładowy wynik kalkulatora: roczny koszt obecnego transportu wewnętrznego i budżet systemu, który zwróci się w 1–2 lata. Szacunek niewiążący.">
+  <meta name="description" content="Wynik kalkulatora: roczny koszt obecnego transportu wewnętrznego i budżet systemu, który zwróci się w 1–3 lata. Szacunek niewiążący.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/synergy-ui.css?v=20261123">
+  <link rel="stylesheet" href="css/synergy-ui.css?v=20261129">
 </head>
 <body>
   <a class="skip" href="#main">Przejdź do treści</a>
@@ -33,46 +33,55 @@
   </header>
 
   <!--
-    LICZBY STAŁE I PRZYKŁADOWE (System Weaver). Nie wynikają z odpowiedzi w kalkulatorze.
-    Spójność: 504 000 + 72 000 + 9 000 + 15 000 = 600 000 zł;
-    oszczędność 75 % × 600 000 = 450 000 zł; budżet: 450 000 × 1 = 450 000 zł, × 2 = 900 000 zł.
-    Prawdziwy model z jawnymi wzorami: quest Prototype Forge.
+    Liczby liczy js/model-kosztow.js z odpowiedzi w adresie strony (wzory: PROTOTYP.md, sekcja 3).
+    Bez odpowiedzi w adresie strona liczy dla wartości domyślnych i pokazuje odznakę „Dane przykładowe”.
+    Liczby w tym pliku to wartości domyślne (przypadek T1) na wypadek wyłączonego JavaScriptu.
   -->
   <main id="main">
     <section class="wrap result" aria-labelledby="res-h">
       <p class="t-kicker c-gold">Wynik kalkulatora</p>
       <div class="result-title">
-        <h1 class="t-h2" id="res-h">Ile kosztuje Cię obecny sposób</h1>
-        <div class="payback">
+        <div class="ttl">
+          <h1 class="t-h2" id="res-h">Ile kosztuje Cię obecny sposób</h1>
+          <span class="tag" id="dane-przykladowe" hidden>Dane przykładowe</span>
+        </div>
+        <div class="payback" id="payback">
           <span class="t-label c-ash" id="zwrot-l">Zwrot w</span>
-          <div class="seg" role="radiogroup" aria-labelledby="zwrot-l" data-switch="wynik-liczby">
+          <div class="seg" role="radiogroup" aria-labelledby="zwrot-l">
             <label><input type="radio" name="zwrot" value="1">1&nbsp;rok</label>
             <label><input type="radio" name="zwrot" value="2" checked>2&nbsp;lata</label>
+            <label><input type="radio" name="zwrot" value="3">3&nbsp;lata</label>
           </div>
         </div>
       </div>
 
-      <div class="res" id="wynik-liczby">
+      <div class="res" id="wynik-liczby" aria-live="polite">
         <div>
-          <p class="num">600&nbsp;000&nbsp;zł</p>
+          <p class="num" id="n-dzis">712&nbsp;000&nbsp;zł</p>
           <p class="cap">rocznie kosztuje Cię dziś transport wewnętrzny</p>
-          <span class="tag">Liczba przykładowa</span>
-        </div>
-        <div>
-          <p class="num">450&nbsp;000&nbsp;zł</p>
-          <p class="cap">możliwa oszczędność rocznie po automatyzacji</p>
-          <span class="tag">Założenie: 75&nbsp;% kosztu</span>
-        </div>
-        <div aria-live="polite">
-          <p class="num decision" data-v1="450&nbsp;000&nbsp;zł" data-v2="900&nbsp;000&nbsp;zł">900&nbsp;000&nbsp;zł</p>
-          <p class="cap" data-v1="budżet systemu, który zwróci się w&nbsp;1&nbsp;rok" data-v2="budżet systemu, który zwróci się w&nbsp;2&nbsp;lata">budżet systemu, który zwróci się w&nbsp;2&nbsp;lata</p>
           <span class="tag">Szacunek</span>
+        </div>
+        <div data-gdy="oszczednosc">
+          <p class="num" id="n-osz">439&nbsp;000&nbsp;zł</p>
+          <p class="cap" id="c-osz">możliwa oszczędność rocznie, gdy przy transporcie zostanie 1&nbsp;osoba na zmianę</p>
+          <span class="tag">Szacunek</span>
+        </div>
+        <div data-gdy="oszczednosc">
+          <p class="num decision" id="n-bud">878&nbsp;000&nbsp;zł</p>
+          <p class="cap" id="c-bud">budżet systemu, który zwróci się w&nbsp;2&nbsp;lata</p>
+          <span class="tag">Szacunek</span>
+        </div>
+        <div class="res-msg" data-gdy="brak" hidden>
+          <div class="callout">
+            <span class="ic" aria-hidden="true">i</span>
+            <p><b>Przy tych danych automatyzacja nie obniży kosztu, bo przy transporcie zostaje tyle samo osób co dziś.</b> <span>Zmień liczbę osób po automatyzacji. O&nbsp;innych korzyściach, np. o&nbsp;bezpieczeństwie, porozmawiasz z&nbsp;inżynierem.</span></p>
+          </div>
         </div>
       </div>
 
-      <div class="callout">
+      <div class="callout" id="zastrzezenie">
         <span class="ic" aria-hidden="true">i</span>
-        <p><b>Szacunek niewiążący, to nie jest oferta.</b> <span>To wynik dla danych przykładowych, a&nbsp;nie dla Twoich odpowiedzi. Cenę systemu ustalamy dopiero po rozmowie z&nbsp;naszymi inżynierami.</span></p>
+        <p><b>Szacunek niewiążący, to nie jest oferta.</b> <span id="zastrzezenie-t">To budżet, w&nbsp;którym system się zwróci, a&nbsp;nie jego cena. Ogólną cenę dla Twojej hali policzymy w&nbsp;następnym kroku.</span></p>
       </div>
     </section>
 
@@ -80,40 +89,42 @@
       <div class="brk" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 18 20" focusable="false"><polyline points="0,10 6,2 12,18 18,10" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></div>
       <div class="wrap">
       <div class="breakdown-head">
-        <h2 class="t-h4" id="tab-h">Skąd 600&nbsp;000&nbsp;zł rocznie</h2>
-        <span class="tag">Liczby przykładowe</span>
+        <h2 class="t-h4" id="tab-h">Skąd <span id="t-suma">712&nbsp;000&nbsp;zł</span> rocznie</h2>
+        <span class="tag">Szacunek</span>
       </div>
       <div class="tbl-wrap" tabindex="0" role="region" aria-labelledby="tab-h">
-        <table class="cost">
+        <table class="cost cmp">
           <thead>
-            <tr><th scope="col">Składnik</th><th scope="col">Podstawa</th><th scope="col" class="n">Rocznie</th></tr>
+            <tr><th scope="col">Składnik</th><th scope="col">Podstawa</th><th scope="col" class="n">Dziś</th><th scope="col" class="n">Po automatyzacji</th></tr>
           </thead>
-          <tbody>
-            <tr><td>Praca przy transporcie</td><td>3 osoby × 2 zmiany × 8&nbsp;h × 250&nbsp;dni × 42&nbsp;zł/h</td><td class="n">504&nbsp;000&nbsp;zł</td></tr>
-            <tr><td>Wózki: leasing i&nbsp;serwis</td><td>3 wózki × 24&nbsp;000&nbsp;zł</td><td class="n">72&nbsp;000&nbsp;zł</td></tr>
-            <tr><td>Energia</td><td>założenie: 3&nbsp;000&nbsp;zł na wózek</td><td class="n">9&nbsp;000&nbsp;zł</td></tr>
-            <tr><td>Szkody i&nbsp;przestoje</td><td>założenie: 15&nbsp;000&nbsp;zł rocznie</td><td class="n">15&nbsp;000&nbsp;zł</td></tr>
-            <tr class="tot"><td>Razem</td><td></td><td class="n">600&nbsp;000&nbsp;zł</td></tr>
-          </tbody>
+          <tbody id="t-body"></tbody>
         </table>
       </div>
       <div class="foot">
-        <p class="t-label c-ash">Wszystkie kwoty przykładowe</p>
-        <p class="t-caption c-ash">Oszczędność to założenie: po automatyzacji zostaje 25&nbsp;% obecnego kosztu, np. obsługa, serwis i&nbsp;energia systemu. Budżet systemu to oszczędność roczna razy liczba lat zwrotu.</p>
+        <h3 class="t-h6">Jak liczymy</h3>
+        <ul class="t-body-sm c-ash">
+          <li>Etat to 1&nbsp;716 godzin pracy w&nbsp;roku: 2&nbsp;008 godzin wymiaru w&nbsp;2026&nbsp;r., minus 26 dni urlopu i&nbsp;średnio 10,5 dnia roboczego zwolnień lekarskich.</li>
+          <li>Wózków po automatyzacji ubywa w&nbsp;tej samej proporcji co osób. Wynik zaokrąglamy w&nbsp;górę.</li>
+          <li>Koszt posiadania wózka to amortyzacja (14&nbsp;% ceny zakupu rocznie), serwis i&nbsp;przeglądy UDT.</li>
+          <li>Zużycie prądu, gazu i&nbsp;oleju to około 60&nbsp;% wyniku z&nbsp;testu VDI&nbsp;60, bo zwykła zmiana jest spokojniejsza niż test.</li>
+          <li>Budżet to oszczędność roczna razy liczba lat zwrotu. To prosty okres zwrotu, bez finansowania, amortyzacji i&nbsp;podatków.</li>
+        </ul>
+        <h3 class="t-h6">Czego nie liczymy</h3>
+        <p class="t-body-sm c-ash">Szkód i&nbsp;przestojów przez wózki, kosztów rekrutacji, przestoju podczas montażu ani sprzedaży zbędnych wózków. Oszczędność na pracy jest prawdziwa tylko wtedy, gdy przeniesione osoby zastąpią planowane zatrudnienie albo odejdą naturalnie.</p>
       </div>
       </div>
     </section>
 
     <section class="wrap next" aria-labelledby="next-h">
-      <h2 class="t-h3" id="next-h">Sprawdźmy te liczby na Twojej hali.</h2>
-      <p class="t-body-sm c-ash">Inżynier sprzedaży omówi z&nbsp;Tobą wynik i&nbsp;zapyta o&nbsp;to, czego kalkulator nie wie.</p>
+      <h2 class="t-h3" id="next-h">Sprawdźmy, ile kosztowałby system w&nbsp;Twojej hali.</h2>
+      <p class="t-body-sm c-ash">Odpowiesz na 8 pytań o&nbsp;ładunek, trasę i&nbsp;zakres. Po podaniu danych kontaktowych od razu zobaczysz ogólną cenę, termin i&nbsp;zwrot.</p>
       <div class="actions">
-        <button type="button" class="btn btn-primary" data-placeholder="rozmowa-info">Umów rozmowę z&nbsp;inżynierem</button>
-        <a class="btn btn-secondary" href="oszacuj-koszt.html">Zmień dane</a>
+        <button type="button" class="btn btn-primary" id="do-wyceny" data-placeholder="wycena-info">Poproś o&nbsp;ogólną wycenę dla Twojej hali</button>
+        <a class="btn btn-secondary" id="zmien" href="oszacuj-koszt.html">Zmień dane</a>
       </div>
-      <div class="callout" id="rozmowa-info" role="status" hidden>
+      <div class="callout" id="wycena-info" role="status" hidden>
         <span class="ic" aria-hidden="true">i</span>
-        <p><b>To wersja pokazowa.</b> <span>Umawianie rozmów jeszcze nie działa.</span></p>
+        <p><b>Ten ekran jeszcze powstaje.</b> <span>Ogólna wycena będzie gotowa w&nbsp;następnej części budowy prototypu.</span></p>
       </div>
     </section>
   </main>
@@ -126,5 +137,7 @@
   </footer>
 
   <script src="js/synergy-ui.js?v=20261123"></script>
+  <script src="js/model-kosztow.js?v=20261129"></script>
+  <script src="js/wynik.js?v=20261129"></script>
 </body>
 </html>

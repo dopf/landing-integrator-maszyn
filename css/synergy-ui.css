@@ -191,7 +191,9 @@ button,input{font:inherit;color:inherit}
 .field{display:flex;flex-direction:column;gap:8px;max-width:340px}
 .field label,.field .lbl{font:600 16px/22px var(--sans);color:var(--bone)}
 .inp{display:flex;align-items:center;height:var(--h-lg);border-radius:var(--r);background:var(--carbon);border:1px solid var(--graphite-2);padding:0 5px 0 16px;gap:8px;transition:border-color .15s}
-.inp input{flex:1;min-width:0;height:100%;background:transparent;border:0;color:var(--bone);font:500 18px/1 var(--sans);font-variant-numeric:tabular-nums;outline:none}
+/* width:0 + flex:1: pole tekstowe nie wnosi swojej wrodzonej szerokości (ok. 20 znaków), więc wiersz pola
+   mieści się w 272 px. Bez tego pola w siatce .fields/.stack poszerzały stronę na 320 i 390 px (audyt 2026-11-29). */
+.inp input{flex:1;width:0;min-width:0;height:100%;background:transparent;border:0;color:var(--bone);font:500 18px/1 var(--sans);font-variant-numeric:tabular-nums;outline:none}
 .inp .u{font:400 15px/1 var(--sans);color:var(--ash);white-space:nowrap}
 .inp .stepper{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:var(--r-in);background:var(--void);color:var(--bone);font:500 20px/1 var(--sans);border:1px solid var(--graphite-2);cursor:pointer;transition:border-color .15s}
 .inp .stepper:hover{border-color:var(--ash)}
@@ -202,6 +204,7 @@ button,input{font:inherit;color:inherit}
 .help{font:400 13px/18px var(--sans);color:var(--ash)}
 .help.err{color:var(--signal-red-text);font-weight:500}
 .fields{display:grid;gap:28px}
+.fields > *,.step .stack > *{min-width:0}   /* element siatki może być węższy niż jego treść min-content */
 @media (max-width:600px){ .field{max-width:none} }
 
 /* --------------------------------------------------------------------------
@@ -351,6 +354,7 @@ table.cost tr.tot td{border-bottom:0;font-weight:600;color:var(--gold-hi);border
 .step legend + .q-help{margin-top:0}
 .step legend + *{clear:both}
 .step h2:focus{outline:none}
+.step .sub-q{margin-top:40px}                     /* pytanie dodatkowe w kroku, np. napęd wózków */
 .calc-form .actions{margin-top:40px}
 .calc-note{margin-top:16px}
 .field,.step h2{scroll-margin-top:96px}
@@ -362,11 +366,41 @@ table.cost tr.tot td{border-bottom:0;font-weight:600;color:var(--gold-hi);border
 .result{padding-top:64px}
 .result .t-kicker{display:block}
 .result-title{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:12px 0 40px}
+.result-title .ttl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}   /* nagłówek + odznaka „Dane przykładowe” */
 .payback{display:flex;align-items:center;gap:12px}
 .result .callout{margin-top:40px}
+/* stan „brak oszczędności”: komunikat zajmuje miejsce liczb 2 i 3 */
+.res > .res-msg{grid-column:span 2;display:flex;align-items:center}
+.res .res-msg .callout{margin-top:0;width:100%}
+@media (max-width:900px){ .res > .res-msg{grid-column:auto} }
 .breakdown{margin-top:72px}   /* pas c16: odstęp nad linią urwania */
 .breakdown-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.breakdown .foot{margin-top:16px;display:grid;gap:8px;max-width:72ch}
+.breakdown .foot{margin-top:24px;display:grid;gap:8px;max-width:72ch}
+.breakdown .foot h3{margin-top:12px}
+.breakdown .foot h3:first-child{margin-top:0}
+.breakdown .foot ul{margin:0;padding-left:20px;display:grid;gap:6px}
+/* Tabela „dziś i po automatyzacji” (4 kolumny). Wiersz oszczędności pogrubiony, bez złota:
+   złoto w tabeli ma tylko wiersz „Razem” (gold-hi). Na telefonie „Podstawa” przechodzi pod nazwę
+   składnika (.sub), żeby obie kolumny z kwotami były widoczne bez przewijania. */
+table.cost .sub{display:none}
+table.cost tr.sav td{font-weight:600;border-bottom:0}
+@media (max-width:600px){
+  table.cost.cmp th:nth-child(2),table.cost.cmp td:nth-child(2){display:none}
+  table.cost.cmp .sub{display:block;margin-top:4px;font:400 14px/20px var(--sans);color:var(--ash)}
+  table.cost.cmp th.n{white-space:normal}
+}
+/* 4 kolumny na 320 px: przy 16 px i odstępach 8 px tabela miała 289 px przy 272 px miejsca (audyt 2026-11-29) */
+@media (max-width:360px){
+  table.cost.cmp{font-size:15px}
+  table.cost.cmp th,table.cost.cmp td{padding-left:5px;padding-right:5px}
+  table.cost.cmp th:first-child,table.cost.cmp td:first-child{padding-left:0}
+  table.cost.cmp th:last-child,table.cost.cmp td:last-child{padding-right:0}
+  table.cost.cmp .sub{font-size:13px;line-height:18px}
+}
+/* Długi przycisk na telefonie łamie się na dwie linie zamiast poszerzać stronę (reguła 12 skilla). */
+@media (max-width:600px){
+  .actions .btn{white-space:normal;height:auto;min-height:var(--h-lg);padding-top:12px;padding-bottom:12px;line-height:22px;text-align:center}
+}
 .next{padding-top:96px}
 .next .t-body-sm{margin-top:8px;max-width:36em}
 .next .actions{margin-top:28px}

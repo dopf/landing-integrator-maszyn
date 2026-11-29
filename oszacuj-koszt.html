@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Synergy Engineering · Kalkulator kosztu transportu: pytania</title>
-  <meta name="description" content="Trzy krótkie kroki: sposób transportu, ludzie i zmiany, stawki. Szacunek niewiążący, to nie jest oferta.">
+  <meta name="description" content="Trzy krótkie kroki: sposób transportu, ludzie i zmiany, koszty. Szacunek niewiążący, to nie jest oferta.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/synergy-ui.css?v=20261123">
+  <link rel="stylesheet" href="css/synergy-ui.css?v=20261129">
 </head>
 <body>
   <a class="skip" href="#main">Przejdź do treści</a>
@@ -42,13 +42,13 @@
     <div class="wrap">
       <div class="calc-head" id="calc-head">
         <h1 class="t-display-02">Kalkulator kosztu transportu</h1>
-        <p class="t-body-sm c-ash intro">Trzy krótkie kroki. W&nbsp;tej wersji wynik pokazuje liczby przykładowe, a&nbsp;nie policzone z&nbsp;Twoich danych.</p>
+        <p class="t-body-sm c-ash intro">Trzy krótkie kroki. Wynik policzymy z&nbsp;Twoich odpowiedzi.</p>
 
         <p class="steps-sum" aria-hidden="true"><span class="t-label" id="sum-n">Krok 1 z 4</span><span class="now" id="sum-l">Transport</span></p>
         <ol class="steps" id="steps" aria-label="Kroki kalkulatora">
           <li aria-current="step"><span class="n">01</span><span class="l">Transport</span></li>
           <li><span class="n">02</span><span class="l">Ludzie i&nbsp;zmiany</span></li>
-          <li><span class="n">03</span><span class="l">Stawki</span></li>
+          <li><span class="n">03</span><span class="l">Koszty</span></li>
           <li><span class="n">04</span><span class="l">Wynik</span></li>
         </ol>
       </div>
@@ -69,7 +69,7 @@
               <label class="opt">
                 <input type="radio" name="transport" value="wozki-paletowe">
                 <span><span class="ot">Wózki paletowe</span><span class="od">Ręczne albo elektryczne, operator idzie obok.</span></span>
-                <span class="ov"><b class="sel">wybrane</b>ludzie, wózki</span>
+                <span class="ov"><b class="sel">wybrane</b>ludzie, wózki, energia</span>
               </label>
               <label class="opt">
                 <input type="radio" name="transport" value="recznie">
@@ -80,6 +80,26 @@
                 <input type="radio" name="transport" value="czesciowo-auto" disabled aria-describedby="auto-why">
                 <span><span class="ot">Częściowo zautomatyzowany</span><span class="od" id="auto-why">Przenośniki lub AGV już jeżdżą. Tego kalkulator nie policzy, omówimy to na rozmowie.</span></span>
                 <span class="ov"><b>—</b></span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="sub-q" data-needs="widlowe">
+            <legend class="t-label">Jaki napęd mają wózki?</legend>
+            <div class="opts">
+              <label class="opt">
+                <input type="radio" name="naped" value="elektryczny" checked>
+                <span><span class="ot">Elektryczny</span><span class="od">Akumulator ładowany z&nbsp;sieci</span></span>
+                <span class="ov"><b class="sel">wybrane</b></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="naped" value="gazowy">
+                <span><span class="ot">Gazowy</span><span class="od">Butle z&nbsp;propanem-butanem</span></span>
+                <span class="ov"><b class="sel">wybrane</b></span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="naped" value="diesel">
+                <span><span class="ot">Diesel</span><span class="od">Olej napędowy</span></span>
+                <span class="ov"><b class="sel">wybrane</b></span>
               </label>
             </div>
           </fieldset>
@@ -94,14 +114,14 @@
               <label for="osoby">Osoby przy transporcie na jednej zmianie</label>
               <div class="inp">
                 <input id="osoby" name="osoby" type="text" inputmode="numeric" autocomplete="off" value="3"
-                  data-min="1" data-max="200" data-step="1"
+                  data-min="1" data-max="200" data-step="1" data-int
                   data-msg-empty="Wpisz liczbę osób, np. 3." data-msg-range="Wpisz liczbę od 1 do 200."
                   aria-describedby="osoby-help osoby-err">
                 <span class="u" aria-hidden="true">os.</span>
                 <button type="button" class="stepper" data-dir="-" aria-label="Zmniejsz liczbę osób">−</button>
                 <button type="button" class="stepper" data-dir="+" aria-label="Zwiększ liczbę osób">+</button>
               </div>
-              <p class="help" id="osoby-help">Wartość przykładowa, zmień na swoją.</p>
+              <p class="help" id="osoby-help">Licz stanowiska, np. operatorów wózków. Zastępstwa za urlopy i&nbsp;zwolnienia doliczymy sami.</p>
               <p class="help err" id="osoby-err" hidden></p>
             </div>
             <fieldset>
@@ -128,7 +148,7 @@
               <label for="dni">Dni pracy w&nbsp;roku</label>
               <div class="inp">
                 <input id="dni" name="dni" type="text" inputmode="numeric" autocomplete="off" value="250"
-                  data-min="1" data-max="366" data-step="1"
+                  data-min="1" data-max="366" data-step="1" data-int
                   data-msg-empty="Wpisz liczbę dni, np. 250." data-msg-range="Rok ma najwyżej 366 dni. Wpisz liczbę od 1 do 366."
                   aria-describedby="dni-help dni-err">
                 <span class="u" aria-hidden="true">dni</span>
@@ -137,6 +157,21 @@
               </div>
               <p class="help" id="dni-help">Założenie: 250 dni. Zmień, jeśli pracujecie w&nbsp;weekendy.</p>
               <p class="help err" id="dni-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="osobyPo">Osoby na zmianę po automatyzacji</label>
+              <div class="inp">
+                <input id="osobyPo" name="osobyPo" type="text" inputmode="numeric" autocomplete="off" value="1"
+                  data-min="0" data-max="200" data-step="1" data-int data-max-from="osoby"
+                  data-msg-empty="Wpisz liczbę osób, np. 1. Jeśli nikt nie zostanie, wpisz 0."
+                  data-msg-range="Po automatyzacji nie może pracować więcej osób niż dziś. Wpisz liczbę od 0 do {max}."
+                  aria-describedby="osobyPo-help osobyPo-err">
+                <span class="u" aria-hidden="true">os.</span>
+                <button type="button" class="stepper" data-dir="-" aria-label="Zmniejsz liczbę osób po automatyzacji">−</button>
+                <button type="button" class="stepper" data-dir="+" aria-label="Zwiększ liczbę osób po automatyzacji">+</button>
+              </div>
+              <p class="help" id="osobyPo-help">Zwykle zostaje ktoś, kto odbiera ładunki z&nbsp;końca przenośnika i&nbsp;odwozi je do regałów. Wartość przykładowa: 1.</p>
+              <p class="help err" id="osobyPo-err" hidden></p>
             </div>
           </div>
         </section>
@@ -147,24 +182,24 @@
           <p class="t-body-sm c-ash q-help">Wpisz pełne koszty pracodawcy. Jeśli ich nie znasz, zostaw wartości przykładowe.</p>
           <div class="fields">
             <div class="field">
-              <label for="stawka">Średni koszt godziny pracy z&nbsp;narzutami pracodawcy</label>
+              <label for="kosztMies">Miesięczny koszt pracodawcy na jedną osobę</label>
               <div class="inp">
-                <input id="stawka" name="stawka" type="text" inputmode="decimal" autocomplete="off" value="42"
-                  data-min="1" data-max="500" data-step="1"
-                  data-msg-empty="Wpisz koszt godziny, np. 42." data-msg-range="Wpisz kwotę od 1 do 500 zł za godzinę."
-                  aria-describedby="stawka-help stawka-err">
-                <span class="u" aria-hidden="true">zł/h</span>
-                <button type="button" class="stepper" data-dir="-" aria-label="Zmniejsz koszt godziny o 1 zł">−</button>
-                <button type="button" class="stepper" data-dir="+" aria-label="Zwiększ koszt godziny o 1 zł">+</button>
+                <input id="kosztMies" name="kosztMies" type="text" inputmode="numeric" autocomplete="off" value="7&#160;500"
+                  data-min="1000" data-max="50000" data-step="100"
+                  data-msg-empty="Wpisz kwotę, np. 7 500." data-msg-range="Wpisz kwotę od 1 000 do 50 000 zł."
+                  aria-describedby="kosztMies-help kosztMies-err">
+                <span class="u" aria-hidden="true">zł/mies.</span>
+                <button type="button" class="stepper" data-dir="-" aria-label="Zmniejsz koszt miesięczny o 100 zł">−</button>
+                <button type="button" class="stepper" data-dir="+" aria-label="Zwiększ koszt miesięczny o 100 zł">+</button>
               </div>
-              <p class="help" id="stawka-help">Wartość przykładowa, zmień na swoją.</p>
-              <p class="help err" id="stawka-err" hidden></p>
+              <p class="help" id="kosztMies-help">Wynagrodzenie brutto i&nbsp;składki pracodawcy. Przykład: mediana dla operatora wózka to 6&nbsp;260&nbsp;zł brutto, a&nbsp;ze składkami około 7&nbsp;500&nbsp;zł.</p>
+              <p class="help err" id="kosztMies-err" hidden></p>
             </div>
             <div class="field" data-needs="wozki">
               <label for="wozki">Liczba wózków</label>
               <div class="inp">
                 <input id="wozki" name="wozki" type="text" inputmode="numeric" autocomplete="off" value="3"
-                  data-min="1" data-max="100" data-step="1"
+                  data-min="1" data-max="100" data-step="1" data-int
                   data-msg-empty="Wpisz liczbę wózków, np. 3." data-msg-range="Wpisz liczbę od 1 do 100."
                   aria-describedby="wozki-help wozki-err">
                 <span class="u" aria-hidden="true">szt.</span>
@@ -175,18 +210,60 @@
               <p class="help err" id="wozki-err" hidden></p>
             </div>
             <div class="field" data-needs="wozki">
-              <label for="leasing">Leasing i&nbsp;serwis jednego wózka rocznie</label>
+              <label for="kosztWozka">Roczny koszt posiadania jednego wózka</label>
               <div class="inp">
-                <input id="leasing" name="leasing" type="text" inputmode="numeric" autocomplete="off" value="24&#160;000"
+                <input id="kosztWozka" name="kosztWozka" type="text" inputmode="numeric" autocomplete="off" value="17&#160;000"
                   data-min="0" data-max="500000" data-step="1000"
-                  data-msg-empty="Wpisz kwotę, np. 24 000. Jeśli wózki są kupione, wpisz sam serwis." data-msg-range="Wpisz kwotę od 0 do 500 000 zł."
-                  aria-describedby="leasing-help leasing-err">
+                  data-msg-empty="Wpisz kwotę, np. 17 000." data-msg-range="Wpisz kwotę od 0 do 500 000 zł."
+                  aria-describedby="kosztWozka-help kosztWozka-err">
                 <span class="u" aria-hidden="true">zł/rok</span>
                 <button type="button" class="stepper" data-dir="-" aria-label="Zmniejsz kwotę o 1000 zł">−</button>
                 <button type="button" class="stepper" data-dir="+" aria-label="Zwiększ kwotę o 1000 zł">+</button>
               </div>
-              <p class="help" id="leasing-help">Wartość przykładowa, zmień na swoją.</p>
-              <p class="help err" id="leasing-err" hidden></p>
+              <p class="help" id="kosztWozka-help">Amortyzacja, serwis i&nbsp;przeglądy UDT. Przykład dla wózka widłowego: 14&nbsp;% ceny zakupu 80&nbsp;000&nbsp;zł, około 5&nbsp;000&nbsp;zł serwisu i&nbsp;badanie UDT, razem około 17&nbsp;000&nbsp;zł. Jeśli wózki są już zamortyzowane i&nbsp;nie planujesz ich wymiany, wpisz tylko serwis i&nbsp;przeglądy. Wartość przykładowa dla wózka paletowego: 5&nbsp;000&nbsp;zł.</p>
+              <p class="help err" id="kosztWozka-err" hidden></p>
+            </div>
+            <div class="field" data-needs="prad">
+              <label for="cenaPradu">Cena prądu</label>
+              <div class="inp">
+                <input id="cenaPradu" name="cenaPradu" type="text" inputmode="decimal" autocomplete="off" value="0,88"
+                  data-min="0.3" data-max="3" data-step="0.01"
+                  data-msg-empty="Wpisz cenę, np. 0,88." data-msg-range="Wpisz cenę od 0,30 do 3,00 zł za kWh."
+                  aria-describedby="cenaPradu-help cenaPradu-err">
+                <span class="u" aria-hidden="true">zł/kWh netto</span>
+                <button type="button" class="stepper" data-dir="-" aria-label="Zmniejsz cenę prądu o 1 grosz">−</button>
+                <button type="button" class="stepper" data-dir="+" aria-label="Zwiększ cenę prądu o 1 grosz">+</button>
+              </div>
+              <p class="help" id="cenaPradu-help">Średnia dla firm, które zużywają 500–1&nbsp;999&nbsp;MWh rocznie, razem z&nbsp;dystrybucją i&nbsp;opłatami (Eurostat, I&nbsp;półrocze 2026). Jeśli znasz swoją stawkę, wpisz ją.</p>
+              <p class="help err" id="cenaPradu-err" hidden></p>
+            </div>
+            <div class="field" data-needs="gaz">
+              <label for="cenaButli">Cena butli gazu 11&nbsp;kg</label>
+              <div class="inp">
+                <input id="cenaButli" name="cenaButli" type="text" inputmode="decimal" autocomplete="off" value="70"
+                  data-min="30" data-max="300" data-step="1"
+                  data-msg-empty="Wpisz cenę, np. 70." data-msg-range="Wpisz cenę od 30 do 300 zł."
+                  aria-describedby="cenaButli-help cenaButli-err">
+                <span class="u" aria-hidden="true">zł netto</span>
+                <button type="button" class="stepper" data-dir="-" aria-label="Zmniejsz cenę butli o 1 zł">−</button>
+                <button type="button" class="stepper" data-dir="+" aria-label="Zwiększ cenę butli o 1 zł">+</button>
+              </div>
+              <p class="help" id="cenaButli-help">Szacunek: około 70&nbsp;zł netto za butlę. Wpisz cenę od swojego dostawcy.</p>
+              <p class="help err" id="cenaButli-err" hidden></p>
+            </div>
+            <div class="field" data-needs="diesel">
+              <label for="cenaOleju">Cena oleju napędowego</label>
+              <div class="inp">
+                <input id="cenaOleju" name="cenaOleju" type="text" inputmode="decimal" autocomplete="off" value="5,87"
+                  data-min="3" data-max="15" data-step="0.01"
+                  data-msg-empty="Wpisz cenę, np. 5,87." data-msg-range="Wpisz cenę od 3 do 15 zł za litr."
+                  aria-describedby="cenaOleju-help cenaOleju-err">
+                <span class="u" aria-hidden="true">zł/l netto</span>
+                <button type="button" class="stepper" data-dir="-" aria-label="Zmniejsz cenę oleju o 1 grosz">−</button>
+                <button type="button" class="stepper" data-dir="+" aria-label="Zwiększ cenę oleju o 1 grosz">+</button>
+              </div>
+              <p class="help" id="cenaOleju-help">Średnia na stacjach 25.11.2026 to 7,22&nbsp;zł brutto, czyli 5,87&nbsp;zł netto.</p>
+              <p class="help err" id="cenaOleju-err" hidden></p>
             </div>
           </div>
         </section>
@@ -208,6 +285,7 @@
   </footer>
 
   <script src="js/synergy-ui.js?v=20261123"></script>
-  <script src="js/kalkulator.js?v=20261123"></script>
+  <script src="js/model-kosztow.js?v=20261129"></script>
+  <script src="js/kalkulator.js?v=20261129"></script>
 </body>
 </html>
