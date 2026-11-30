@@ -335,3 +335,56 @@ Znalezione w wyszukiwarce 2026-11-24 i 2026-11-29. Otwarte i sprawdzone 29.11: S
 4. **Utrzymanie systemu:** 4% budżetu rocznie, przyjęte.
 5. **Osoby po automatyzacji:** 1 na zmianę, przyjęte.
 6. **Kryterium sukcesu testu:** przyjęte w brzmieniu z sekcji 1.
+
+---
+
+## 9. Stan prac i ustalenia (2026-11-29, sesja przerwana, wracamy do tego)
+
+Termin oddania questa: 9.12.2026.
+
+### Ustalenia z tej sesji
+
+- **Numeracja:** pracę numerujemy krokami questa (1–6), bez osobnych „etapów” agenta (Rafał 29.11).
+- **Kroki 1–3 questa** są zamknięte: pytanie, zadanie, ścieżka i model (sekcje 1–4) oraz odpowiedzi z sekcji 8.
+- **Krok 4, budowa:** Rafał 29.11: „przejdź już do budowania prototypu”, potem „twórz już wycenę A, a potem będziemy poprawiać”. Kalkulator i wycena A są zbudowane i czekają na przegląd Rafała.
+- **GitHub:** nic nie wysyłamy, dopóki Rafał nie zdecyduje (29.11: „nie wysyłaj tego do githuba”). Zmiany są tylko w lokalnych commitach na gałęzi `prototype-forge`. Wyjątek: dokumentacja design systemu (`design-system/`) jest od 29.11 na GitHubie, na gałęzi `system-weaver` (commit 1fb52fc), za zgodą Rafała.
+- **Rafał przyjął propozycje agenta** dotyczące wózków i energii: koszt posiadania 17 000 zł rocznie, serwis 5 000 zł, 2 kg gazu na godzinę, diesel jako trzeci napęd.
+
+### Co zrobiliśmy (lokalne commity na `prototype-forge`)
+
+| Commit | Co |
+|---|---|
+| c474be3 | etap 1 po przeniesieniu gałęzi: brief, model, teksty ekranów |
+| df88571 | model B2 po odpowiedziach Rafała: wózki jako środek trwały, napędy, krzyżówki i obrotnice |
+| 0496377 | model kosztów `js/model-kosztow.js`, przypadki T1–T4 sprawdzone w Chrome |
+| 799048a | kalkulator liczy z odpowiedzi: pytania, wynik, teksty `kalkulator.html`, przyciski `index.html` → `kalkulator.html` |
+| 0dd6a16 | skill `synergy-ui`: model zamiast liczb przykładowych, reguły 15–17 |
+| d3d73e5 | wycena A: `wycena.html`, `wycena-wynik.html`, model A, wspólne kroki `js/kroki.js` |
+| 03329ec | skill `synergy-ui`: komponent c17 (pole wyboru, pole tekstowe), przepis wyceny, reguły 18–19 |
+
+Ścieżka działa od początku do końca: `kalkulator.html` → `oszacuj-koszt.html` (3 kroki) → `wynik.html` → `wycena.html` (4 kroki z kontaktem i zgodą) → `wycena-wynik.html`. Dla wartości domyślnych wynik kalkulatora to 712 000 zł rocznie i budżet 878 000 zł przy zwrocie w 2 lata. Wycena to 680–950 tys. zł, 18–24 tygodnie i zwrot w 1,5–2,2 roku.
+
+Audyt w Chrome bez okna (1440, 390 i 320 px): ścieżka kalkulatora 32 sprawdzenia, wygląd kalkulatora 77, wycena i cała ścieżka 102. Wszystko przechodzi poza starym nadmiarem 1 px na `index.html` przy 320 px, który istniał przed tą sesją. Nie sprawdzone: prawdziwy telefon, Safari, czytnik ekranu. Skrypty audytu były w katalogu tymczasowym sesji i zniknęły; reguły, jak je napisać, są w skillu (`screen-recipes.md`, reguły 16 i 19).
+
+Podgląd: `uruchom.cmd`, a w przeglądarce Ctrl+F5, bo zwykły serwer nie wyłącza pamięci przeglądarki. Bez tego problemu: `python .claude/skills/synergy-ui/assets/serve_nocache.py 8080 .`
+
+### Otwarte, do decyzji Rafała
+
+1. **Przegląd ekranów:** Rafał jeszcze ich nie oglądał. Uwagi: liniami `>>` w `TRESC.md` albo w czacie.
+2. **Opis „Wózki paletowe: Ręczne albo elektryczne, operator idzie obok.”** Model liczy je jako elektryczne (prąd i 5 000 zł rocznie za wózek), więc przy ręcznych zawyża koszt. Propozycja: „Elektryczne, operator idzie obok.”
+3. **Teksty agenta spoza `TRESC.md`** (dopisane w `TRESC.md`, do akceptacji): złota liczba w wycenie to cena; nagłówek „Co obejmuje ta kwota”; podpisy przy samej mechanice; pytanie o WMS tylko przy pełnej integracji.
+4. **Sekcja „Jak pracujemy” na `index.html`** obiecuje „około 20 pytań” i specyfikację wstępną. Nowa ścieżka ma 10 pól w kalkulatorze i 8 pytań w wycenie.
+5. **Push gałęzi `prototype-forge`** i połączenie z `main`. Quest nie wymaga linku do prototypu.
+
+### Następne kroki
+
+1. Poprawki po przeglądzie Rafała.
+2. Krok 4, reszta: linki do źródeł pod tabelą wyniku kalkulatora. Przed wstawieniem otworzyć każdy link i sprawdzić liczbę (sekcja 7: sprawdzone są tylko S8, S13 i S14).
+3. Krok 5: Rafał przechodzi zadanie sam i zapisuje przebieg w karcie z `materials.md`.
+4. Krok 6: jeden screenshot do questa i post w AI Prototype Arena na Circle (problem, po czym poznamy, że działa, co działa naprawdę, a co jest symulacją: sekcja 6).
+
+### Do dopisania w Super Brainie (Rafał, ręcznie)
+
+- **Słownik (`rules.md`):** „krzyżówka”, „obrotnica”, a nie „krzyżownica”. Słowo „krzyżownice” jest jeszcze w `brief.md` (linia 29) i w `supersprint/tydzien-2/experiments/materials.md` (linia 26).
+- **Rynek:** projekty transportu wewnętrznego, które Rafał widział, często przekraczały około 1 mln zł, zależnie od zakresu.
+- **Klienci:** wózki widłowe są zwykle środkiem trwałym firmy. Do zwykłego transportu firmy ich nie wynajmują.
