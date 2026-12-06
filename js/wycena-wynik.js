@@ -41,7 +41,13 @@
   $('h-ladunek').textContent = w.palety ? 'palet' : 'pojemników i' + NB + 'kartonów';
   $('zmien').href = 'wycena.html?' + (b2 ? M.doParametrow(b2) + '&' : '') + M.doParametrowA(a);
 
-  liczbaZJednostka($('n-cena'), zakresTxt(w.od, w.do, tys), 'tys.' + NB + 'zł');
+  // od 10 mln zł pokazujemy miliony z jednym miejscem po przecinku, np. 274,8–381,7 mln zł
+  if (w.od >= 10000000) {
+    var mln = function (n) { return UI.formatNum(Math.round(n / 100000) / 10); };
+    liczbaZJednostka($('n-cena'), zakresTxt(w.od, w.do, mln), 'mln' + NB + 'zł');
+  } else {
+    liczbaZJednostka($('n-cena'), zakresTxt(w.od, w.do, tys), 'tys.' + NB + 'zł');
+  }
   $('c-cena').textContent = w.pelna ? 'netto za cały system z integracją' : 'netto za przenośniki z montażem, bez sterowania i CE';
   liczbaZJednostka($('n-termin'), w.termin.od + '–' + w.termin.do, odmiana(w.termin.do, 'tydzień', 'tygodnie', 'tygodni'));
   $('c-termin').textContent = w.pelna ? 'od zamówienia do uruchomienia' : 'od zamówienia do montażu';

@@ -79,18 +79,18 @@ Kroki 1–3 zamknięte 2026-11-29. Dalej numerujemy pracę krokami questa, bez o
 
 ### Pola
 
-| Pole | Domyślnie | Uwagi |
-|---|---|---|
-| Sposób transportu | wózki widłowe | wózki widłowe, wózki paletowe, ręcznie; „częściowo zautomatyzowany” wyłączony jak dziś |
-| **Napęd wózków widłowych** (nowe) | elektryczny | elektryczny, gazowy (propan-butan), diesel; tylko przy wózkach widłowych. Wózki paletowe liczymy jako elektryczne |
-| Osoby przy transporcie na jednej zmianie | 3 | stanowiska, bez zastępstw |
-| Zmiany na dobę | 2 | 1, 2, 3 |
-| Dni pracy w roku | 250 | 1–366 |
-| **Osoby na zmianę po automatyzacji** (nowe) | 1 | od 0 do liczby osób dziś; zwykle ktoś odbiera palety z końca przenośnika |
-| **Miesięczny koszt pracodawcy na osobę** (zamiast stawki godzinowej) | 7 500 zł | wynagrodzenie brutto i składki pracodawcy |
-| Liczba wózków | 3 | ukryte przy „ręcznie” |
-| **Roczny koszt posiadania jednego wózka** (zamiast wynajmu) | 17 000 zł (widłowy), 5 000 zł (paletowy) | amortyzacja, serwis i przeglądy UDT; ukryte przy „ręcznie” |
-| **Cena energii lub paliwa** (nowe) | 0,88 zł/kWh; 70 zł za butlę 11 kg; 5,87 zł/l | netto, zależnie od napędu; ukryte przy „ręcznie” |
+| Pole                                                                 | Domyślnie                                    | Uwagi                                                                                                             |
+| -------------------------------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Sposób transportu                                                    | wózki widłowe                                | wózki widłowe, wózki paletowe, ręcznie; „częściowo zautomatyzowany” wyłączony jak dziś                            |
+| **Napęd wózków widłowych** (nowe)                                    | elektryczny                                  | elektryczny, gazowy (propan-butan), diesel; tylko przy wózkach widłowych. Wózki paletowe liczymy jako elektryczne |
+| Osoby przy transporcie na jednej zmianie                             | 3                                            | stanowiska, bez zastępstw                                                                                         |
+| Zmiany na dobę                                                       | 2                                            | 1, 2, 3                                                                                                           |
+| Dni pracy w roku                                                     | 251                                          | 1–365                                                                                                             |
+| **Osoby na zmianę po automatyzacji** (nowe)                          | 1                                            | od 0 do liczby osób dziś; zwykle ktoś odbiera palety z końca przenośnika                                          |
+| **Miesięczny koszt pracodawcy na osobę** (zamiast stawki godzinowej) | 7 500 zł                                     | wynagrodzenie brutto i składki pracodawcy                                                                         |
+| Liczba wózków                                                        | 3                                            | ukryte przy „ręcznie”                                                                                             |
+| **Roczny koszt posiadania jednego wózka** (zamiast wynajmu)          | 17 000 zł (widłowy), 5 000 zł (paletowy)     | amortyzacja, serwis i przeglądy UDT; ukryte przy „ręcznie”                                                        |
+| **Cena energii lub paliwa** (nowe)                                   | 0,88 zł/kWh; 70 zł za butlę 11 kg; 5,87 zł/l | netto, zależnie od napędu; ukryte przy „ręcznie”                                                                  |
 
 ### Założenia
 

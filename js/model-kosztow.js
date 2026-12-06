@@ -24,7 +24,7 @@
   var POLA = {
     osoby:      { def: 3,     min: 1,    max: 200 },
     zmiany:     { def: 2,     min: 1,    max: 3 },
-    dni:        { def: 250,   min: 1,    max: 366 },
+    dni:        { def: 251,   min: 1,    max: 365 },     // 251 dni roboczych w 2026 r. (Rafał 2026-12-06)
     osobyPo:    { def: 1,     min: 0,    max: 200 },     // dodatkowo najwyżej tyle, ile osób dziś
     kosztMies:  { def: 7500,  min: 1000, max: 50000 },   // Szacunek: mediana 6 260 zł brutto × 1,2048
     wozki:      { def: 3,     min: 1,    max: 100 },
@@ -182,7 +182,7 @@
     ZWROT_MAX: 5            // dłuższy zwrot: komunikat, że system się nie zwróci
   };
   var POLA_A = {
-    dlugosc: { def: 70, min: 5, max: 500 },
+    dlugosc: { def: 70, min: 5, max: 50000 },   // do 50 km (Rafał 2026-12-06)
     skrety:  { def: 2,  min: 0, max: 20 },
     miejsca: { def: 3,  min: 2, max: 20 }
   };
@@ -272,7 +272,10 @@
     var doo = Math.ceil(cena * A.GORA / 10000 - 1e-9) * 10000;
 
     // termin [tyg.] = 12 + w górę(metry ÷ 20) + zmiany kierunku (+ 2 przy WMS) (− 4 przy samej mechanice)
-    var termin = 12 + Math.ceil(a.dlugosc / 20 - 1e-9) + a.skrety + (wms ? 2 : 0) - (pelna ? 0 : 4);
+    // Montaż: do 500 m jedna ekipa, 20 m na tydzień. Dłuższą trasę montuje kilka ekip naraz,
+    // razem 100 m na tydzień (Założenie Synergy 2026-12-06, do sprawdzenia przez Rafała).
+    var montaz = Math.ceil(Math.min(a.dlugosc, 500) / 20 - 1e-9) + Math.ceil(Math.max(a.dlugosc - 500, 0) / 100 - 1e-9);
+    var termin = 12 + montaz + a.skrety + (wms ? 2 : 0) - (pelna ? 0 : 4);
 
     // zwrot [lata] = cena ÷ (OSZCZĘDNOŚĆ BRUTTO z B2 − 4 % × cena), osobno dla obu końców widełek
     var zwrot = null, bezZwrotu = null;
