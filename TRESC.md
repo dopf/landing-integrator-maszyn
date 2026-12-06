@@ -245,6 +245,10 @@ Szacunek z kwestionariusza jest niewiążący i nie jest ofertą. Projekt koncep
 
 Domyślnie: Elektryczny.
 
+**Nowe pole w kroku 1 (2026-12-06, Rafał: „klient podaje metry z A do B, a Ty to liczysz”): Odległość z punktu A do punktu B**, m, domyślnie 70, od 5 do 50 000. Pomoc: Jeden przejazd z ładunkiem, np. od linii pakowania do magazynu. Z tej odległości policzymy, ile palet na godzinę przewożą dziś wózki i ile linii przenośnika by je zastąpiło. Błąd: Wpisz odległość od 5 do 50 000 m.
+Na wyniku, w „Jak liczymy”: Jeden wózek robi kurs {70 m} w obie strony z prędkością {6 km/h} (typowy limit w halach) i 60 s na pobranie i odstawienie palety, przez 70% czasu pracy. To około {18} palet na godzinę na wózek, razem około {53} palet na godzinę. Taki przewóz przejmie {1 linia} przenośnika (60 palet na godzinę na linię): tyle policzymy w wycenie.
+Na wyniku wyceny, pod tabelą: Liczba linii: {1}. Dziś {3 wózki przewożą} około {53} palet na godzinę (trasa {70 m}), a jedna linia przenośnika przejmie około 60 palet na godzinę.
+
 **Krok 2, nagłówek:** Ile osób i ile zmian pracuje przy transporcie?
 - **Osoby przy transporcie na jednej zmianie.** Pomoc: Licz stanowiska, np. operatorów wózków. Zastępstwa za urlopy i zwolnienia doliczymy sami.
 - **Zmiany na dobę** i **Dni pracy w roku:** bez zmian.

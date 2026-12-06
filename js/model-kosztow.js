@@ -31,8 +31,18 @@
     kosztWozka: { def: 17000, min: 0,    max: 500000 },  // domyślna zależy od rodzaju wózka, niżej
     cenaPradu:  { def: 0.88,  min: 0.3,  max: 3 },       // Źródło: Eurostat, firmy 500–1 999 MWh, I półrocze 2026
     cenaButli:  { def: 70,    min: 30,   max: 300 },     // Szacunek: hurt 54–61 zł netto, detal ok. 95 zł brutto
-    cenaOleju:  { def: 5.87,  min: 3,    max: 15 }       // Źródło: e-petrol 25.11.2026, 7,22 zł brutto ÷ 1,23
+    cenaOleju:  { def: 5.87,  min: 3,    max: 15 },      // Źródło: e-petrol 25.11.2026, 7,22 zł brutto ÷ 1,23
+    trasa:      { def: 70,    min: 5,    max: 50000 }    // odległość z punktu A do punktu B, podaje klient (Rafał 2026-12-06)
   };
+
+  // Ile palet na godzinę przewożą dziś wózki (Rafał 2026-12-06: „klient podaje metry z A do B, a Ty to liczysz”).
+  // kurs [s] = 2 × trasa ÷ prędkość + pobranie i odstawienie palety; palety/h = 3600 ÷ kurs × wykorzystanie.
+  // Prędkość: w Polsce nie ma jednego limitu ustawowego, ustala go zakład. W halach zwykle 6 km/h,
+  // przy ludziach 3 km/h; elektryczne wózki paletowe prowadzone jeżdżą z ładunkiem 4–6 km/h (Szacunek).
+  var PREDKOSC = { 'wozki-widlowe': 6 / 3.6, 'wozki-paletowe': 4.5 / 3.6 };   // m/s
+  var POBRANIE_S = 60;          // Szacunek: pobranie i odstawienie palety na obu końcach, razem
+  var WYKORZYSTANIE = 0.7;      // Szacunek: przerwy, czekanie na paletę, ładowanie albo wymiana butli
+  var LINIA_PALET_H = 60;       // Szacunek: przepustowość jednej linii z krzyżówkami i obrotnicami
   // Szacunek: wózek widłowy 14 % × 80 000 zł + serwis 5 000 zł + UDT; wózek paletowy bez źródła.
   var KOSZT_WOZKA = { 'wozki-widlowe': 17000, 'wozki-paletowe': 5000 };
 
@@ -63,7 +73,7 @@
 
   // Które pola są potrzebne przy danym sposobie transportu i napędzie.
   function potrzebne(d) {
-    var p = ['osoby', 'zmiany', 'dni', 'osobyPo', 'kosztMies'];
+    var p = ['trasa', 'osoby', 'zmiany', 'dni', 'osobyPo', 'kosztMies'];
     var r = rodzajEnergii(d);
     if (r) p.push('wozki', 'kosztWozka');
     if (r === 'elektryczny' || r === 'paletowy') p.push('cenaPradu');
@@ -86,6 +96,19 @@
     return { osoby: osoby, etaty: etaty, praca: praca, liczbaWozkow: r ? liczbaWozkow : 0, wozki: wozki, energia: energia, suma: praca + wozki + energia };
   }
 
+  // Przewozy dziś i liczba linii przenośnika, które je przejmą. Przy przenoszeniu ręcznym
+  // (kartony, nie palety) nie liczymy palet na godzinę: zakładamy jedną linię.
+  function przewozy(d) {
+    var v = PREDKOSC[d.transport];
+    if (!v) return { kurs: null, naWozek: null, wozkiPracujace: 0, paletNaGodzine: null, linie: 1 };
+    var kurs = 2 * d.trasa / v + POBRANIE_S;
+    var naWozek = 3600 / kurs * WYKORZYSTANIE;
+    var pracujace = Math.min(d.osoby, d.wozki);              // jeden operator prowadzi jeden wózek
+    var palet = naWozek * pracujace;
+    return { kurs: kurs, naWozek: naWozek, wozkiPracujace: pracujace, paletNaGodzine: palet,
+             linie: Math.max(1, Math.ceil(palet / LINIA_PALET_H - 1e-9)) };
+  }
+
   // BUDŻET      = lata × OSZCZĘDNOŚĆ BRUTTO ÷ (1 + 4 % × lata)
   // utrzymanie  = 4 % × BUDŻET
   // OSZCZĘDNOŚĆ = OSZCZĘDNOŚĆ BRUTTO − utrzymanie;  BUDŻET = lata × OSZCZĘDNOŚĆ
@@ -104,7 +127,7 @@
     });
     return {
       dane: d, energia: rodzajEnergii(d), dzis: dzis, po: po,
-      brutto: brutto, brakOszczednosci: brutto <= 0, lata: lata
+      brutto: brutto, brakOszczednosci: brutto <= 0, lata: lata, przewozy: przewozy(d)
     };
   }
 
@@ -118,7 +141,7 @@
     return d;
   }
 
-  var CALKOWITE = ['osoby', 'zmiany', 'dni', 'osobyPo', 'wozki'];   // liczby osób, zmian, dni i wózków
+  var CALKOWITE = ['osoby', 'zmiany', 'dni', 'osobyPo', 'wozki', 'trasa'];   // liczby osób, zmian, dni i wózków
 
   function poprawna(k, v, d) {
     var p = POLA[k];
@@ -243,15 +266,17 @@
   // pełna integracja: + sterowanie + bezpieczeństwo i CE + projekt + montaż + uruchomienie + szkolenie (+ WMS)
   // sama mechanika:   + projekt 10 % mechaniki + montaż mechaniczny 10 % mechaniki
   // Procenty liczymy od zaokrąglonych wierszy, które widać w tabeli, żeby tabela się sumowała.
-  function liczA(a, brutto) {
+  // linie: liczba równoległych linii przenośnika z kalkulatora B2 (przewozy dziś ÷ 60 palet/h); bez B2 jedna.
+  function liczA(a, brutto, linie) {
+    linie = linie || 1;
     var palety = a.ladunek !== 'pojemniki';
     var s = STAWKI_A[palety ? 'palety' : 'pojemniki'];
     var mn = palety && a.masa === 'do1500' ? A.MNOZNIK_CIEZKIE : 1;
     var pelna = a.zakres === 'pelna';
     var wms = pelna && a.wms === 'tak';
     var poz = {};
-    poz.przenosniki = r1000(a.dlugosc * s.metr * mn);
-    poz.kierunki = r1000(a.skrety * s.kierunek * mn);
+    poz.przenosniki = r1000(a.dlugosc * s.metr * mn * linie);
+    poz.kierunki = r1000(a.skrety * s.kierunek * mn * linie);
     poz.miejsca = r1000(a.miejsca * s.miejsce);
     var mechanika = poz.przenosniki + poz.kierunki + poz.miejsca;
     if (pelna) {
@@ -274,7 +299,8 @@
     // termin [tyg.] = 12 + w górę(metry ÷ 20) + zmiany kierunku (+ 2 przy WMS) (− 4 przy samej mechanice)
     // Montaż: do 500 m jedna ekipa, 20 m na tydzień. Dłuższą trasę montuje kilka ekip naraz,
     // razem 100 m na tydzień (Założenie Synergy 2026-12-06, do sprawdzenia przez Rafała).
-    var montaz = Math.ceil(Math.min(a.dlugosc, 500) / 20 - 1e-9) + Math.ceil(Math.max(a.dlugosc - 500, 0) / 100 - 1e-9);
+    var metry = a.dlugosc * linie;   // każda linia to osobna trasa do zmontowania
+    var montaz = Math.ceil(Math.min(metry, 500) / 20 - 1e-9) + Math.ceil(Math.max(metry - 500, 0) / 100 - 1e-9);
     var termin = 12 + montaz + a.skrety + (wms ? 2 : 0) - (pelna ? 0 : 4);
 
     // zwrot [lata] = cena ÷ (OSZCZĘDNOŚĆ BRUTTO z B2 − 4 % × cena), osobno dla obu końców widełek
@@ -297,7 +323,8 @@
   var api = {
     STAWKI_A: STAWKI_A, A: A, POLA_A: POLA_A, WYBORY_A: WYBORY_A,
     domyslneA: domyslneA, potrzebneA: potrzebneA, zParametrowA: zParametrowA, doParametrowA: doParametrowA,
-    maB2: maB2, liczA: liczA,
+    maB2: maB2, liczA: liczA, przewozy: przewozy,
+    PREDKOSC: PREDKOSC, POBRANIE_S: POBRANIE_S, WYKORZYSTANIE: WYKORZYSTANIE, LINIA_PALET_H: LINIA_PALET_H,
     POLA: POLA, KOSZT_WOZKA: KOSZT_WOZKA, ZUZYCIE: ZUZYCIE, LATA: LATA,
     GODZINY_ETATU: GODZINY_ETATU, GODZINY_ZMIANY: GODZINY_ZMIANY, UTRZYMANIE: UTRZYMANIE, BUTLA_KG: BUTLA_KG,
     CALKOWITE: CALKOWITE, domyslne: domyslne, potrzebne: potrzebne, rodzajEnergii: rodzajEnergii,

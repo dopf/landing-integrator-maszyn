@@ -34,7 +34,10 @@
   var b2 = M.maB2(search) ? M.zParametrow(search).dane : null;
   var wej = M.zParametrowA(search, b2 && b2.transport);
   var a = wej.dane;
-  var w = M.liczA(a, b2 ? M.liczB2(b2).brutto : null);
+  var wB2 = b2 ? M.liczB2(b2) : null;
+  var prz = wB2 ? wB2.przewozy : null;
+  var linie = prz ? prz.linie : 1;
+  var w = M.liczA(a, wB2 ? wB2.brutto : null, linie);
 
   // ---------- nagłówek i liczby ----------
   $('dane-przykladowe').hidden = !wej.przyklad;
@@ -80,8 +83,21 @@
   var mn = w.mnoznik !== 1 ? ' × ' + String(w.mnoznik).replace('.', ',') : '';
   var rows = [];
   function row(nazwa, podstawa, kwota, klasa) { rows.push([nazwa, podstawa, kwota, klasa]); }
-  row(w.palety ? 'Przenośniki rolkowe' : 'Przenośniki rolkowe do pojemników', a.dlugosc + NB + 'm × ' + zl(st.metr) + mn, P.przenosniki);
-  if (a.skrety > 0) row('Krzyżówki i obrotnice', a.skrety + ' × ' + zl(st.kierunek) + mn, P.kierunki);
+  var ln = linie > 1 ? ' × ' + linie + NB + odmiana(linie, 'linia', 'linie', 'linii') : '';
+  row(w.palety ? 'Przenośniki rolkowe' : 'Przenośniki rolkowe do pojemników', UI.formatNum(a.dlugosc) + NB + 'm × ' + zl(st.metr) + mn + ln, P.przenosniki);
+  if (a.skrety > 0) row('Krzyżówki i obrotnice', a.skrety + ' × ' + zl(st.kierunek) + mn + ln, P.kierunki);
+
+  // skąd liczba linii: z przewozów policzonych w kalkulatorze
+  var notaLinie = $('nota-linie');
+  if (notaLinie) {
+    if (prz && prz.paletNaGodzine !== null) {
+      notaLinie.textContent = 'Liczba linii: ' + linie + '. Dziś ' + prz.wozkiPracujace + NB + odmiana(prz.wozkiPracujace, 'wózek przewozi', 'wózki przewożą', 'wózków przewozi') +
+        ' około ' + UI.formatNum(Math.round(prz.paletNaGodzine)) + NB + 'palet na godzinę (trasa ' + UI.formatNum(b2.trasa) + NB + 'm), a jedna linia przenośnika przejmie około ' +
+        M.LINIA_PALET_H + NB + 'palet na godzinę.';
+    } else {
+      notaLinie.textContent = b2 ? 'Liczba linii: 1. Przy przenoszeniu ręcznym nie liczymy palet na godzinę.' : 'Liczba linii: 1. Bez danych z kalkulatora nie wiemy, ile palet przewozisz dziś.';
+    }
+  }
   row('Miejsca odbioru i podania', a.miejsca + ' × ' + zl(st.miejsce), P.miejsca);
   if (w.pelna) {
     row('Sterowanie: szafa, PLC, HMI, oprogramowanie', Math.round(M.A.STEROWANIE * 100) + NB + '% mechaniki (' + zl(w.mechanika) + ')', P.sterowanie);

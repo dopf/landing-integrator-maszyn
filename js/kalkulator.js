@@ -11,7 +11,7 @@
   var formatNum = window.SynergyUI.formatNum;
   var Model = window.SynergyModel;
   var kosztWozka = document.getElementById('kosztWozka');
-  var POLA = ['osoby', 'dni', 'osobyPo', 'kosztMies', 'wozki', 'kosztWozka', 'cenaPradu', 'cenaButli', 'cenaOleju'];
+  var POLA = ['trasa', 'osoby', 'dni', 'osobyPo', 'kosztMies', 'wozki', 'kosztWozka', 'cenaPradu', 'cenaButli', 'cenaOleju'];
   function radio(name) { return K.radio(form, name); }
 
   // data-needs: wozki (każde wózki), widlowe, prad (elektryczne widłowe albo paletowe), gaz, diesel

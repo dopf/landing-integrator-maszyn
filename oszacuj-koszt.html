@@ -98,6 +98,20 @@
               </label>
             </div>
           </fieldset>
+          <div class="field sub-q">
+            <label for="trasa">Odległość z&nbsp;punktu A do punktu B</label>
+            <div class="inp">
+              <input id="trasa" name="trasa" type="text" inputmode="numeric" autocomplete="off" value="70"
+                data-min="5" data-max="50000" data-step="5" data-int
+                data-msg-empty="Wpisz odległość, np. 70." data-msg-range="Wpisz odległość od 5 do 50 000 m."
+                aria-describedby="trasa-help trasa-err">
+              <span class="u" aria-hidden="true">m</span>
+              <button type="button" class="stepper" data-dir="-" aria-label="Zmniejsz odległość o 5 m">−</button>
+              <button type="button" class="stepper" data-dir="+" aria-label="Zwiększ odległość o 5 m">+</button>
+            </div>
+            <p class="help" id="trasa-help">Jeden przejazd z&nbsp;ładunkiem, np. od linii pakowania do magazynu. Z&nbsp;tej odległości policzymy, ile palet na godzinę przewożą dziś wózki i&nbsp;ile linii przenośnika by je zastąpiło.</p>
+            <p class="help err" id="trasa-err" hidden></p>
+          </div>
         </section>
 
         <!-- KROK 2 -->
@@ -280,8 +294,8 @@
   </footer>
 
   <script src="js/synergy-ui.js?v=20261129b"></script>
-  <script src="js/model-kosztow.js?v=20261206"></script>
+  <script src="js/model-kosztow.js?v=20261206b"></script>
   <script src="js/kroki.js?v=20261129b"></script>
-  <script src="js/kalkulator.js?v=20261129b"></script>
+  <script src="js/kalkulator.js?v=20261206b"></script>
 </body>
 </html>

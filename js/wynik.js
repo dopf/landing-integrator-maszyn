@@ -41,6 +41,18 @@
     $('do-wyceny').className = 'btn btn-secondary';
   }
 
+  // przewozy dziś: z odległości A–B, prędkości wózka i czasu pobrania palety
+  var prz = w.przewozy;
+  if (prz.paletNaGodzine !== null) {
+    var kmh = Math.round(M.PREDKOSC[d.transport] * 3.6 * 10) / 10;
+    $('li-przewozy').textContent = 'Jeden wózek robi kurs ' + UI.formatNum(d.trasa) + NB + 'm w obie strony z prędkością ' +
+      String(kmh).replace('.', ',') + NB + 'km/h (typowy limit w halach) i ' + M.POBRANIE_S + NB + 's na pobranie i odstawienie palety, przez ' +
+      Math.round(M.WYKORZYSTANIE * 100) + NB + '% czasu pracy. To około ' + UI.formatNum(Math.round(prz.naWozek)) + NB + 'palet na godzinę na wózek, razem około ' +
+      UI.formatNum(Math.round(prz.paletNaGodzine)) + NB + 'palet na godzinę. Taki przewóz ' + odmiana(prz.linie, 'przejmie', 'przejmą', 'przejmie') + ' ' + prz.linie + NB +
+      odmiana(prz.linie, 'linia', 'linie', 'linii') + ' przenośnika (' + M.LINIA_PALET_H + NB + 'palet na godzinę na linię): tyle policzymy w wycenie.';
+    $('li-przewozy').hidden = false;
+  }
+
   var po = d.osobyPo;
   $('c-osz').textContent = po === 0
     ? 'możliwa oszczędność roczna, jeśli przy linii nie pozostanie nikt'

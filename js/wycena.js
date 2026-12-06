@@ -37,6 +37,8 @@
   function restore() {
     var p = new URLSearchParams(search);
     var a = p.has('ladunek') ? Model.zParametrowA(search, b2 && b2.transport).dane : Model.domyslneA(b2 && b2.transport);
+    // długość trasy podpowiadamy z odległości A–B podanej w kalkulatorze
+    if (!p.has('ladunek') && b2) a.dlugosc = b2.trasa;
     WYBORY.forEach(function (k) { K.setRadio(form, k, a[k]); });
     POLA.forEach(function (k) { document.getElementById(k).value = formatNum(a[k]); });
   }
