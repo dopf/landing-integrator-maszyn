@@ -79,13 +79,15 @@
   }
 
   // ---------- tabela rozbicia ceny ----------
-  var st = w.stawki, P = w.pozycje;
-  var mn = w.mnoznik !== 1 ? ' × ' + String(w.mnoznik).replace('.', ',') : '';
+  // Kolumna „Zakres” pokazuje tylko ilości i zakres, bez stawek i narzutów w procentach
+  // (Rafał 2026-12-06: żadna firma nie podaje swojej marży ani procentu od innej kwoty).
+  var P = w.pozycje;
   var rows = [];
-  function row(nazwa, podstawa, kwota, klasa) { rows.push([nazwa, podstawa, kwota, klasa]); }
-  var ln = linie > 1 ? ' × ' + linie + NB + odmiana(linie, 'linia', 'linie', 'linii') : '';
-  row(w.palety ? 'Przenośniki rolkowe' : 'Przenośniki rolkowe do pojemników', UI.formatNum(a.dlugosc) + NB + 'm × ' + zl(st.metr) + mn + ln, P.przenosniki);
-  if (a.skrety > 0) row('Krzyżówki i obrotnice', a.skrety + ' × ' + zl(st.kierunek) + mn + ln, P.kierunki);
+  function row(nazwa, ilosc, kwota, klasa) { rows.push([nazwa, ilosc, kwota, klasa]); }
+  var ln = linie > 1 ? ', ' + linie + NB + odmiana(linie, 'linia', 'linie', 'linii') : '';
+  var ciezkie = w.mnoznik !== 1 ? ', palety do 1500' + NB + 'kg' : '';
+  row(w.palety ? 'Przenośniki rolkowe' : 'Przenośniki rolkowe do pojemników', UI.formatNum(a.dlugosc) + NB + 'm trasy' + ln + ciezkie, P.przenosniki);
+  if (a.skrety > 0) row('Krzyżówki i obrotnice', a.skrety + NB + odmiana(a.skrety, 'zmiana', 'zmiany', 'zmian') + ' kierunku' + (linie > 1 ? ' na każdej linii' : ''), P.kierunki);
 
   // skąd liczba linii: z przewozów policzonych w kalkulatorze
   var notaLinie = $('nota-linie');
@@ -98,18 +100,20 @@
       notaLinie.textContent = b2 ? 'Liczba linii: 1. Przy przenoszeniu ręcznym nie liczymy palet na godzinę.' : 'Liczba linii: 1. Bez danych z kalkulatora nie wiemy, ile palet przewozisz dziś.';
     }
   }
-  row('Miejsca odbioru i podania', a.miejsca + ' × ' + zl(st.miejsce), P.miejsca);
+  var miejscaTxt = a.miejsca + NB + odmiana(a.miejsca, 'miejsce', 'miejsca', 'miejsc');
+  var trasaTxt = UI.formatNum(a.dlugosc * linie) + NB + 'm trasy';
+  row('Miejsca odbioru i podania', miejscaTxt, P.miejsca);
   if (w.pelna) {
-    row('Sterowanie: szafa, PLC, HMI, oprogramowanie', Math.round(M.A.STEROWANIE * 100) + NB + '% mechaniki (' + zl(w.mechanika) + ')', P.sterowanie);
-    row('Bezpieczeństwo i CE: ocena ryzyka, osłony, kurtyny, deklaracja', zl(M.A.CE_STALA) + ' + ' + a.miejsca + ' × ' + zl(M.A.CE_MIEJSCE), P.ce);
-    row('Projekt i inżynieria', Math.round(M.A.PROJEKT * 100) + NB + '% mechaniki i sterowania (' + zl(w.mechanika + P.sterowanie) + ')', P.projekt);
-    row('Montaż', Math.round(M.A.MONTAZ * 100) + NB + '% mechaniki', P.montaz);
-    row('Uruchomienie i testy', 'ryczałt', P.uruchomienie);
-    row('Szkolenie operatorów i utrzymania ruchu', 'ryczałt', P.szkolenie);
-    if (w.wms) row('Połączenie z WMS', 'ryczałt', P.wms);
+    row('Sterowanie: szafa, PLC, HMI, oprogramowanie', 'cały system', P.sterowanie);
+    row('Bezpieczeństwo i CE: ocena ryzyka, osłony, kurtyny, deklaracja', 'cały system, ' + miejscaTxt + ' odbioru i podania', P.ce);
+    row('Projekt i inżynieria', 'cały system', P.projekt);
+    row('Montaż', trasaTxt, P.montaz);
+    row('Uruchomienie i testy', 'w Twojej hali', P.uruchomienie);
+    row('Szkolenie operatorów i utrzymania ruchu', 'w Twojej hali', P.szkolenie);
+    if (w.wms) row('Połączenie z WMS', 'wymiana danych z systemem magazynowym', P.wms);
   } else {
-    row('Projekt i inżynieria', Math.round(M.A.PROJEKT * 100) + NB + '% mechaniki (' + zl(w.mechanika) + ')', P.projekt);
-    row('Montaż mechaniczny', Math.round(M.A.MONTAZ_MECH * 100) + NB + '% mechaniki', P.montaz);
+    row('Projekt i inżynieria', 'przenośniki i układ trasy', P.projekt);
+    row('Montaż mechaniczny', trasaTxt, P.montaz);
   }
   row('Razem', '', w.cena, 'tot');
   var body = $('t-body');

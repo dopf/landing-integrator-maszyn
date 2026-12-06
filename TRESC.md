@@ -365,19 +365,20 @@ Zamiast liczby 3 w szczególnych przypadkach:
 - **Gdy system się nie zwraca:** Przy tych danych system nie zwróci się w ciągu 5 lat. Porozmawiaj z inżynierem: czasem wystarczy krótsza trasa albo mniej miejsc odbioru.
 
 **Pas z tabelą, nagłówek:** Z czego składa się {760 000 zł}. Odznaka: Założenie: stawki Synergy.
-- Pozycja | Podstawa | Kwota
-- Przenośniki rolkowe | {70} m × {4 000} zł | {280 000 zł}
-- Krzyżówki i obrotnice | {2} × {45 000} zł | {90 000 zł}
-- Miejsca odbioru i podania | {3} × {20 000} zł | {60 000 zł}
-- Sterowanie: szafa, PLC, HMI, oprogramowanie | 25% mechaniki ({430 000 zł}) | {108 000 zł}
-- Bezpieczeństwo i CE: ocena ryzyka, osłony, kurtyny, deklaracja | 30 000 zł + {3} × 10 000 zł | {60 000 zł}
-- Projekt i inżynieria | 10% mechaniki i sterowania | {54 000 zł}
-- Montaż | 15% mechaniki | {65 000 zł}
-- Uruchomienie i testy | ryczałt | {35 000 zł}
-- Szkolenie operatorów i utrzymania ruchu | ryczałt | {8 000 zł}
-- {Połączenie z WMS | ryczałt | 60 000 zł}
+- Pozycja | Zakres | Kwota
+- Kolumna „Zakres” pokazuje tylko ilości, bez stawek i procentów (Rafał, komentarz 6.12: „nie znam żadnej firmy, która podaje swoją marżę w procentach lub procent kwoty z czegoś. To trzeba trochę utajnić”). Stawki zostają w js/model-kosztow.js i w PROTOTYP.md.
+- Przenośniki rolkowe | {70} m trasy{, 2 linie}{, palety do 1500 kg} | {280 000 zł}
+- Krzyżówki i obrotnice | {2} zmiany kierunku{ na każdej linii} | {90 000 zł}
+- Miejsca odbioru i podania | {3} miejsca | {60 000 zł}
+- Sterowanie: szafa, PLC, HMI, oprogramowanie | cały system | {108 000 zł}
+- Bezpieczeństwo i CE: ocena ryzyka, osłony, kurtyny, deklaracja | cały system, {3} miejsca odbioru i podania | {60 000 zł}
+- Projekt i inżynieria | cały system | {54 000 zł}
+- Montaż | {70} m trasy | {65 000 zł}
+- Uruchomienie i testy | w Twojej hali | {35 000 zł}
+- Szkolenie operatorów i utrzymania ruchu | w Twojej hali | {8 000 zł}
+- {Połączenie z WMS | wymiana danych z systemem magazynowym | 60 000 zł}
 - Razem | | {760 000 zł}
-- Przy samej mechanice zamiast sterowania, CE, uruchomienia i szkolenia: Projekt i inżynieria | 10% mechaniki; Montaż mechaniczny | 10% mechaniki.
+- Przy samej mechanice zamiast sterowania, CE, uruchomienia i szkolenia: Projekt i inżynieria | przenośniki i układ trasy; Montaż mechaniczny | {70} m trasy.
 
 **Pod tabelą:** Widełki od −10% do +25%, bo pierwsze szacunki częściej rosną, niż maleją. Stawki są fikcyjne. Ceny netto.
 **Sekcja z zakresem, nagłówek:** Co obejmuje ta kwota. Trzy karty: W zakresie, Poza zakresem, Do ustalenia na rozmowie.
