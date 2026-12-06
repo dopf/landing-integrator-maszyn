@@ -434,7 +434,7 @@ Termin oddania questa: 9.12.2026.
 
 - **Numeracja:** pracę numerujemy krokami questa (1–6), bez osobnych „etapów” agenta (Rafał 29.11).
 - **Kroki 1–3 questa** są zamknięte. **Krok 4** trwa: Rafał przegląda ekrany w artefakcie i zostawia komentarze, agent poprawia, publikuje nową wersję i zapisuje lokalny commit.
-- **GitHub:** nic nie wysyłamy, dopóki Rafał nie zdecyduje (29.11: „nie wysyłaj tego do githuba”). Zmiany są tylko w lokalnych commitach na gałęzi `prototype-forge`. Wyjątek: dokumentacja design systemu (`design-system/`) jest od 29.11 na GitHubie, na gałęzi `system-weaver` (commit 1fb52fc), za zgodą Rafała.
+- **GitHub:** 6.12 Rafał przeszedł ścieżkę (krok 5) i zgodził się na wysyłkę. Gałąź `prototype-forge` i tag `prototype-forge-v1` (działająca wersja, commit c56a4a5) są na GitHubie. `main` nadal stoi na 98b67f9; scalenie tylko za zgodą Rafała. Wyjątek: dokumentacja design systemu (`design-system/`) jest od 29.11 na GitHubie, na gałęzi `system-weaver` (commit 1fb52fc), za zgodą Rafała.
 - **Opcja B dla strony głównej:** tylko spójność tekstów z nową ścieżką. Propozycje są w `TRESC.md` (linie `>> Propozycja agenta`) i czekają na „wprowadź zmiany z TRESC.md”.
 
 ### Co zrobiliśmy (lokalne commity na `prototype-forge`)
@@ -469,7 +469,7 @@ Podgląd lokalny: `uruchom.cmd`, a w przeglądarce Ctrl+F5, bo zwykły serwer ni
 1. **Ogrodzenie po obu stronach trasy:** założenie agenta. Jeśli jedna strona to zwykle ściana, koszt ogrodzenia spada o połowę.
 2. **Montaż długich tras:** kilka ekip, razem 100 m na tydzień powyżej 500 m (Założenie Synergy, do sprawdzenia).
 3. **Opcja B, strona główna:** propozycje w `TRESC.md`, w tym sekcja „Jak pracujemy”, która obiecuje „około 20 pytań” i specyfikację wstępną.
-5. **Push gałęzi `prototype-forge`** i połączenie z `main`. Quest nie wymaga linku do prototypu.
+4. **Połączenie `prototype-forge` z `main`** (gałąź jest już na GitHubie). Quest nie wymaga linku do prototypu.
 
 ### Następne kroki
 
