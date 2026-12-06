@@ -422,6 +422,7 @@ Z czatu i z komentarzy w artefakcie. Teksty z komentarzy są słowo w słowo w `
 13. **Ogrodzenie:** 400 zł za metr.
 14. **Osoby po automatyzacji:** domyślnie 1 na każdą linię.
 15. **Nota pod kalkulatorem:** „Szacunek niewiążący. To nie jest oferta. Nie otrzymamy tych informacji od Ciebie bezpośrednio z kalkulatora.”
+16. **Wózki paletowe:** opis „Elektryczne, operator idzie obok.” (było „Ręczne albo elektryczne”), bo model liczy je jako elektryczne.
 
 ---
 
@@ -465,10 +466,9 @@ Podgląd lokalny: `uruchom.cmd`, a w przeglądarce Ctrl+F5, bo zwykły serwer ni
 
 ### Otwarte, do decyzji Rafała
 
-1. **Opis „Wózki paletowe: Ręczne albo elektryczne, operator idzie obok.”** Model liczy je jako elektryczne (prąd i 5 000 zł rocznie za wózek), więc przy ręcznych zawyża koszt. Propozycja: „Elektryczne, operator idzie obok.”
-2. **Ogrodzenie po obu stronach trasy:** założenie agenta. Jeśli jedna strona to zwykle ściana, koszt ogrodzenia spada o połowę.
-3. **Montaż długich tras:** kilka ekip, razem 100 m na tydzień powyżej 500 m (Założenie Synergy, do sprawdzenia).
-4. **Opcja B, strona główna:** propozycje w `TRESC.md`, w tym sekcja „Jak pracujemy”, która obiecuje „około 20 pytań” i specyfikację wstępną.
+1. **Ogrodzenie po obu stronach trasy:** założenie agenta. Jeśli jedna strona to zwykle ściana, koszt ogrodzenia spada o połowę.
+2. **Montaż długich tras:** kilka ekip, razem 100 m na tydzień powyżej 500 m (Założenie Synergy, do sprawdzenia).
+3. **Opcja B, strona główna:** propozycje w `TRESC.md`, w tym sekcja „Jak pracujemy”, która obiecuje „około 20 pytań” i specyfikację wstępną.
 5. **Push gałęzi `prototype-forge`** i połączenie z `main`. Quest nie wymaga linku do prototypu.
 
 ### Następne kroki

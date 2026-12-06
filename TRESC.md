@@ -237,7 +237,7 @@ Szacunek z kwestionariusza jest niewiążący i nie jest ofertą. Projekt koncep
 **Pod H1:** Trzy krótkie kroki. Wynik policzymy z Twoich odpowiedzi.
 **Pasek kroków:** Transport, Ludzie i zmiany, Koszty (było: Stawki), Wynik.
 
-**Krok 1:** bez zmian. Przy „Wózki paletowe” dopisek: ludzie, wózki, energia.
+**Krok 1:** bez zmian. Przy „Wózki paletowe” dopisek: ludzie, wózki, energia. Opis „Wózki paletowe”: Elektryczne, operator idzie obok. (było: Ręczne albo elektryczne; Rafał 6.12)
 
 **Nowe pytanie w kroku 1, tylko przy „Wózki widłowe”:** Jaki napęd mają wózki?
 - Elektryczny | Akumulator ładowany z sieci
