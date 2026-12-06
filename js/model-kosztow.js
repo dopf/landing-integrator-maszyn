@@ -201,13 +201,22 @@
     URUCHOMIENIE: 35000,
     SZKOLENIE: 8000,
     WMS: 60000,
+    // Ogrodzenie strefy szybkiej jazdy, za metr trasy: panele siatkowe po obu stronach, bramki z ryglami, montaż.
+    // Założenie Synergy 2026-12-06, niesprawdzone. Ogrodzenia posesji to 60–350 zł/mb (kb.pl, 2026),
+    // wygrodzenia maszyn z ryglami są droższe.
+    OGRODZENIE_M: 1500,
     DOL: 0.90, GORA: 1.25,  // widełki ceny: od −10 % do +25 %, do pełnych 10 000 zł
     ZWROT_MAX: 5            // dłuższy zwrot: komunikat, że system się nie zwróci
   };
   var POLA_A = {
     dlugosc: { def: 70, min: 5, max: 50000 },   // do 50 km (Rafał 2026-12-06)
     skrety:  { def: 2,  min: 0, max: 20 },
-    miejsca: { def: 3,  min: 2, max: 20 }
+    miejsca: { def: 3,  min: 2, max: 20 },
+    // Prędkość palet (Rafał 2026-12-06): wolno w strefie z ludźmi, szybko za ogrodzeniem.
+    // Zakresy z kart producentów przenośników palet (Interroll PM 9720: 0,1–0,5 m/s). Limit ustala ocena ryzyka.
+    vWolna:     { def: 0.2, min: 0.1, max: 0.3, dec: true },   // m/s
+    vSzybka:    { def: 0.4, min: 0.3, max: 0.5, dec: true },   // m/s
+    ogrodzenie: { def: 50,  min: 0,   max: 100 }               // % trasy za ogrodzeniem
   };
   var WYBORY_A = {
     ladunek: ['palety-eur', 'palety-przem', 'pojemniki'],
@@ -221,12 +230,13 @@
     return {
       ladunek: transport === 'recznie' ? 'pojemniki' : 'palety-eur',
       masa: 'do1000', dlugosc: 70, skrety: 2, miejsca: 3,
+      vWolna: POLA_A.vWolna.def, vSzybka: POLA_A.vSzybka.def, ogrodzenie: POLA_A.ogrodzenie.def,
       poziom: 'jeden', zakres: 'pelna', wms: 'nie'
     };
   }
   function potrzebneA(a) {
     var p = ['ladunek', 'dlugosc', 'skrety', 'miejsca', 'poziom', 'zakres'];
-    if (a.ladunek !== 'pojemniki') p.push('masa');
+    if (a.ladunek !== 'pojemniki') p.push('masa', 'vWolna', 'vSzybka', 'ogrodzenie');
     if (a.zakres === 'pelna') p.push('wms');
     return p;
   }
@@ -245,7 +255,7 @@
       } else {
         var v = raw === null || raw.trim() === '' ? NaN : Number(raw);
         var f = POLA_A[k];
-        if (isFinite(v) && Math.round(v) === v && v >= f.min && v <= f.max) a[k] = v; else przyklad = true;
+        if (isFinite(v) && (f.dec || Math.round(v) === v) && v >= f.min && v <= f.max) a[k] = v; else przyklad = true;
       }
     });
     return { dane: a, przyklad: przyklad };
@@ -279,6 +289,15 @@
     poz.kierunki = r1000(a.skrety * s.kierunek * mn * linie);
     poz.miejsca = r1000(a.miejsca * s.miejsce);
     var mechanika = poz.przenosniki + poz.kierunki + poz.miejsca;
+    // Prędkości i ogrodzenie pytamy tylko przy paletach. Ogrodzenie nie wchodzi do mechaniki
+    // (nie liczymy od niego sterowania, projektu ani montażu przenośników).
+    var strefy = null;
+    if (palety) {
+      var mOgr = a.dlugosc * a.ogrodzenie / 100, mLudzie = a.dlugosc - mOgr;
+      strefy = { metryOgrodzenia: mOgr, metryZLudzmi: mLudzie,
+                 czasS: mLudzie / a.vWolna + mOgr / a.vSzybka };   // przejazd jednej palety z A do B
+      if (mOgr > 0) poz.ogrodzenie = r1000(mOgr * linie * A.OGRODZENIE_M);
+    }
     if (pelna) {
       poz.sterowanie = r1000(A.STEROWANIE * mechanika);
       poz.ce = A.CE_STALA + A.CE_MIEJSCE * a.miejsca;
@@ -315,7 +334,7 @@
     }
     return {
       dane: a, palety: palety, mnoznik: mn, pelna: pelna, wms: wms, stawki: s,
-      pozycje: poz, mechanika: mechanika, cena: cena, od: od, do: doo,
+      pozycje: poz, mechanika: mechanika, strefy: strefy, cena: cena, od: od, do: doo,
       termin: { od: termin, do: termin + 6 }, zwrot: zwrot, bezZwrotu: bezZwrotu
     };
   }

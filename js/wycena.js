@@ -12,7 +12,7 @@
   var Model = window.SynergyModel;
   var search = window.location.search;
   var b2 = Model.maB2(search) ? Model.zParametrow(search).dane : null;   // odpowiedzi z kalkulatora, jeśli są
-  var POLA = ['dlugosc', 'skrety', 'miejsca'];
+  var POLA = ['dlugosc', 'skrety', 'miejsca', 'vWolna', 'vSzybka', 'ogrodzenie'];
   var WYBORY = ['ladunek', 'masa', 'poziom', 'zakres', 'wms'];
 
   function radio(name) { return K.radio(form, name); }

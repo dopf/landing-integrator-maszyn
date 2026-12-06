@@ -15,6 +15,15 @@
     var j = n % 10, d = n % 100;
     return j >= 2 && j <= 4 && (d < 12 || d > 14) ? kilka : wiele;
   }
+  // 45 s, 4 min, 1 h 20 min, 35 h
+  function czas(s) {
+    if (s < 60) return Math.round(s) + NB + 's';
+    var min = Math.round(s / 60);
+    if (min < 60) return min + NB + 'min';
+    var h = Math.floor(min / 60), r = min % 60;
+    if (h >= 10 || r === 0) return Math.round(s / 3600) + NB + 'h';
+    return h + NB + 'h ' + r + NB + 'min';
+  }
   function zakresTxt(od, doo, f) { return od === doo ? f(od) : f(od) + '–' + f(doo); }
   function liczbaZJednostka(el, wartosc, jednostka) {
     el.innerHTML = '<span class="v"></span> <small></small>';   // spacja: tu jednostka może zejść do nowego wiersza
@@ -103,6 +112,8 @@
   var miejscaTxt = a.miejsca + NB + odmiana(a.miejsca, 'miejsce', 'miejsca', 'miejsc');
   var trasaTxt = UI.formatNum(a.dlugosc * linie) + NB + 'm trasy';
   row('Miejsca odbioru i podania', miejscaTxt, P.miejsca);
+  var S = w.strefy;
+  if (P.ogrodzenie) row('Ogrodzenie strefy szybkiej jazdy: panele, bramki z ryglami', UI.formatNum(Math.round(S.metryOgrodzenia)) + NB + 'm trasy' + ln, P.ogrodzenie);
   if (w.pelna) {
     row('Sterowanie: szafa, PLC, HMI, oprogramowanie', 'cały system', P.sterowanie);
     row('Bezpieczeństwo i CE: ocena ryzyka, osłony, kurtyny, deklaracja', 'cały system, ' + miejscaTxt + ' odbioru i podania', P.ce);
@@ -116,6 +127,19 @@
     row('Montaż mechaniczny', trasaTxt, P.montaz);
   }
   row('Razem', '', w.cena, 'tot');
+
+  // czas przejazdu palety z A do B: wolno przy ludziach, szybko za ogrodzeniem
+  var notaCzas = $('nota-czas');
+  if (notaCzas) {
+    notaCzas.hidden = !S;
+    if (S) {
+      var ms = function (v) { return String(v).replace('.', ',') + NB + 'm/s'; };
+      var czesci = [];
+      if (S.metryZLudzmi > 0) czesci.push(UI.formatNum(Math.round(S.metryZLudzmi)) + NB + 'm w strefie z ludźmi przy ' + ms(a.vWolna));
+      if (S.metryOgrodzenia > 0) czesci.push(UI.formatNum(Math.round(S.metryOgrodzenia)) + NB + 'm za ogrodzeniem przy ' + ms(a.vSzybka));
+      notaCzas.textContent = 'Przejazd palety z punktu A do punktu B: około ' + czas(S.czasS) + ' (' + czesci.join(', ') + ').';
+    }
+  }
   var body = $('t-body');
   body.innerHTML = '';
   rows.forEach(function (r) {
@@ -159,6 +183,8 @@
     wZakresie = ['Przenośniki, krzyżówki i obrotnice, miejsca odbioru i podania.', 'Projekt i montaż mechaniczny.', dekl];
     poza.push('Sterowanie oraz ocena ryzyka i deklaracja zgodności CE dla całości. Robi je klient albo inny integrator.');
   }
+  if (P.ogrodzenie) wZakresie.splice(1, 0, 'Ogrodzenie strefy szybkiej jazdy z bramkami.');
+  if (w.palety) ustal.push('Prędkości i granice stref: ostatecznie ustali je ocena ryzyka.');
   if (w.palety && a.masa === 'niewiem') ustal.push('Masa palety: liczymy jak do 1000 kg.');
   if (a.poziom === 'zmienia') ustal.push('Winda albo antresola: nie ma ich w tej kwocie.');
   lista($('l-w'), wZakresie);

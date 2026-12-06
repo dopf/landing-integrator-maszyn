@@ -99,6 +99,49 @@
               </label>
             </div>
           </fieldset>
+          <!-- Prędkość palet (Rafał 2026-12-06): wolno przy ludziach, szybko za ogrodzeniem. Zakresy: js/model-kosztow.js, POLA_A. -->
+          <div class="field sub-q" data-needs="palety">
+            <label for="vWolna">Prędkość w&nbsp;strefie z&nbsp;ludźmi</label>
+            <div class="inp">
+              <input id="vWolna" name="vWolna" type="text" inputmode="decimal" autocomplete="off" value="0,2"
+                data-min="0.1" data-max="0.3" data-step="0.05"
+                data-msg-empty="Wpisz prędkość, np. 0,2." data-msg-range="Wpisz prędkość od 0,1 do 0,3 m/s."
+                aria-describedby="vWolna-help vWolna-err">
+              <span class="u" aria-hidden="true">m/s</span>
+              <button type="button" class="stepper" data-dir="-" aria-label="Zmniejsz prędkość w strefie z ludźmi o 0,05 m/s">−</button>
+              <button type="button" class="stepper" data-dir="+" aria-label="Zwiększ prędkość w strefie z ludźmi o 0,05 m/s">+</button>
+            </div>
+            <p class="help" id="vWolna-help">Tam, gdzie ludzie podchodzą do przenośnika. Zwykle 0,1–0,3&nbsp;m/s, czyli 6–18&nbsp;m/min. Dokładny limit ustali ocena ryzyka.</p>
+            <p class="help err" id="vWolna-err" hidden></p>
+          </div>
+          <div class="field sub-q" data-needs="palety">
+            <label for="vSzybka">Prędkość za ogrodzeniem</label>
+            <div class="inp">
+              <input id="vSzybka" name="vSzybka" type="text" inputmode="decimal" autocomplete="off" value="0,4"
+                data-min="0.3" data-max="0.5" data-step="0.05"
+                data-msg-empty="Wpisz prędkość, np. 0,4." data-msg-range="Wpisz prędkość od 0,3 do 0,5 m/s."
+                aria-describedby="vSzybka-help vSzybka-err">
+              <span class="u" aria-hidden="true">m/s</span>
+              <button type="button" class="stepper" data-dir="-" aria-label="Zmniejsz prędkość za ogrodzeniem o 0,05 m/s">−</button>
+              <button type="button" class="stepper" data-dir="+" aria-label="Zwiększ prędkość za ogrodzeniem o 0,05 m/s">+</button>
+            </div>
+            <p class="help" id="vSzybka-help">Tam, gdzie ludzie nie mają wstępu. Zwykle 0,3–0,5&nbsp;m/s, czyli 18–30&nbsp;m/min.</p>
+            <p class="help err" id="vSzybka-err" hidden></p>
+          </div>
+          <div class="field sub-q" data-needs="palety">
+            <label for="ogrodzenie">Część trasy za ogrodzeniem</label>
+            <div class="inp">
+              <input id="ogrodzenie" name="ogrodzenie" type="text" inputmode="numeric" autocomplete="off" value="50"
+                data-min="0" data-max="100" data-step="10" data-int
+                data-msg-empty="Wpisz liczbę od 0 do 100." data-msg-range="Wpisz liczbę od 0 do 100."
+                aria-describedby="ogrodzenie-help ogrodzenie-err">
+              <span class="u" aria-hidden="true">%</span>
+              <button type="button" class="stepper" data-dir="-" aria-label="Zmniejsz część trasy za ogrodzeniem o 10 punktów">−</button>
+              <button type="button" class="stepper" data-dir="+" aria-label="Zwiększ część trasy za ogrodzeniem o 10 punktów">+</button>
+            </div>
+            <p class="help" id="ogrodzenie-help">Za ogrodzeniem palety jadą szybciej, ale ogrodzenie doliczymy do ceny.</p>
+            <p class="help err" id="ogrodzenie-err" hidden></p>
+          </div>
         </section>
 
         <!-- KROK 2: trasa -->
@@ -281,8 +324,8 @@
   </footer>
 
   <script src="js/synergy-ui.js?v=20261129b"></script>
-  <script src="js/model-kosztow.js?v=20261206b"></script>
+  <script src="js/model-kosztow.js?v=20261206c"></script>
   <script src="js/kroki.js?v=20261129b"></script>
-  <script src="js/wycena.js?v=20261206b"></script>
+  <script src="js/wycena.js?v=20261206c"></script>
 </body>
 </html>

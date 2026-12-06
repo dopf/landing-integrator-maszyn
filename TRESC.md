@@ -103,7 +103,7 @@ Koszt orientacyjny zobaczysz po podaniu danych kontaktowych.
 >> Propozycja agenta, cała sekcja: zamiast specyfikacji wstępnej pokazać przykład ogólnej wyceny, bo tak kończy się prototyp.
 >> Menu: „Przykładowe zapytanie” zmienić na „Przykładowa wycena”. Nad nagłówkiem: „Wynik wyceny” (było: Wynik kwestionariusza).
 >> Nagłówek bez zmian: To dostaniesz na końcu.
->> Tekst: Najpierw policzysz, ile kosztuje Cię dziś transport wewnętrzny. Potem odpowiesz na 8 pytań o ładunek, trasę i zakres. Po podaniu danych kontaktowych zobaczysz ogólną wycenę: widełki ceny, termin, zwrot i to, co wchodzi w zakres, a co nie. Czego formularz nie wie, ustalimy na rozmowie z inżynierem sprzedaży.
+>> Tekst: Najpierw policzysz, ile kosztuje Cię dziś transport wewnętrzny. Potem odpowiesz na kilka pytań o ładunek, prędkość, trasę i zakres. Po podaniu danych kontaktowych zobaczysz ogólną wycenę: widełki ceny, termin, zwrot i to, co wchodzi w zakres, a co nie. Czego formularz nie wie, ustalimy na rozmowie z inżynierem sprzedaży.
 >> Kartka (pieczątka „Przykład, dane fikcyjne” zostaje), nagłówek: Przykład ogólnej wyceny (było: Zapytanie · specyfikacja wstępna). Pola:
 >> - Ładunek: palety EUR 1200 × 800, do 1000 kg
 >> - Trasa: 70 m, 2 zmiany kierunku, 3 miejsca odbioru i podania, jeden poziom
@@ -134,8 +134,8 @@ Koszt orientacyjny zobaczysz po podaniu danych kontaktowych.
 >> Propozycja agenta: Od pierwszych pytań do oferty.
 >> Powód: krok 1 to odpowiadanie na pytania, czyli to, co dzieje się przed wysłaniem.
 - 1 | Odpowiadasz na pytania | Około 20 pytań. Przy części z nich możesz wpisać „nie wiem”. Uszczegółowimy to razem z zespołem inżynierów z Synergy Engineering.
->> Propozycja agenta: 1 | Liczysz koszt i odpowiadasz na pytania | Najpierw 3 krótkie kroki kalkulatora kosztu obecnego transportu, potem 8 pytań o ładunek, trasę i zakres. Przy części z nich możesz wybrać „nie wiem”.
->> Powód: ścieżka ma 10 pól w kalkulatorze i 8 pytań w wycenie, a nie około 20 pytań.
+>> Propozycja agenta: 1 | Liczysz koszt i odpowiadasz na pytania | Najpierw 3 krótkie kroki kalkulatora kosztu obecnego transportu, potem kilka pytań o ładunek, prędkość, trasę i zakres. Przy części z nich możesz wybrać „nie wiem”.
+>> Powód: ścieżka ma 11 pól w kalkulatorze i do 11 pytań w wycenie, a nie około 20 pytań.
 - 2 | Widzisz koszt orientacyjny | Po podaniu danych kontaktowych, razem ze specyfikacją.
 >> Propozycja agenta: 2 | Widzisz ogólną wycenę | Po podaniu danych kontaktowych: widełki ceny, termin, zwrot i zakres.
 >> Powód: wynik nie zawiera specyfikacji.
@@ -303,7 +303,7 @@ Wpisz pełne koszty pracodawcy. Jeśli ich nie znasz, zostaw wartości przykład
 **Źródła (linki):** wymiar czasu pracy 2026, Kodeks pracy art. 154, ZUS: absencja chorobowa w 2025 r., Sedlak & Sedlak: wynagrodzenia operatorów wózków, składki ZUS pracodawcy, zużycie energii w teście VDI 60, Eurostat: ceny prądu dla firm, e-petrol: ceny butli gazowych i oleju napędowego, stawka amortyzacji wózków.
 
 **Dalej, nagłówek:** Sprawdź teraz, ile kosztowałby Ciebie zautomatyzowany system w Twojej hali. (Rafał, komentarz w artefakcie 2026-12-06)
-Odpowiesz na 8 pytań o ładunek, trasę i zakres. Po podaniu danych kontaktowych od razu zobaczysz ogólną cenę, termin i zwrot.
+Odpowiesz na kilka pytań o ładunek, prędkość, trasę i zakres. Po podaniu danych kontaktowych od razu zobaczysz ogólną cenę, termin i zwrot.
 [Przycisk] Poproś o ogólną wycenę dla Twojej hali
 [Przycisk] Zmień dane
 
@@ -323,6 +323,12 @@ Od ładunku zależy typ przenośnika i jego cena.
 - Do 1000 kg
 - 1000–1500 kg | Mocniejsze rolki i napędy
 - Nie wiem | Policzymy jak do 1000 kg i ustalimy na rozmowie
+
+**Prędkość palet** (tylko przy paletach; Rafał, komentarz 6.12: „wolne jazdy, kiedy ludzie są w określonej strefie, i szybkie, kiedy ludzie są za ogrodzeniem. Podaj min i max.”, potem „buduj”):
+- Prędkość w strefie z ludźmi | {0,2} m/s, od 0,1 do 0,3 | Tam, gdzie ludzie podchodzą do przenośnika. Zwykle 0,1–0,3 m/s, czyli 6–18 m/min. Dokładny limit ustali ocena ryzyka.
+- Prędkość za ogrodzeniem | {0,4} m/s, od 0,3 do 0,5 | Tam, gdzie ludzie nie mają wstępu. Zwykle 0,3–0,5 m/s, czyli 18–30 m/min.
+- Część trasy za ogrodzeniem | {50} %, od 0 do 100 | Za ogrodzeniem palety jadą szybciej, ale ogrodzenie doliczymy do ceny.
+- Źródło zakresów: karty producentów przenośników palet (Interroll PM 9720: 0,1–0,5 m/s). W przepisach nie ma jednego limitu; EN 619 podaje 0,3 m/s przy podłodze tylko dla przenośników, po których mogą chodzić ludzie.
 
 **Krok 2, nagłówek:** Jak wygląda trasa?
 Wystarczy szacunek. Dokładne wymiary ustalimy na wizji lokalnej.
@@ -385,7 +391,10 @@ Zamiast liczby 3 w szczególnych przypadkach:
 **W zakresie:** Przenośniki, krzyżówki i obrotnice, miejsca odbioru i podania, sterowanie i szafa, ocena ryzyka i deklaracja zgodności CE dla całego systemu, projekt, montaż, uruchomienie, szkolenie, dokumentacja. {Połączenie z WMS.}
 **W zakresie przy samej mechanice:** Przenośniki, krzyżówki i obrotnice, miejsca odbioru i podania, projekt, montaż mechaniczny, deklaracja włączenia maszyny nieukończonej (dyrektywa 2006/42/WE z linkiem do EUR-Lex; od 20.01.2027 rozporządzenie 2023/1230). Poza zakresem dopisek: Robi je klient albo inny integrator.
 **Poza zakresem:** Prace budowlane i fundamenty. Doprowadzenie zasilania do szafy. Demontaż obecnych urządzeń. {Połączenie z WMS.} {Przy samej mechanice: sterowanie oraz ocena ryzyka i deklaracja zgodności CE dla całości.}
-**Do ustalenia na rozmowie:** Wydajność i wymiary ładunku. {Masa palety: liczymy jak do 1000 kg.} {Połączenie z WMS: może dodać około 60 tys. zł i 2 tygodnie.} {Winda albo antresola: nie ma ich w tej kwocie.}
+**Wiersz tabeli przy paletach, gdy część trasy jest za ogrodzeniem:** Ogrodzenie strefy szybkiej jazdy: panele, bramki z ryglami | {35} m trasy{, 2 linie} | {53 000 zł}. Stawka 1 500 zł za metr trasy to Założenie Synergy, niesprawdzone (ogrodzenia posesji kosztują 60–350 zł/mb, wygrodzenia maszyn są droższe). Ogrodzenie nie wchodzi do mechaniki.
+**Pod tabelą, przy paletach:** Przejazd palety z punktu A do punktu B: około {4 min} ({35} m w strefie z ludźmi przy {0,2} m/s, {35} m za ogrodzeniem przy {0,4} m/s).
+**W zakresie, gdy jest ogrodzenie:** Ogrodzenie strefy szybkiej jazdy z bramkami.
+**Do ustalenia na rozmowie:** Wydajność i wymiary ładunku. {Przy paletach: Prędkości i granice stref: ostatecznie ustali je ocena ryzyka.} {Masa palety: liczymy jak do 1000 kg.} {Połączenie z WMS: może dodać około 60 tys. zł i 2 tygodnie.} {Winda albo antresola: nie ma ich w tej kwocie.}
 
 **Dalej, nagłówek:** Omówmy tę wycenę.
 Inżynier sprzedaży sprawdzi założenia i zapyta o to, czego formularz nie wie, np. o wydajność i ograniczenia hali.
