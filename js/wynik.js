@@ -74,9 +74,10 @@
 
   function wierszEnergii() {
     var r = w.energia, z = M.ZUZYCIE[r];
-    if (r === 'gazowy') return wiersz('Gaz dla wózków', ulamek(z.ile) + NB + 'kg na godzinę pracy × ' + zl(d.cenaButli) + ' za butlę 11' + NB + 'kg', zl(w.dzis.energia), zl(w.po.energia));
-    if (r === 'diesel') return wiersz('Olej napędowy dla wózków', ulamek(z.ile) + NB + 'l na godzinę pracy × ' + grosze(d.cenaOleju) + NB + 'zł za litr', zl(w.dzis.energia), zl(w.po.energia));
-    return wiersz('Prąd dla wózków', ulamek(z.ile) + NB + 'kWh na godzinę pracy × ' + grosze(d.cenaPradu) + NB + 'zł za kWh', zl(w.dzis.energia), zl(w.po.energia));
+    // jedna nazwa wiersza dla każdego napędu; rodzaj energii widać w podstawie
+    if (r === 'gazowy') return wiersz('Energia dla wózków', ulamek(z.ile) + NB + 'kg gazu na godzinę pracy × ' + zl(d.cenaButli) + ' za butlę 11' + NB + 'kg', zl(w.dzis.energia), zl(w.po.energia));
+    if (r === 'diesel') return wiersz('Energia dla wózków', ulamek(z.ile) + NB + 'l oleju napędowego na godzinę pracy × ' + grosze(d.cenaOleju) + NB + 'zł za litr', zl(w.dzis.energia), zl(w.po.energia));
+    return wiersz('Energia dla wózków', ulamek(z.ile) + NB + 'kWh prądu na godzinę pracy × ' + grosze(d.cenaPradu) + NB + 'zł za kWh', zl(w.dzis.energia), zl(w.po.energia));
   }
 
   function render(L) {

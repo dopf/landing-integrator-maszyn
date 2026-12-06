@@ -284,9 +284,10 @@ Wpisz pełne koszty pracodawcy. Jeśli ich nie znasz, zostaw wartości przykład
 - Składnik | Podstawa | Dziś | Po automatyzacji
 - Praca przy transporcie | {3} os. × {2} zmiany × 8 h × {250} dni ÷ 1 716 h = {7,0} etatu × {7 500} zł × 12 | {629 000 zł} | {210 000 zł}
 - Wózki: amortyzacja, serwis, przeglądy UDT | {3} wózki × {17 000} zł | {51 000 zł} | {17 000 zł}
-- Prąd dla wózków | {3 kWh} na godzinę pracy × {0,88} zł za kWh | {32 000 zł} | {11 000 zł}
-  - przy gazie wiersz nazywa się „Gaz dla wózków”: {2 kg} na godzinę pracy × {70} zł za butlę 11 kg;
-  - przy dieslu „Olej napędowy dla wózków”: {2 l} na godzinę pracy × {5,87} zł za litr.
+- Energia dla wózków | {3} kWh prądu na godzinę pracy × {0,88} zł za kWh | {32 000 zł} | {11 000 zł}
+  - nazwa wiersza jest ta sama dla każdego napędu (Rafał, komentarz 6.12: „energia dla wózków ma być”), rodzaj energii stoi w podstawie;
+  - przy gazie: {2} kg gazu na godzinę pracy × {70} zł za butlę 11 kg;
+  - przy dieslu: {2} l oleju napędowego na godzinę pracy × {5,87} zł za litr.
 - Utrzymanie systemu: serwis, części, energia | 4% budżetu rocznie | 0 zł | {35 000 zł}
 - Razem | | {712 000 zł} | {273 000 zł}
 - Oszczędność rocznie | | | {439 000 zł}
