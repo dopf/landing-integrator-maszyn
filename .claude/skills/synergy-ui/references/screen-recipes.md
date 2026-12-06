@@ -55,7 +55,7 @@ Pytania (`wycena.html`): jak przepis 2, ale 4 kroki pytań + „Wycena” w c08,
 
 Wynik (`wycena-wynik.html`): trzy liczby c09 z zakresem i jednostką („680–950” + mniejsze „tys. zł”, klasa `.num.rng`, między liczbą a jednostką spacja, żeby jednostka mogła zejść do nowego wiersza). Złota jest cena. Gdy zwrotu nie da się policzyć (brak danych z kalkulatora, sama mechanika, zwrot ponad 5 lat), w miejscu trzeciej liczby stoi komunikat c12. Rytm: liczby na czerni → pas c16 z tabelą rozbicia ceny → zakres w trzech kartach c13 („W zakresie”, „Poza zakresem”, „Do ustalenia na rozmowie”) na czerni → pas c16 z rozmową i jednym złotym CTA.
 
-## 4. Treść i wyjaśnienia („Jak liczymy”, „Zakres”)
+## 4. Treść i wyjaśnienia („Metoda obliczeń”, „Zakres”)
 
 Komponenty: c02 + c13 + c12 (+ c11).
 

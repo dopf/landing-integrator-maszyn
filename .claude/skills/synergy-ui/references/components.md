@@ -235,7 +235,7 @@ Kompozycja, nie osobny komponent: eyebrow `t-kicker c-gold` (odstęp 16 px), has
 
 ### c16 Pas sekcji i linia urwania
 
-Decyzja Rafała 2026-11-23 (wariant 3 z tablicy): ekran na samej czerni „ma mało koloru i mało się dzieje”. Co druga funkcja ekranu leży na pasie `--carbon`, a granicę pasa znaczy cienka ciemnozłota linia z zygzakiem, jak linia urwania na rysunku technicznym. Na wejściu pas niesie „Jak liczymy”, na wyniku tabelę rozbicia kosztu. Formularz pytań to jedna funkcja, więc nie ma pasa.
+Decyzja Rafała 2026-11-23 (wariant 3 z tablicy): ekran na samej czerni „ma mało koloru i mało się dzieje”. Co druga funkcja ekranu leży na pasie `--carbon`, a granicę pasa znaczy cienka ciemnozłota linia z zygzakiem, jak linia urwania na rysunku technicznym. Na wejściu pas niesie „Metoda obliczeń”, na wyniku tabelę rozbicia kosztu. Formularz pytań to jedna funkcja, więc nie ma pasa.
 
 ```html
 <section class="band" aria-labelledby="jak-h">
