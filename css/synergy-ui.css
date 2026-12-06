@@ -195,6 +195,9 @@ button,input{font:inherit;color:inherit}
 /* width:0 + flex:1: pole tekstowe nie wnosi swojej wrodzonej szerokości (ok. 20 znaków), więc wiersz pola
    mieści się w 272 px. Bez tego pola w siatce .fields/.stack poszerzały stronę na 320 i 390 px (audyt 2026-11-29). */
 .inp input{flex:1;width:0;min-width:0;height:100%;background:transparent;border:0;color:var(--bone);font:500 18px/1 var(--sans);font-variant-numeric:tabular-nums;outline:none}
+/* autouzupełnianie przeglądarki: bez jasnego tła i czarnego tekstu, pole wygląda jak puste (Rafał 2026-12-06) */
+.inp input:-webkit-autofill,.inp input:-webkit-autofill:hover,.inp input:-webkit-autofill:focus{-webkit-text-fill-color:var(--bone);caret-color:var(--bone);transition:background-color 600000s 0s,color 600000s 0s}
+.inp input:autofill{background:transparent;color:var(--bone)}
 .inp .u{font:400 15px/1 var(--sans);color:var(--ash);white-space:nowrap}
 .inp .stepper{flex:none;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:var(--r-in);background:var(--void);color:var(--bone);font:500 20px/1 var(--sans);border:1px solid var(--graphite-2);cursor:pointer;transition:border-color .15s}
 .inp .stepper:hover{border-color:var(--ash)}
