@@ -1,0 +1,9 @@
+# Ustawienia Netlify dla landingu Synergy Engineering.
+# Strona to same pliki (HTML, CSS, JS, obrazy, czcionki), bez budowania.
+# Netlify kopiuje do folderu dist tylko pliki strony i publikuje sam dist,
+# żeby pod adresem strony nie było dokumentów roboczych (CLAUDE.md, PROTOTYP.md, .claude/, design-system/, docs/, tests/).
+# Nowy plik albo folder strony trzeba dopisać do listy poniżej (zob. WDROZENIE.md).
+
+[build]
+  command = "rm -rf dist && mkdir dist && cp -r index.html kalkulator.html oszacuj-koszt.html wynik.html wycena.html wycena-wynik.html favicon.svg css js vendor assets fonts dist/"
+  publish = "dist"

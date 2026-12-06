@@ -1,0 +1,98 @@
+# Wdrożenie landingu Synergy Engineering
+
+Instrukcja publikacji, kontroli po publikacji, powrotu do poprzedniej wersji i działania przy awarii.
+Powstała w queście Q4.1 Launch Inspector (2026-12-06). Raport gotowości: `docs/production-readiness.html`.
+
+**Kto odpowiada:** Rafał. Agenci pomagają w porozumieniu z nim.
+
+## Co publikujemy
+
+- **Hosting:** Netlify, połączony z repozytorium GitHub `dopf/landing-integrator-maszyn`, gałąź `main`. Każdy push na `main` publikuje nową wersję. Konto i połączenie ustawiamy w Q4.2 Deploy Pilot.
+- **Adres produkcyjny:** [do uzupełnienia w Q4.2]
+- **Co trafia pod adres:** tylko pliki strony. `netlify.toml` kopiuje je do folderu `dist` i publikuje sam `dist`. Dokumenty robocze (`CLAUDE.md`, `PROTOTYP.md`, `.claude/`, `design-system/`, `docs/`, `tests/`) zostają tylko w repo.
+- **Nowy plik albo folder strony** (np. nowa podstrona) trzeba dopisać do listy w `netlify.toml`. Inaczej nie trafi pod adres strony.
+- **Ustawienia i dane:** strona nie ma kluczy, haseł, zmiennych środowiskowych ani bazy. Liczy wszystko w przeglądarce i niczego nie zapisuje.
+- **Wersje:** każda wersja to commit na `main`. Wersja z Prototype Forge ma tag `prototype-forge-v1` (311f2a8).
+
+## Limity darmowego planu Netlify
+
+Dane z dokumentacji Netlify ([How credits work](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/), [Credit-based pricing plans](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/), sprawdzone 2026-12-06):
+
+- Darmowy plan ma **300 kredytów miesięcznie**. To twardy limit, a niewykorzystane kredyty przepadają.
+- **Każde udane wdrożenie produkcyjne kosztuje 15 kredytów.** Wdrożenia podglądowe (inne gałęzie) i nieudane są darmowe.
+- Ruch kosztuje 20 kredytów za 1 GB i 2 kredyty za 10 tys. żądań. Przy kilkudziesięciu wejściach w miesiącu (najwyżej ok. 2 MB i 40 żądań na wejście) to łącznie mniej niż 5 kredytów.
+- Powrót do wcześniejszego wdrożenia (**Publish deploy**) nie zużywa kredytów.
+- **Po wyczerpaniu kredytów Netlify wstrzymuje wszystkie projekty na koncie:** odwiedzający widzą „Site not available” aż do początku następnego okresu rozliczeniowego.
+
+**Zasada pracy, która z tego wynika:** każdy push na `main` to nowe wdrożenie produkcyjne, czyli 15 kredytów. Pracujemy więc na osobnej gałęzi, a na `main` scalamy tylko gotowe, sprawdzone paczki zmian, najwyżej około 15 razy w miesiącu. Zostaje wtedy zapas na ruch. Stan kredytów sprawdzisz w panelu Netlify, w ustawieniach zespołu, w części o rozliczeniach i zużyciu.
+
+## Przed publikacją
+
+1. Uruchom test ścieżki z głównego folderu repo (albo poproś o to agenta):
+
+   ```
+   python tests/sciezka.py
+   ```
+
+   Na końcu ma być `WYNIK: wszystko działa`. Test wymaga Pythona 3.9+, Chrome albo Edge i pakietu `websocket-client`.
+2. Jeśli zmieniła się lista plików strony, poproś agenta, żeby skopiował pliki z listy w `netlify.toml` do folderu tymczasowego i uruchomił test z `--folder <ten folder>`. Tak sprawdzisz dokładnie to, co opublikuje Netlify.
+3. Scal gotową paczkę zmian z gałęzi roboczej na `main` i wyślij ją na GitHub (push). Netlify sam zacznie wdrożenie, które kosztuje 15 kredytów.
+
+## Zaraz po publikacji: lista kontroli
+
+Robi ją Rafał albo agent na jego prośbę.
+
+1. W panelu Netlify, w zakładce **Deploys**, najnowsze wdrożenie ma status **Published**, a jego commit to ten, który właśnie wysłałeś.
+2. Test pod adresem produkcyjnym kończy się wynikiem `WYNIK: wszystko działa`:
+
+   ```
+   python tests/sciezka.py --url https://[adres produkcyjny]
+   ```
+
+3. W oknie prywatnym przeglądarki:
+   - adres `https://` otwiera stronę główną bez ostrzeżeń, a adres `http://` przekierowuje na `https://`;
+   - przycisk „Policz koszt” prowadzi do kalkulatora;
+   - ścieżka kalkulatora kończy się wynikiem bez odznaki „Dane przykładowe”;
+   - ścieżka wyceny kończy się ceną, terminem i zwrotem;
+   - na telefonie strona główna i oba wyniki mieszczą się na ekranie.
+
+## Kiedy wycofać wersję
+
+Wycofaj od razu, jeśli po publikacji:
+
+- strona główna się nie otwiera albo przeglądarka ostrzega o połączeniu;
+- ścieżka kalkulatora albo wyceny nie dochodzi do wyniku;
+- wynik pokazuje puste pola albo liczby, które nie zgadzają się z poprzednią wersją przy tych samych odpowiedziach.
+
+Kolejność: **najpierw powrót do działającej wersji, potem naprawa.** Odwiedzający nie czekają wtedy na poprawkę.
+
+## Jak wrócić do poprzedniej wersji
+
+Strona nie przechowuje danych, więc powrót nie wymaga odtwarzania danych. Wystarczy opublikować wcześniejsze pliki.
+
+**A. W panelu Netlify (najszybciej, bez zmian w kodzie):**
+
+1. Otwórz **Deploys**.
+2. Wybierz ostatnie wdrożenie, które działało.
+3. Kliknij **Publish deploy**.
+
+Według dokumentacji Netlify ([Manage deploys](https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview)) to publikuje wcześniejsze wdrożenie od razu, bez ponownego budowania. Po naprawie sprawdź w **Deploys**, że opublikowane jest najnowsze wdrożenie.
+
+**B. W Git (gdy błędna zmiana ma zniknąć też z repo):** agent cofa błędny commit poleceniem `git revert` na `main` i wysyła zmianę. Netlify opublikuje wersję bez błędu.
+
+Próbę powrotu (A) zrobimy przy drugim wdrożeniu w Q4.2, żeby sprawdzić ją na prawdziwym koncie.
+
+## Awaria: co robić
+
+1. **Rozpoznaj:** uruchom test z `--url`. Sprawdź w Netlify (**Deploys**), czy ostatnie wdrożenie się udało.
+2. **Strona nie działa po publikacji:** wróć do poprzedniej wersji (A). Potem napraw błąd na osobnej gałęzi, sprawdź testem i opublikuj ponownie.
+3. **Nie działa sam Netlify:** sprawdź stronę statusu Netlify i poczekaj. To wersja pokazowa fikcyjnej firmy, więc skutki przerwy są niskie. W razie pilnej potrzeby pokaż stronę lokalnie (`uruchom.cmd`).
+4. **Zgłoszenia od odwiedzających:** trafiają do GitHub Issues repozytorium (link „Zgłoś błąd na GitHubie” w stopce każdej strony).
+5. **Błędy u odwiedzających:** po Q4.3 Event Scout widać je w PostHogu.
+
+## Do zrobienia w Q4.2 Deploy Pilot
+
+- Wpisać adres produkcyjny w tym pliku.
+- Włączyć w Netlify powiadomienie e-mail o nieudanym wdrożeniu.
+- Przy drugim wdrożeniu zrobić próbę powrotu (A).
+- Uruchomić audyt `production-readiness` z adresem produkcyjnym (checklista „Po wdrożeniu”).

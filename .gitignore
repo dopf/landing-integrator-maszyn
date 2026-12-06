@@ -1,2 +1,5 @@
 # ustawienia Obsidiana, gdy folder skilla jest otwarty jako sejf
 .obsidian/
+
+# folder, który Netlify buduje z plików strony (netlify.toml); nie trzymamy go w repo
+dist/
