@@ -49,14 +49,16 @@
       String(kmh).replace('.', ',') + NB + 'km/h (typowy limit w halach) i ' + M.POBRANIE_S + NB + 's na pobranie i odstawienie palety, przez ' +
       Math.round(M.WYKORZYSTANIE * 100) + NB + '% czasu pracy. To około ' + UI.formatNum(Math.round(prz.naWozek)) + NB + 'palet na godzinę na wózek, razem około ' +
       UI.formatNum(Math.round(prz.paletNaGodzine)) + NB + 'palet na godzinę. Taki przewóz ' + odmiana(prz.linie, 'przejmie', 'przejmą', 'przejmie') + ' ' + prz.linie + NB +
-      odmiana(prz.linie, 'linia', 'linie', 'linii') + ' przenośnika (' + M.LINIA_PALET_H + NB + 'palet na godzinę na linię): tyle policzymy w wycenie.';
+      odmiana(prz.linie, 'linia', 'linie', 'linii') + ' przenośnika (' + M.LINIA_PALET_H + NB + 'palet na godzinę na linię): tyle policzymy w wycenie. ' +
+      'Domyślnie przy każdej linii zostaje 1 osoba na zmianę.';
     $('li-przewozy').hidden = false;
   }
 
   var po = d.osobyPo;
+  var przy = prz.linie > 1 ? 'przy liniach' : 'przy linii';   // przy kilku liniach liczba mnoga
   $('c-osz').textContent = po === 0
-    ? 'możliwa oszczędność roczna, jeśli przy linii nie pozostanie nikt'
-    : 'możliwa oszczędność roczna, jeśli przy linii ' + odmiana(po, 'pozostanie', 'pozostaną', 'pozostanie') + ' ' + ile(po, 'osoba', 'osoby', 'osób') + ' na zmianę';
+    ? 'możliwa oszczędność roczna, jeśli ' + przy + ' nie pozostanie nikt'
+    : 'możliwa oszczędność roczna, jeśli ' + przy + ' ' + odmiana(po, 'pozostanie', 'pozostaną', 'pozostanie') + ' ' + ile(po, 'osoba', 'osoby', 'osób') + ' na zmianę';
 
   // ---------- wiersze tabeli ----------
   // Treść wierszy składamy z naszych tekstów i liczb z modelu; z adresu bierzemy tylko liczby i wartości z listy.

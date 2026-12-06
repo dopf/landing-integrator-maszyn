@@ -114,7 +114,8 @@
   if (a.skrety > 0) mech.push('krzyżówki i obrotnice (' + a.skrety + NB + odmiana(a.skrety, 'zmiana', 'zmiany', 'zmian') + ' kierunku' + (linie > 1 ? ' na każdej linii' : '') + ')');
   mech.push(a.miejsca + NB + odmiana(a.miejsca, 'miejsce', 'miejsca', 'miejsc') + ' odbioru i podania');
   row('Mechanika', mech.join(', '), suma(['przenosniki', 'kierunki', 'miejsca']));
-  var ogr = P.ogrodzenie ? 'ogrodzenie strefy szybkiej jazdy z bramkami (' + UI.formatNum(Math.round(S.metryOgrodzenia)) + NB + 'm trasy' + ln + ')' : '';
+  var ogr = P.ogrodzenie ? 'ogrodzenie strefy szybkiej jazdy z bramkami po obu stronach trasy (' +
+    UI.formatNum(Math.round(S.metryOgrodzenia)) + NB + 'm trasy' + ln + ')' : '';
   var trasaTxt = UI.formatNum(a.dlugosc * linie) + NB + 'm trasy';
   if (w.pelna) {
     var ster = ['szafa, PLC, HMI, oprogramowanie', 'ocena ryzyka, osłony, kurtyny, deklaracja CE'];

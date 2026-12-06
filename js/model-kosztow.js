@@ -201,10 +201,10 @@
     URUCHOMIENIE: 35000,
     SZKOLENIE: 8000,
     WMS: 60000,
-    // Ogrodzenie strefy szybkiej jazdy, za metr trasy: panele siatkowe po obu stronach, bramki z ryglami, montaż.
-    // Założenie Synergy 2026-12-06, niesprawdzone. Ogrodzenia posesji to 60–350 zł/mb (kb.pl, 2026),
-    // wygrodzenia maszyn z ryglami są droższe.
-    OGRODZENIE_M: 1500,
+    // Ogrodzenie strefy szybkiej jazdy: 400 zł za metr ogrodzenia (Rafał 2026-12-06), panele, bramki, montaż.
+    // Ogrodzenie stoi po obu stronach przenośnika, więc metr trasy to 2 metry ogrodzenia (założenie agenta).
+    OGRODZENIE_M: 400,
+    OGRODZENIE_STRONY: 2,
     DOL: 0.90, GORA: 1.25,  // widełki ceny: od −10 % do +25 %, do pełnych 10 000 zł
     ZWROT_MAX: 5            // dłuższy zwrot: komunikat, że system się nie zwróci
   };
@@ -296,7 +296,8 @@
       var mOgr = a.dlugosc * a.ogrodzenie / 100, mLudzie = a.dlugosc - mOgr;
       strefy = { metryOgrodzenia: mOgr, metryZLudzmi: mLudzie,
                  czasS: mLudzie / a.vWolna + mOgr / a.vSzybka };   // przejazd jednej palety z A do B
-      if (mOgr > 0) poz.ogrodzenie = r1000(mOgr * linie * A.OGRODZENIE_M);
+      strefy.metryPlotu = mOgr * A.OGRODZENIE_STRONY * linie;
+      if (mOgr > 0) poz.ogrodzenie = r1000(strefy.metryPlotu * A.OGRODZENIE_M);
     }
     if (pelna) {
       poz.sterowanie = r1000(A.STEROWANIE * mechanika);

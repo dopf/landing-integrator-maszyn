@@ -253,7 +253,7 @@ Na wyniku wyceny, pod tabelą: Liczba linii: {1}. Dziś {3 wózki przewożą} ok
 **Krok 2, nagłówek:** Ile osób i ile zmian pracuje przy transporcie?
 - **Osoby przy transporcie na jednej zmianie.** Pomoc: Licz stanowiska, np. operatorów wózków. Zastępstwa za urlopy i zwolnienia doliczymy sami.
 - **Zmiany na dobę** i **Dni pracy w roku:** bez zmian.
-- **Nowe pole: Osoby na zmianę po automatyzacji.** Pomoc: Zwykle zostaje ktoś, kto odbiera ładunki z końca przenośnika i odwozi je do regałów. Wartość przykładowa: 1.
+- **Nowe pole: Osoby na zmianę po automatyzacji.** Pomoc: Domyślnie 1 osoba na każdą linię przenośnika, np. do odbierania ładunków z końca linii. Liczbę linii liczymy z odległości A–B oraz liczby osób i wózków. Jeśli wiesz lepiej, wpisz swoją liczbę. (Rafał 6.12: „przy automatyzacji zostaje domyślnie 1 osoba na każdą linię”; pole samo idzie za liczbą linii, dopóki ktoś nie wpisze własnej liczby.)
   - Błąd, puste pole: Wpisz liczbę osób, np. 1. Jeśli nikt nie zostanie, wpisz 0.
   - Błąd, za dużo: Po automatyzacji nie może pracować więcej osób niż dziś. Wpisz liczbę od 0 do {3}.
 
@@ -273,7 +273,7 @@ Wpisz pełne koszty pracodawcy. Jeśli ich nie znasz, zostaw wartości przykład
 **H1:** Ile kosztuje Ciebie obecna organizacja pracy (Rafał, komentarz w artefakcie 2026-12-06)
 **Przełącznik:** Zwrot w: 1 rok, 2 lata, 3 lata. Domyślnie 2 lata.
 **Liczba 1:** {712 000 zł}. Rocznie kosztuje Cię dziś transport wewnętrzny. Odznaka: Szacunek.
-**Liczba 2:** {439 000 zł}. Możliwa oszczędność roczna, jeśli przy linii pozostaną {2 osoby} na zmianę. Odznaka: Szacunek. (Rafał, komentarz w artefakcie 2026-12-06)
+**Liczba 2:** {439 000 zł}. Możliwa oszczędność roczna, jeśli przy linii pozostaną {2 osoby} na zmianę. Odznaka: Szacunek. (Rafał, komentarz w artefakcie 2026-12-06) Przy kilku liniach: „przy liniach”.
 **Liczba 3:** {878 000 zł}. Budżet systemu, który zwróci się w {2 lata}. Odznaka: Szacunek.
 **Komunikat:** Szacunek niewiążący, to nie jest oferta. To budżet, w którym system się zwróci, a nie jego cena. Ogólną cenę dla Twojej hali policzymy w następnym kroku.
 **Komunikat, gdy nie ma oszczędności (zamiast liczb 2 i 3):** Przy tych danych automatyzacja nie obniży kosztu, bo przy transporcie zostaje tyle samo osób co dziś. Zmień liczbę osób po automatyzacji. O innych korzyściach, np. o bezpieczeństwie, porozmawiasz z inżynierem.
@@ -375,17 +375,17 @@ Zamiast liczby 3 w szczególnych przypadkach:
 - Pozycja | Zakres | Kwota
 - Trzy grupy zamiast dziesięciu pozycji, bez stawek i procentów (Rafał, komentarz 6.12: „nie znam żadnej firmy, która podaje swoją marżę w procentach lub procent kwoty z czegoś. To trzeba trochę utajnić”; potem wybrał grupowanie). Z kwot pojedynczych pozycji dałoby się wyliczyć narzut. Stawki zostają w js/model-kosztow.js i w PROTOTYP.md.
 - Mechanika | przenośniki rolkowe ({70} m trasy{, 2 linie}{, palety do 1500 kg}), krzyżówki i obrotnice ({2} zmiany kierunku{ na każdej linii}), {3} miejsca odbioru i podania | {430 000 zł}
-- Sterowanie i bezpieczeństwo | szafa, PLC, HMI, oprogramowanie, ocena ryzyka, osłony, kurtyny, deklaracja CE{, ogrodzenie strefy szybkiej jazdy z bramkami ({35} m trasy)}{, połączenie z WMS} | {221 000 zł}
+- Sterowanie i bezpieczeństwo | szafa, PLC, HMI, oprogramowanie, ocena ryzyka, osłony, kurtyny, deklaracja CE{, ogrodzenie strefy szybkiej jazdy z bramkami po obu stronach trasy ({35} m trasy)}{, połączenie z WMS} | {196 000 zł}
 - Projekt, montaż i uruchomienie | projekt, montaż w Twojej hali ({70} m trasy), uruchomienie, testy, szkolenie operatorów i utrzymania ruchu | {162 000 zł}
-- Razem | | {813 000 zł}
-- Przy samej mechanice: Mechanika | jak wyżej; {Bezpieczeństwo | ogrodzenie strefy szybkiej jazdy z bramkami ({35} m trasy)}; Projekt i montaż mechaniczny | projekt przenośników i układu trasy, montaż w Twojej hali ({70} m trasy).
+- Razem | | {788 000 zł}
+- Przy samej mechanice: Mechanika | jak wyżej; {Bezpieczeństwo | ogrodzenie strefy szybkiej jazdy z bramkami po obu stronach trasy ({35} m trasy)}; Projekt i montaż mechaniczny | projekt przenośników i układu trasy, montaż w Twojej hali ({70} m trasy).
 
 **Pod tabelą:** Widełki od −10% do +25%, bo pierwsze szacunki częściej rosną, niż maleją. Stawki są fikcyjne. Ceny netto.
 **Sekcja z zakresem, nagłówek:** Co obejmuje ta kwota. Trzy karty: W zakresie, Poza zakresem, Do ustalenia na rozmowie.
 **W zakresie:** Przenośniki, krzyżówki i obrotnice, miejsca odbioru i podania, sterowanie i szafa, ocena ryzyka i deklaracja zgodności CE dla całego systemu, projekt, montaż, uruchomienie, szkolenie, dokumentacja. {Połączenie z WMS.}
 **W zakresie przy samej mechanice:** Przenośniki, krzyżówki i obrotnice, miejsca odbioru i podania, projekt, montaż mechaniczny, deklaracja włączenia maszyny nieukończonej (dyrektywa 2006/42/WE z linkiem do EUR-Lex; od 20.01.2027 rozporządzenie 2023/1230). Poza zakresem dopisek: Robi je klient albo inny integrator.
 **Poza zakresem:** Prace budowlane i fundamenty. Doprowadzenie zasilania do szafy. Demontaż obecnych urządzeń. {Połączenie z WMS.} {Przy samej mechanice: sterowanie oraz ocena ryzyka i deklaracja zgodności CE dla całości.}
-**Ogrodzenie przy paletach, gdy część trasy jest za ogrodzeniem:** wchodzi do grupy „Sterowanie i bezpieczeństwo” (przy samej mechanice: osobna grupa „Bezpieczeństwo”), w domyślnym przypadku {53 000 zł}. Stawka 1 500 zł za metr trasy to Założenie Synergy, niesprawdzone (ogrodzenia posesji kosztują 60–350 zł/mb, wygrodzenia maszyn są droższe). Ogrodzenie nie wchodzi do mechaniki.
+**Ogrodzenie przy paletach, gdy część trasy jest za ogrodzeniem:** wchodzi do grupy „Sterowanie i bezpieczeństwo” (przy samej mechanice: osobna grupa „Bezpieczeństwo”), w domyślnym przypadku {28 000 zł}. Stawka 400 zł za metr ogrodzenia (Rafał 6.12), ogrodzenie po obu stronach trasy, więc metr trasy to 2 metry ogrodzenia (założenie agenta). Ogrodzenie nie wchodzi do mechaniki.
 **Pod tabelą, przy paletach:** Przejazd palety z punktu A do punktu B: około {4 min} ({35} m w strefie z ludźmi przy {0,2} m/s, {35} m za ogrodzeniem przy {0,4} m/s).
 **W zakresie, gdy jest ogrodzenie:** Ogrodzenie strefy szybkiej jazdy z bramkami.
 **Do ustalenia na rozmowie:** Wydajność i wymiary ładunku. {Przy paletach: Prędkości i granice stref: ostatecznie ustali je ocena ryzyka.} {Masa palety: liczymy jak do 1000 kg.} {Połączenie z WMS: może dodać około 60 tys. zł i 2 tygodnie.} {Winda albo antresola: nie ma ich w tej kwocie.}

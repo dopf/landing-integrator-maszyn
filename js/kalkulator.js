@@ -41,9 +41,34 @@
     lastTransport = t;
   }
 
+  // Osoby po automatyzacji: domyślnie 1 na każdą linię przenośnika (Rafał 2026-12-06).
+  // Liczba linii zależy od odległości A–B, osób i wózków, więc pole idzie za nimi,
+  // dopóki użytkownik nie wpisze własnej liczby.
+  var osobyPo = document.getElementById('osobyPo');
+  var osobyPoWlasne = false;
+  function linieTeraz() {
+    var d = { transport: radio('transport'), trasa: parseNum(document.getElementById('trasa').value),
+              osoby: parseNum(document.getElementById('osoby').value), wozki: parseNum(document.getElementById('wozki').value) };
+    if (!(d.trasa > 0) || !(d.osoby > 0) || !(d.wozki > 0)) return null;
+    return Model.przewozy(d).linie;
+  }
+  function syncOsobyPo() {
+    if (osobyPoWlasne) return;
+    var l = linieTeraz();
+    if (l === null) return;
+    var osoby = parseNum(document.getElementById('osoby').value);
+    osobyPo.value = formatNum(Math.min(l, osoby));
+    kroki.setError(osobyPo, '');
+  }
+  osobyPo.addEventListener('input', function () { osobyPoWlasne = true; });
+  ['trasa', 'osoby', 'wozki'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', syncOsobyPo);
+  });
+
   form.addEventListener('change', function (e) {
     if (e.target.name === 'transport') syncKosztWozka();
     if (e.target.name === 'transport' || e.target.name === 'naped') K.syncNeeds(form, needs);
+    if (e.target.name === 'transport') syncOsobyPo();
   });
 
   function collect() {
@@ -60,6 +85,8 @@
     K.setRadio(form, 'zmiany', d.zmiany);
     POLA.forEach(function (k) { document.getElementById(k).value = formatNum(d[k]); });
     lastTransport = d.transport;
+    // wróciła liczba inna niż domyślna: ktoś ją wpisał, więc już jej nie podmieniamy
+    osobyPoWlasne = d.osobyPo !== Math.min(Model.przewozy(d).linie, d.osoby);
   }
 
   var kroki = K(form, {
@@ -69,5 +96,6 @@
   });
   restore();
   K.syncNeeds(form, needs);
+  syncOsobyPo();
   kroki.show(1, false);
 })();
