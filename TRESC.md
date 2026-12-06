@@ -103,7 +103,7 @@ Koszt orientacyjny zobaczysz po podaniu danych kontaktowych.
 >> Propozycja agenta, cała sekcja: zamiast specyfikacji wstępnej pokazać przykład ogólnej wyceny, bo tak kończy się prototyp.
 >> Menu: „Przykładowe zapytanie” zmienić na „Przykładowa wycena”. Nad nagłówkiem: „Wynik wyceny” (było: Wynik kwestionariusza).
 >> Nagłówek bez zmian: To dostaniesz na końcu.
->> Tekst: Najpierw policzysz, ile kosztuje Cię dziś transport wewnętrzny. Potem odpowiesz na kilka pytań o ładunek, prędkość, trasę i zakres. Po podaniu danych kontaktowych zobaczysz ogólną wycenę: widełki ceny, termin, zwrot i to, co wchodzi w zakres, a co nie. Czego formularz nie wie, ustalimy na rozmowie z inżynierem sprzedaży.
+>> Tekst: Najpierw policzysz, ile kosztuje Ciebie dziś transport wewnętrzny. Potem odpowiesz na kilka pytań o ładunek, prędkość, trasę i zakres. Po podaniu danych kontaktowych zobaczysz ogólną wycenę: widełki ceny, termin, zwrot i to, co wchodzi w zakres, a co nie. Czego formularz nie wie, ustalimy na rozmowie z inżynierem sprzedaży.
 >> Kartka (pieczątka „Przykład, dane fikcyjne” zostaje), nagłówek: Przykład ogólnej wyceny (było: Zapytanie · specyfikacja wstępna). Pola:
 >> - Ładunek: palety EUR 1200 × 800, do 1000 kg
 >> - Trasa: 70 m, 2 zmiany kierunku, 3 miejsca odbioru i podania, jeden poziom
@@ -230,7 +230,7 @@ Szacunek z kwestionariusza jest niewiążący i nie jest ofertą. Projekt koncep
 **Karta „Jawne założenia”:** Liczby, których nie podasz, mają odznakę „Szacunek” i źródło. Wzory oraz to, czego nie liczymy, opisujemy pod wynikiem.
 **Karta „To nie jest oferta”:** bez zmian.
 **Sekcja z wzorami:** nagłówek „Metoda obliczeń” (było: Jak liczymy), przycisk drugi pod H1 też „Metoda obliczeń”, tak samo jak link w menu (Rafał 6.12, wariant 2). Na wyniku kalkulatora podtytuł pod tabelą też „Metoda obliczeń”.
-**Opis strony dla wyszukiwarki:** Policz, ile kosztuje Cię obecny transport wewnętrzny, i zobacz budżet systemu, który zwróci się w 1–3 lata. Szacunek niewiążący.
+**Opis strony dla wyszukiwarki:** Policz, ile kosztuje Ciebie obecny transport wewnętrzny, i zobacz budżet systemu, który zwróci się w 1–3 lata. Szacunek niewiążący.
 
 ### Kalkulator: pytania (oszacuj-koszt.html), zmiany
 
@@ -272,7 +272,7 @@ Wpisz pełne koszty pracodawcy. Jeśli ich nie znasz, zostaw wartości przykład
 **Nad nagłówkiem:** Wynik kalkulatora
 **H1:** Ile kosztuje Ciebie obecna organizacja pracy (Rafał, komentarz w artefakcie 2026-12-06)
 **Przełącznik:** Zwrot w: 1 rok, 2 lata, 3 lata. Domyślnie 2 lata.
-**Liczba 1:** {712 000 zł}. Rocznie kosztuje Cię dziś transport wewnętrzny. Odznaka: Szacunek.
+**Liczba 1:** {715 000 zł}. Rocznie kosztuje Ciebie dziś transport wewnętrzny. Odznaka: Szacunek. (Rafał 6.12: „Ciebie”.)
 **Liczba 2:** {439 000 zł}. Możliwa oszczędność roczna, jeśli przy linii pozostaną {2 osoby} na zmianę. Odznaka: Szacunek. (Rafał, komentarz w artefakcie 2026-12-06) Przy kilku liniach: „przy liniach”.
 **Liczba 3:** {878 000 zł}. Budżet systemu, który zwróci się w {2 lata}. Odznaka: Szacunek.
 **Komunikat:** Szacunek niewiążący, to nie jest oferta. To budżet, w którym system się zwróci, a nie jego cena. Ogólną cenę dla Twojej hali policzymy w następnym kroku.
