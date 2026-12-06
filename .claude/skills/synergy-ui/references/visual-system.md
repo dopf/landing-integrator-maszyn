@@ -35,7 +35,7 @@ Każdą decyzję można później zmienić, ale tylko za zgodą Rafała.
 
 | Decyzja | Wartość | Status |
 |---|---|---|
-| Font | **Barlow** (tekst, etykiety, przyciski, pola) + **Barlow Semi Condensed** (hasła, liczby, logo, eyebrow, numery kroków). Google Fonts, SIL OFL. Bez fontu Mono. | decyzja Rafała 2026-11-19 (wariant B) |
+| Font | **Barlow** (tekst, etykiety, przyciski, pola) + **Barlow Semi Condensed** (hasła, liczby, logo, eyebrow, numery kroków). Pliki lokalne w `fonts/` (pobrane z Google Fonts 2026-12-06), SIL OFL. Bez fontu Mono. | decyzja Rafała 2026-11-19 (wariant B) |
 | Kształty | **4 px** dla przycisków, pól, przełącznika, kart, komunikatów i paska; 3 px dla − / + i aktywnego segmentu; 2 px dla odznaki. Bez pigułek. | decyzja Rafała 2026-11-19 (wariant B) |
 | Pisownia etykiet | Zwykła, bez wersalików i rozstrzelonych liter. Bez „·” w etykietach i strzałek w przyciskach. | decyzja Rafała 2026-11-19 (wariant B) |
 | Gęstość | Jedna myśl na ekran: eyebrow, hasło, jedno zdanie, jedna akcja | decyzja Rafała |
@@ -103,7 +103,7 @@ Wnioski dla budowy:
 
 ## Typografia
 
-Fonty: **Barlow** (400, 500, 600, 700) i **Barlow Semi Condensed** (500, 600, 700) z Google Fonts. Link jest w `assets/tokens.css`. Obie odmiany mają polskie znaki i cyfry tabelaryczne (sprawdzone 2026-11-19: przy `tabular-nums` „111111” i „000000” mają tę samą szerokość).
+Fonty: **Barlow** (400, 500, 600, 700) i **Barlow Semi Condensed** (500, 600, 700) z plików lokalnych w `fonts/`, wczytywanych przez `css/fonts.css` (reguła 28 w SKILL.md; wcześniej z Google Fonts). Obie odmiany mają polskie znaki i cyfry tabelaryczne (sprawdzone 2026-11-19: przy `tabular-nums` „111111” i „000000” mają tę samą szerokość).
 
 | Token | px (rozmiar / interlinia) | Waga | Światło | Font | Użycie | Telefon (≤ 900 px) |
 |---|---|---|---|---|---|---|

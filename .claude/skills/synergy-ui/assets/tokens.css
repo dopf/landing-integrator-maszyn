@@ -6,10 +6,9 @@
    Skopiuj ten plik do projektu (np. css/synergy-ui.css) i dopisz pod nim komponenty.
    Nie podłączaj go ścieżką do .claude/: strona ma działać bez folderu skilla.
 
-   Fonty wczytaj w <head> (licencja SIL OFL):
-   <link rel="preconnect" href="https://fonts.googleapis.com">
-   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+   Fonty są lokalne (licencja SIL OFL): pliki w fonts/, reguły @font-face w css/fonts.css.
+   Wczytaj je w <head> przed tym arkuszem, bez Google Fonts (reguła 28 w SKILL.md):
+   <link rel="stylesheet" href="css/fonts.css?v=20261206">
    ========================================================================== */
 
 :root{

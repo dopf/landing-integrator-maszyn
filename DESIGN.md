@@ -104,8 +104,8 @@ Kamera unosi się i oddala. Wokół linii pojawia się złota przerywana granica
 
 ## 4. Typografia
 
-- **Archivo** (Google Fonts, OFL, zmienna oś szerokości 62–125 i grubości; pełne polskie znaki). Nagłówki: szerokość 112–125, grubość 750–800, światło −0.01 em. Ma charakter tabliczki znamionowej maszyny. Tekst: szerokość 100, grubość 400/500, 17–18 px, interlinia 1.55, długość wiersza ≤ 64 znaki.
-- **JetBrains Mono** (Google Fonts, OFL, polskie znaki): numery pozycji, nazwy arkuszy i warstw, bloki „ZAPYTAMY CIĘ O”, przypisy. 12–13 px, wersaliki, rozstrzelenie +0.08 em.
+- **Archivo** (OFL, plik lokalny w `fonts/`, zmienna oś szerokości 62–125 i grubości; pełne polskie znaki). Nagłówki: szerokość 112–125, grubość 750–800, światło −0.01 em. Ma charakter tabliczki znamionowej maszyny. Tekst: szerokość 100, grubość 400/500, 17–18 px, interlinia 1.55, długość wiersza ≤ 64 znaki.
+- **JetBrains Mono** (OFL, plik lokalny w `fonts/`, polskie znaki): numery pozycji, nazwy arkuszy i warstw, bloki „ZAPYTAMY CIĘ O”, przypisy. 12–13 px, wersaliki, rozstrzelenie +0.08 em.
 - Skala: H1 clamp(40px, 5.2vw, 76px); H2 clamp(30px, 3.4vw, 48px); H3 22–24 px.
 - Zapasowo: system-ui / ui-monospace. Fonty z `display=swap`, a wymiary bloków tekstu ustalone tak, żeby podmiana nie przesuwała CTA.
 
@@ -184,7 +184,7 @@ Technika stopki (S7): komponent [Halftone Wordmark Footer](https://21st.dev/@ked
 
 - Statyczne HTML + CSS + JS, bez bundlera. Pliki: `index.html`, `oszacuj-koszt.html`, `css/styles.css`, `js/scene.js` (geometria i materiały), `js/main.js` (przewijanie, partytura, etykiety, UI), `js/footer.js` (stopka z napisem z kropek, komponent z 21st.dev, licencja MIT), `vendor/three.min.js` (r149, licencja MIT), `assets/fallback/*.jpg`.
 - Otwieranie: dwuklik `index.html` (działa z `file://`) albo `uruchom.cmd` (lokalny serwer `python -m http.server` + otwarcie przeglądarki).
-- Fonty z Google Fonts (wymagają internetu; bez niego fonty systemowe).
+- Fonty lokalne w `fonts/` (licencja OFL), wczytywane przez `css/fonts.css`; od 2026-12-06 bez Google Fonts, strona działa bez internetu.
 - Bez backendu, analityki i formularzy wysyłających dane.
 - Parametr testowy `?p=0.65` ustawia postęp sceny po załadowaniu (do QA i renderów zastępczych).
 
@@ -257,4 +257,4 @@ Wyniki z 2026-10-26, aktualizacja 2026-10-27. Narzędzie: Chrome bez okna (headl
 - Ruch w czasie (pętla w arkuszu 06, robot) sprawdziłem na pojedynczych klatkach dla różnych czasów `t`, nie na nagraniu.
 - Czytnika ekranu nie testowałem; semantyka i kolejność fokusu są sprawdzone w kodzie i testem klawiatury.
 
-**Uruchomienie:** dwuklik `index.html` (działa z `file://`, three.js jest lokalnie w `vendor/`) albo `uruchom.cmd` (serwer `python -m http.server 8080` i otwarcie przeglądarki). Fonty z Google Fonts wymagają internetu; bez niego strona użyje fontów systemowych.
+**Uruchomienie:** dwuklik `index.html` (działa z `file://`, three.js jest lokalnie w `vendor/`) albo `uruchom.cmd` (serwer `python -m http.server 8080` i otwarcie przeglądarki). Fonty są lokalne (`css/fonts.css`), więc strona wygląda tak samo bez internetu.

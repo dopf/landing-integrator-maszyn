@@ -82,7 +82,7 @@ Lekcja z Live 5: agent ogłasza „gotowe”, a przechodzące testy nie dowodzą
 
 ### Zrzuty
 
-1. Uruchom lokalny serwer w katalogu projektu: `python -m http.server 8080` (tak robi `uruchom.cmd`). Fonty z Google Fonts wymagają internetu.
+1. Uruchom lokalny serwer w katalogu projektu: `python -m http.server 8080` (tak robi `uruchom.cmd`). Fonty są lokalne (`css/fonts.css`), więc podgląd działa bez internetu.
 2. Zrób zrzuty każdego ekranu na **1440 px** i **390 px**, **całej długości strony** (także dolnych części). Zrzut tylko pierwszego widoku nie wystarcza.
 3. Na tym komputerze są Chrome i Edge, więc działa tryb headless, np.:
    ```
@@ -112,6 +112,7 @@ Otwórz każdy zrzut i obok niego obrazy wzorcowe użytych komponentów z `speci
 - [ ] Kwoty z twardą spacją i przecinkiem dziesiętnym; cyfry tabelaryczne.
 - [ ] Tekst ash nie leży na tle graphite (kontrast 4,37 : 1).
 - [ ] Brak dryfu (lista w `visual-system.md`).
+- [ ] `python tests/sciezka.py` kończy się „WYNIK: wszystko działa”: ścieżka przechodzi, brak błędów JS i 404, strona nie łączy się z zewnętrznymi serwerami (reguła 28).
 - [ ] Po zmianie CSS lub JS numer wersji `?v=RRRRMMDD` w odnośnikach jest podbity na każdej stronie, która wczytuje ten plik. Pokazując Rafałowi zmianę, przypomnij o Ctrl+F5, jeśli strona była otwarta wcześniej.
 
 ### Po audycie
