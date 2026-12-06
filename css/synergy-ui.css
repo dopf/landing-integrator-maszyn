@@ -23,6 +23,7 @@
   --signal-red:#D7362B; /* bezpieczeństwo + błąd walidacji (ramka pola, ikona) */
   --signal-yellow:#E8B720; /* tylko bezpieczeństwo */
   --signal-red-text:#FF8A80; /* tekst komunikatu błędu (8,2:1 na carbon), decyzja Rafała 2026-11-19 */
+  --saving-green:#7DCB8F;    /* tylko oszczędność w tabeli wyniku, decyzja Rafała 2026-12-06 (ok. 9:1 na carbon) */
 
   /* typografia */
   --sans:"Barlow",system-ui,sans-serif;                       /* tekst i elementy sterujące */
@@ -350,6 +351,7 @@ table.cost tr.tot td{border-bottom:0;font-weight:600;color:var(--gold-hi);border
 .section{padding:96px 0;border-top:1px solid var(--graphite)}
 .section-head{max-width:40em;margin-bottom:40px}
 .section-head .t-body{margin-top:16px}
+.section-head.wide{max-width:none}   /* zdanie w jednej linii na komputerze (Rafał 2026-12-06); na telefonie zawija się */
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .card .t-label{display:block;margin-bottom:10px;color:var(--ash)}
 .card h3{margin-bottom:8px}
@@ -416,7 +418,7 @@ table.cost tr.tot td{border-bottom:0;font-weight:600;color:var(--gold-hi);border
    złoto w tabeli ma tylko wiersz „Razem” (gold-hi). Na telefonie „Podstawa” przechodzi pod nazwę
    składnika (.sub), żeby obie kolumny z kwotami były widoczne bez przewijania. */
 table.cost .sub{display:none}
-table.cost tr.sav td{font-weight:600;border-bottom:0}
+table.cost tr.sav td{font-weight:600;border-bottom:0;color:var(--saving-green)}
 @media (max-width:600px){
   table.cost.cmp th:nth-child(2),table.cost.cmp td:nth-child(2){display:none}
   table.cost.cmp .sub{display:block;margin-top:4px;font:400 14px/20px var(--sans);color:var(--ash)}
@@ -461,5 +463,6 @@ table.cost tr.sav td{font-weight:600;border-bottom:0}
    Stopka
    -------------------------------------------------------------------------- */
 .site-foot{margin-top:128px}
-.site-foot .in{border-top:1px solid var(--graphite);padding:32px 0 48px;display:grid;gap:6px}
+/* dwa zdania stopki w jednej linii (Rafał 2026-12-06); na wąskim ekranie drugie schodzi pod pierwsze */
+.site-foot .in{border-top:1px solid var(--graphite);padding:32px 0 48px;display:flex;flex-wrap:wrap;gap:6px .35em}   /* odstęp jak zwykła spacja między zdaniami */
 @media (max-width:900px){ .site-foot{margin-top:96px} }

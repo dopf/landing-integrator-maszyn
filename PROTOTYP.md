@@ -81,7 +81,7 @@ Kroki 1–3 zamknięte 2026-11-29. Dalej numerujemy pracę krokami questa, bez o
 
 | Pole                                                                 | Domyślnie                                    | Uwagi                                                                                                             |
 | -------------------------------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Sposób transportu                                                    | wózki widłowe                                | wózki widłowe, wózki paletowe, ręcznie; „częściowo zautomatyzowany” wyłączony jak dziś                            |
+| Sposób transportu                                                    | wózki widłowe                                | wózki widłowe, wózki paletowe, ręcznie                                                                            |
 | **Napęd wózków widłowych** (nowe)                                    | elektryczny                                  | elektryczny, gazowy (propan-butan), diesel; tylko przy wózkach widłowych. Wózki paletowe liczymy jako elektryczne |
 | Osoby przy transporcie na jednej zmianie                             | 3                                            | stanowiska, bez zastępstw                                                                                         |
 | Zmiany na dobę                                                       | 2                                            | 1, 2, 3                                                                                                           |

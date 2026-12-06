@@ -4,6 +4,8 @@
 > Jak pracować: popraw tekst bezpośrednio w tym pliku albo dopisz pod zdaniem linię zaczynającą się od `>>` z uwagą,
 > np. `>> za ogólnie, napisz konkretnie o przenośnikach`. Potem napisz w czacie: „wprowadź zmiany z TRESC.md”.
 > Wprowadzę je do strony, sprawdzę spójność całości i odświeżę ten plik oraz artefakt.
+>
+> **2026-12-06, opcja B (spójność strony głównej z prototypem):** propozycje agenta są w liniach `>> Propozycja agenta`. Strona `index.html` jeszcze ich nie ma. Przyciski poniżej wyrównane do stanu strony z 19.11 (wcześniej plik pokazywał stare „Oszacuj koszt swojej linii”).
 
 
 ## Otwarcie i arkusze 01–06 (karty przy przewijanej scenie)
@@ -11,7 +13,7 @@
 **Nad nagłówkiem:** Szukasz możliwości zautomatyzowania procesów transportu logistycznego?
 **H1:** Twoja linia transportowa, którą policzymy warstwa po warstwie.
 Synergy Engineering projektuje, buduje i uruchamia systemy transportu wewnętrznego od A do Z. Kompleksowo zajmiemy się mechaniką, elektryką, automatyką, integracją z WMS, a nawet zabezpieczymy sieć OT Twojej linii. Wykonamy ocenę ryzyka i oddamy Ci w pełni zwalidowany system, w którym ryzyko zmniejszyliśmy do akceptowalnego poziomu.
-[Przycisk] Oszacuj koszt swojej linii →
+[Przycisk] Policz koszt obecnego transportu →
 [Przycisk] Zobacz, jak powstaje linia ↓
 Szacunek niewiążący · to nie jest oferta
 
@@ -72,8 +74,10 @@ Rozporządzenie 2023/1230 (zał. III, pkt 1.1.9, ang. protection against corrupt
 ### Arkusz 06 / 06 · Gotowa linia
 **Nagłówek:** Jedna hala, cztery warstwy.
 Mechanika, automatyka, bezpieczeństwo i sieć OT. Każda z nich zmienia koszt, dlatego zanim podamy liczbę, pytamy o wszystkie warstwy.
+>> Propozycja agenta: Mechanika, automatyka, bezpieczeństwo i sieć OT. Każda z nich zmienia koszt. Ogólną wycenę policzymy z kilku pytań o ładunek, trasę i zakres, a resztę warstw ustalimy na rozmowie z inżynierem.
+>> Powód: wycena pyta o ładunek, trasę, zakres i WMS, a nie o wszystkie warstwy. Sieć OT, środowisko i ograniczenia hali są „do ustalenia na rozmowie”.
 Przełączaj warstwy w panelu, żeby zobaczyć, z czego składa się linia.
-[Przycisk] Oszacuj koszt swojej linii →
+[Przycisk] Policz koszt obecnego transportu →
 
 ## Zakres (wykaz pozycji A–G)
 
@@ -95,7 +99,21 @@ Projektujemy, budujemy i uruchamiamy całą linię lub tylko wybrane przez Ciebi
 **Nagłówek:** To dostaniesz na końcu.
 Na końcu dostaniesz specyfikację wstępną, która trafi również do naszego zespołu inżynierów. Pola, których nie wypełnisz, oznaczymy jako „do ustalenia”. Przy polach obowiązkowych wystarczy nam szacunek. Formularz przepuści Cię dalej nawet bez nich, ale wtedy nie policzy kosztu orientacyjnego. Skontaktujemy się z Tobą i pomożemy Ci zbudować system szyty na Twoją miarę.
 Koszt orientacyjny zobaczysz po podaniu danych kontaktowych.
-[Przycisk] Oszacuj koszt swojej linii →
+[Przycisk] Policz koszt obecnego transportu →
+>> Propozycja agenta, cała sekcja: zamiast specyfikacji wstępnej pokazać przykład ogólnej wyceny, bo tak kończy się prototyp.
+>> Menu: „Przykładowe zapytanie” zmienić na „Przykładowa wycena”. Nad nagłówkiem: „Wynik wyceny” (było: Wynik kwestionariusza).
+>> Nagłówek bez zmian: To dostaniesz na końcu.
+>> Tekst: Najpierw policzysz, ile kosztuje Cię dziś transport wewnętrzny. Potem odpowiesz na 8 pytań o ładunek, trasę i zakres. Po podaniu danych kontaktowych zobaczysz ogólną wycenę: widełki ceny, termin, zwrot i to, co wchodzi w zakres, a co nie. Czego formularz nie wie, ustalimy na rozmowie z inżynierem sprzedaży.
+>> Kartka (pieczątka „Przykład, dane fikcyjne” zostaje), nagłówek: Przykład ogólnej wyceny (było: Zapytanie · specyfikacja wstępna). Pola:
+>> - Ładunek: palety EUR 1200 × 800, do 1000 kg
+>> - Trasa: 70 m, 2 zmiany kierunku, 3 miejsca odbioru i podania, jeden poziom
+>> - Zakres: pełna integracja (mechanika, sterowanie, bezpieczeństwo i CE, montaż, uruchomienie, szkolenie)
+>> - Termin: 18–24 tygodnie
+>> - Zwrot: 1,5–2,2 roku, z kosztu obecnego transportu
+>> - Poza zakresem: prace budowlane, zasilanie do szafy, demontaż obecnych urządzeń
+>> - Do ustalenia na rozmowie (wyszarzone): wydajność i wymiary ładunku; połączenie z WMS
+>> - Koszt orientacyjny: bez zmian, zamaskowany, „pojawi się po podaniu danych kontaktowych”.
+>> Powód: obecny tekst obiecuje specyfikację wstępną, pola „do ustalenia” i przejście dalej bez pól obowiązkowych. Prototyp tego nie robi. Przykład z robotem, owijarką i windami wykracza też poza wycenę, która liczy przenośniki (windy nie wycenia). Liczby w przykładzie to przypadek A1 z PROTOTYP.md.
 - Rodzaj ładunku: Kartony zbiorcze, zamknięte
 - Wymiary ładunku: 400 × 300 × 250 mm
 - Nośnik: Paleta EUR 1200 × 800 (dostawcza i wysyłkowa)
@@ -113,10 +131,20 @@ Koszt orientacyjny zobaczysz po podaniu danych kontaktowych.
 
 ### Od pytania do oferty
 **Nagłówek:** Co dzieje się po wysłaniu zapytania.
+>> Propozycja agenta: Od pierwszych pytań do oferty.
+>> Powód: krok 1 to odpowiadanie na pytania, czyli to, co dzieje się przed wysłaniem.
 - 1 | Odpowiadasz na pytania | Około 20 pytań. Przy części z nich możesz wpisać „nie wiem”. Uszczegółowimy to razem z zespołem inżynierów z Synergy Engineering.
+>> Propozycja agenta: 1 | Liczysz koszt i odpowiadasz na pytania | Najpierw 3 krótkie kroki kalkulatora kosztu obecnego transportu, potem 8 pytań o ładunek, trasę i zakres. Przy części z nich możesz wybrać „nie wiem”.
+>> Powód: ścieżka ma 10 pól w kalkulatorze i 8 pytań w wycenie, a nie około 20 pytań.
 - 2 | Widzisz koszt orientacyjny | Po podaniu danych kontaktowych, razem ze specyfikacją.
+>> Propozycja agenta: 2 | Widzisz ogólną wycenę | Po podaniu danych kontaktowych: widełki ceny, termin, zwrot i zakres.
+>> Powód: wynik nie zawiera specyfikacji.
 - 3 | Czyta je zespół pierwszego kontaktu | Inżynierowie sprzedaży oraz inżynierowie aplikacji.
+>> Propozycja agenta: 3 | Wycenę czyta zespół pierwszego kontaktu | Inżynierowie sprzedaży oraz inżynierowie aplikacji. Inżynier sprzedaży dzwoni, żeby ją z Tobą omówić.
+>> Powód: tak mówi ekran kontaktu w wycenie. Uwaga: w prototypie dane nie są nigdzie wysyłane, to obietnica produktu.
 - 4 | Rozmowa i oferta | Ustalamy pola „do ustalenia” i przygotowujemy ofertę.
+>> Propozycja agenta: 4 | Rozmowa i oferta | Ustalamy to, czego formularz nie wie, np. wydajność i ograniczenia hali, robimy wizję lokalną i przygotowujemy wiążącą ofertę.
+>> Powód: tak mówi ekran wyniku wyceny; „pola do ustalenia” były częścią specyfikacji, której już nie ma.
 - Szacunek jest niewiążący.
 - To nie jest oferta.
 - Dane kontaktowe trafiają tylko do zespołu pierwszego kontaktu.
@@ -125,7 +153,7 @@ Koszt orientacyjny zobaczysz po podaniu danych kontaktowych.
 
 **Nagłówek:** Twoja hala jest jeszcze pusta.
 Opisz, co ma w niej jeździć. Resztę policzymy warstwa po warstwie.
-[Przycisk] Oszacuj koszt swojej linii →
+[Przycisk] Policz koszt obecnego transportu →
 
 ## Stopka
 
@@ -197,7 +225,7 @@ Szacunek z kwestionariusza jest niewiążący i nie jest ofertą. Projekt koncep
 
 ### Kalkulator: wejście (kalkulator.html), zmiany
 
-**Pod H1:** Podaj, ile osób i wózków pracuje przy transporcie, a zobaczysz roczny koszt i budżet systemu, który zwróci się w 1–3 lata.
+**Pod H1:** Krótki wywiad, w którym podasz nam, ile osób i wózków pracuje przy obecnym układzie logistycznym, a my pokażemy Ci okres zwrotu w przypadku, gdy podejmiesz z nami współpracę i zgodzisz się na zautomatyzowany system logistyczny. (Rafał, komentarz w artefakcie 2026-12-06)
 **Karta „Koszt obecnego transportu”:** Pracę ludzi, którzy wożą ładunki, razem z zastępstwami za urlopy i zwolnienia, oraz koszt posiadania wózków i ich prąd albo paliwo. Rocznie, w złotych.
 **Karta „Jawne założenia”:** Liczby, których nie podasz, mają odznakę „Szacunek” i źródło. Wzory oraz to, czego nie liczymy, opisujemy pod wynikiem.
 **Karta „To nie jest oferta”:** bez zmian.
@@ -237,16 +265,16 @@ Wpisz pełne koszty pracodawcy. Jeśli ich nie znasz, zostaw wartości przykład
 ### Kalkulator: wynik (wynik.html), zmiany
 
 **Nad nagłówkiem:** Wynik kalkulatora
-**H1:** Ile kosztuje Cię obecny sposób
+**H1:** Ile kosztuje Ciebie obecna organizacja pracy (Rafał, komentarz w artefakcie 2026-12-06)
 **Przełącznik:** Zwrot w: 1 rok, 2 lata, 3 lata. Domyślnie 2 lata.
 **Liczba 1:** {712 000 zł}. Rocznie kosztuje Cię dziś transport wewnętrzny. Odznaka: Szacunek.
-**Liczba 2:** {439 000 zł}. Możliwa oszczędność rocznie, gdy przy transporcie zostanie {1 osoba} na zmianę. Odznaka: Szacunek.
+**Liczba 2:** {439 000 zł}. Możliwa oszczędność roczna, jeśli przy linii pozostaną {2 osoby} na zmianę. Odznaka: Szacunek. (Rafał, komentarz w artefakcie 2026-12-06)
 **Liczba 3:** {878 000 zł}. Budżet systemu, który zwróci się w {2 lata}. Odznaka: Szacunek.
 **Komunikat:** Szacunek niewiążący, to nie jest oferta. To budżet, w którym system się zwróci, a nie jego cena. Ogólną cenę dla Twojej hali policzymy w następnym kroku.
 **Komunikat, gdy nie ma oszczędności (zamiast liczb 2 i 3):** Przy tych danych automatyzacja nie obniży kosztu, bo przy transporcie zostaje tyle samo osób co dziś. Zmień liczbę osób po automatyzacji. O innych korzyściach, np. o bezpieczeństwie, porozmawiasz z inżynierem.
 **Odznaka, gdy ktoś wejdzie na wynik bez odpowiedzi:** Dane przykładowe.
 **Komunikat przy braku oszczędności, zamiast drugiego zdania zastrzeżenia:** Liczymy z Twoich odpowiedzi i jawnych założeń opisanych pod tabelą.
-**Liczba 2, gdy po automatyzacji nikt nie zostaje:** Możliwa oszczędność rocznie, gdy przy transporcie nie zostanie nikt.
+**Liczba 2, gdy po automatyzacji nikt nie zostaje:** Możliwa oszczędność roczna, jeśli przy linii nie pozostanie nikt.
 
 **Pas z tabelą, nagłówek:** Skąd {712 000 zł} rocznie
 - Składnik | Podstawa | Dziś | Po automatyzacji
@@ -263,13 +291,13 @@ Wpisz pełne koszty pracodawcy. Jeśli ich nie znasz, zostaw wartości przykład
 - Etat to 1 716 godzin pracy w roku: 2 008 godzin wymiaru w 2026 r., minus 26 dni urlopu i średnio 10,5 dnia roboczego zwolnień lekarskich.
 - Wózków po automatyzacji ubywa w tej samej proporcji co osób. Wynik zaokrąglamy w górę.
 - Koszt posiadania wózka to amortyzacja (14% ceny zakupu rocznie), serwis i przeglądy UDT.
-- Zużycie prądu, gazu i oleju to około 60% wyniku z testu VDI 60, bo zwykła zmiana jest spokojniejsza niż test.
+- Zużycie prądu, gazu i oleju to około 60% wyniku z testu VDI 60. (Rafał 2026-12-06: bez dopisku o spokojniejszej zmianie)
 - Budżet to oszczędność roczna razy liczba lat zwrotu. To prosty okres zwrotu, bez finansowania, amortyzacji i podatków.
 
-**„Czego nie liczymy”:** Szkód i przestojów przez wózki, kosztów rekrutacji, przestoju podczas montażu ani sprzedaży zbędnych wózków. Oszczędność na pracy jest prawdziwa tylko wtedy, gdy przeniesione osoby zastąpią planowane zatrudnienie albo odejdą naturalnie.
+**„Czego nie liczymy”:** Szkód i przestojów przez wózki, kosztów rekrutacji, przestoju podczas montażu ani sprzedaży zbędnych wózków. Oszczędność na pracy jest prawdziwa tylko wtedy, gdy przeniesione osoby zastąpią planowane zatrudnienie lub odejdą z firmy. (Rafał, komentarz w artefakcie 2026-12-06)
 **Źródła (linki):** wymiar czasu pracy 2026, Kodeks pracy art. 154, ZUS: absencja chorobowa w 2025 r., Sedlak & Sedlak: wynagrodzenia operatorów wózków, składki ZUS pracodawcy, zużycie energii w teście VDI 60, Eurostat: ceny prądu dla firm, e-petrol: ceny butli gazowych i oleju napędowego, stawka amortyzacji wózków.
 
-**Dalej, nagłówek:** Sprawdźmy, ile kosztowałby system w Twojej hali.
+**Dalej, nagłówek:** Sprawdź teraz, ile kosztowałby Ciebie zautomatyzowany system w Twojej hali. (Rafał, komentarz w artefakcie 2026-12-06)
 Odpowiesz na 8 pytań o ładunek, trasę i zakres. Po podaniu danych kontaktowych od razu zobaczysz ogólną cenę, termin i zwrot.
 [Przycisk] Poproś o ogólną wycenę dla Twojej hali
 [Przycisk] Zmień dane

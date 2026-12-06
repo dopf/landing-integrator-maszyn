@@ -43,8 +43,8 @@
 
   var po = d.osobyPo;
   $('c-osz').textContent = po === 0
-    ? 'możliwa oszczędność rocznie, gdy przy transporcie nie zostanie nikt'
-    : 'możliwa oszczędność rocznie, gdy przy transporcie ' + odmiana(po, 'zostanie', 'zostaną', 'zostanie') + ' ' + ile(po, 'osoba', 'osoby', 'osób') + ' na zmianę';
+    ? 'możliwa oszczędność roczna, jeśli przy linii nie pozostanie nikt'
+    : 'możliwa oszczędność roczna, jeśli przy linii ' + odmiana(po, 'pozostanie', 'pozostaną', 'pozostanie') + ' ' + ile(po, 'osoba', 'osoby', 'osób') + ' na zmianę';
 
   // ---------- wiersze tabeli ----------
   // Treść wierszy składamy z naszych tekstów i liczb z modelu; z adresu bierzemy tylko liczby i wartości z listy.

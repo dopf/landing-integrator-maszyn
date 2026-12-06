@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Synergy Engineering · Kalkulator kosztu transportu: pytania</title>
+  <title>Synergy Engineering · Kalkulator kosztów transportu: pytania</title>
   <meta name="description" content="Trzy krótkie kroki: sposób transportu, ludzie i zmiany, koszty. Szacunek niewiążący, to nie jest oferta.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/synergy-ui.css?v=20261129d">
+  <link rel="stylesheet" href="css/synergy-ui.css?v=20261206d">
 </head>
 <body>
   <a class="skip" href="#main">Przejdź do treści</a>
@@ -17,31 +17,31 @@
     <div class="nav">
       <a class="logo" href="index.html" aria-label="Synergy Engineering, strona główna">SYNERGY<small>ENGINEERING</small></a>
       <nav class="links" aria-label="Główna">
-        <a href="index.html">Jak powstaje linia</a>
-        <a href="kalkulator.html" aria-current="true">Kalkulator</a>
-        <a href="kalkulator.html#jak-liczymy">Jak liczymy</a>
+        <a href="index.html">Realizacja linii</a>
+        <a href="kalkulator.html" aria-current="true">Kalkulator kosztów</a>
+        <a href="kalkulator.html#jak-liczymy">Metoda obliczeń</a>
       </nav>
       <button type="button" class="chip menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
     <nav class="menu-panel" id="menu" aria-label="Główna" hidden>
       <ul>
-        <li><a href="index.html">Jak powstaje linia</a></li>
-        <li><a href="kalkulator.html" aria-current="true">Kalkulator</a></li>
-        <li><a href="kalkulator.html#jak-liczymy">Jak liczymy</a></li>
+        <li><a href="index.html">Realizacja linii</a></li>
+        <li><a href="kalkulator.html" aria-current="true">Kalkulator kosztów</a></li>
+        <li><a href="kalkulator.html#jak-liczymy">Metoda obliczeń</a></li>
       </ul>
     </nav>
   </header>
 
   <!-- c14: pojawia się, gdy nagłówek kalkulatora i przyciski kroku są poza ekranem -->
   <div class="bar" id="bar" hidden>
-    <p><span class="name">Kalkulator kosztu transportu</span><span class="t-label" id="bar-step">Krok 1 z 4</span></p>
+    <p><span class="name">Kalkulator kosztów transportu</span><span class="t-label" id="bar-step">Krok 1 z 4</span></p>
     <button type="button" class="btn btn-primary btn-sm" id="bar-next">Dalej</button>
   </div>
 
   <main id="main">
     <div class="wrap">
       <div class="calc-head" id="calc-head">
-        <h1 class="t-display-02">Kalkulator kosztu transportu</h1>
+        <h1 class="t-display-02">Kalkulator kosztów transportu</h1>
         <p class="t-body-sm c-ash intro">Trzy krótkie kroki. Wynik policzymy z&nbsp;Twoich odpowiedzi.</p>
 
         <p class="steps-sum" aria-hidden="true"><span class="t-label" id="sum-n">Krok 1 z 4</span><span class="now" id="sum-l">Transport</span></p>
@@ -75,11 +75,6 @@
                 <input type="radio" name="transport" value="recznie">
                 <span><span class="ot">Ręcznie, bez wózków</span><span class="od">Kartony i&nbsp;pojemniki przenoszą ludzie.</span></span>
                 <span class="ov"><b class="sel">wybrane</b>ludzie</span>
-              </label>
-              <label class="opt">
-                <input type="radio" name="transport" value="czesciowo-auto" disabled aria-describedby="auto-why">
-                <span><span class="ot">Częściowo zautomatyzowany</span><span class="od" id="auto-why">Przenośniki lub AGV już jeżdżą. Tego kalkulator nie policzy, omówimy to na rozmowie.</span></span>
-                <span class="ov"><b>—</b></span>
               </label>
             </div>
           </fieldset>
@@ -272,7 +267,7 @@
           <button type="button" class="btn btn-secondary" id="back" hidden>Wstecz</button>
           <button type="submit" class="btn btn-primary" id="next"><span id="next-t">Dalej</span></button>
         </div>
-        <p class="t-caption c-ash calc-note">Szacunek niewiążący, to nie jest oferta. Na tej stronie niczego nie wysyłamy.</p>
+        <p class="t-caption c-ash calc-note">Szacunek niewiążący. To nie jest oferta. Nie otrzymamy tych informacji od Ciebie bezpośrednio z&nbsp;kalkulatora.</p>
       </form>
     </div>
   </main>
