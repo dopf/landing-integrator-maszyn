@@ -88,15 +88,15 @@
   }
 
   // ---------- tabela rozbicia ceny ----------
-  // Kolumna „Zakres” pokazuje tylko ilości i zakres, bez stawek i narzutów w procentach
-  // (Rafał 2026-12-06: żadna firma nie podaje swojej marży ani procentu od innej kwoty).
+  // Trzy grupy zamiast pozycji, bez stawek i procentów: z kwot pojedynczych pozycji dałoby się
+  // wyliczyć narzut (Rafał 2026-12-06: „to trzeba trochę utajnić”, potem wybrał grupowanie).
+  // Kolumna „Zakres” mówi, co jest w grupie, i podaje tylko ilości.
   var P = w.pozycje;
   var rows = [];
-  function row(nazwa, ilosc, kwota, klasa) { rows.push([nazwa, ilosc, kwota, klasa]); }
+  function row(nazwa, zakres, kwota, klasa) { rows.push([nazwa, zakres, kwota, klasa]); }
+  function suma(klucze) { return klucze.reduce(function (s, k) { return s + (P[k] || 0); }, 0); }
   var ln = linie > 1 ? ', ' + linie + NB + odmiana(linie, 'linia', 'linie', 'linii') : '';
   var ciezkie = w.mnoznik !== 1 ? ', palety do 1500' + NB + 'kg' : '';
-  row(w.palety ? 'Przenośniki rolkowe' : 'Przenośniki rolkowe do pojemników', UI.formatNum(a.dlugosc) + NB + 'm trasy' + ln + ciezkie, P.przenosniki);
-  if (a.skrety > 0) row('Krzyżówki i obrotnice', a.skrety + NB + odmiana(a.skrety, 'zmiana', 'zmiany', 'zmian') + ' kierunku' + (linie > 1 ? ' na każdej linii' : ''), P.kierunki);
 
   // skąd liczba linii: z przewozów policzonych w kalkulatorze
   var notaLinie = $('nota-linie');
@@ -109,22 +109,22 @@
       notaLinie.textContent = b2 ? 'Liczba linii: 1. Przy przenoszeniu ręcznym nie liczymy palet na godzinę.' : 'Liczba linii: 1. Bez danych z kalkulatora nie wiemy, ile palet przewozisz dziś.';
     }
   }
-  var miejscaTxt = a.miejsca + NB + odmiana(a.miejsca, 'miejsce', 'miejsca', 'miejsc');
-  var trasaTxt = UI.formatNum(a.dlugosc * linie) + NB + 'm trasy';
-  row('Miejsca odbioru i podania', miejscaTxt, P.miejsca);
   var S = w.strefy;
-  if (P.ogrodzenie) row('Ogrodzenie strefy szybkiej jazdy: panele, bramki z ryglami', UI.formatNum(Math.round(S.metryOgrodzenia)) + NB + 'm trasy' + ln, P.ogrodzenie);
+  var mech = [(w.palety ? 'przenośniki rolkowe' : 'przenośniki rolkowe do pojemników') + ' (' + UI.formatNum(a.dlugosc) + NB + 'm trasy' + ln + ciezkie + ')'];
+  if (a.skrety > 0) mech.push('krzyżówki i obrotnice (' + a.skrety + NB + odmiana(a.skrety, 'zmiana', 'zmiany', 'zmian') + ' kierunku' + (linie > 1 ? ' na każdej linii' : '') + ')');
+  mech.push(a.miejsca + NB + odmiana(a.miejsca, 'miejsce', 'miejsca', 'miejsc') + ' odbioru i podania');
+  row('Mechanika', mech.join(', '), suma(['przenosniki', 'kierunki', 'miejsca']));
+  var ogr = P.ogrodzenie ? 'ogrodzenie strefy szybkiej jazdy z bramkami (' + UI.formatNum(Math.round(S.metryOgrodzenia)) + NB + 'm trasy' + ln + ')' : '';
+  var trasaTxt = UI.formatNum(a.dlugosc * linie) + NB + 'm trasy';
   if (w.pelna) {
-    row('Sterowanie: szafa, PLC, HMI, oprogramowanie', 'cały system', P.sterowanie);
-    row('Bezpieczeństwo i CE: ocena ryzyka, osłony, kurtyny, deklaracja', 'cały system, ' + miejscaTxt + ' odbioru i podania', P.ce);
-    row('Projekt i inżynieria', 'cały system', P.projekt);
-    row('Montaż', trasaTxt, P.montaz);
-    row('Uruchomienie i testy', 'w Twojej hali', P.uruchomienie);
-    row('Szkolenie operatorów i utrzymania ruchu', 'w Twojej hali', P.szkolenie);
-    if (w.wms) row('Połączenie z WMS', 'wymiana danych z systemem magazynowym', P.wms);
+    var ster = ['szafa, PLC, HMI, oprogramowanie', 'ocena ryzyka, osłony, kurtyny, deklaracja CE'];
+    if (ogr) ster.push(ogr);
+    if (w.wms) ster.push('połączenie z WMS');
+    row('Sterowanie i bezpieczeństwo', ster.join(', '), suma(['sterowanie', 'ce', 'ogrodzenie', 'wms']));
+    row('Projekt, montaż i uruchomienie', 'projekt, montaż w Twojej hali (' + trasaTxt + '), uruchomienie, testy, szkolenie operatorów i utrzymania ruchu', suma(['projekt', 'montaz', 'uruchomienie', 'szkolenie']));
   } else {
-    row('Projekt i inżynieria', 'przenośniki i układ trasy', P.projekt);
-    row('Montaż mechaniczny', trasaTxt, P.montaz);
+    if (ogr) row('Bezpieczeństwo', ogr, suma(['ogrodzenie']));
+    row('Projekt i montaż mechaniczny', 'projekt przenośników i układu trasy, montaż w Twojej hali (' + trasaTxt + ')', suma(['projekt', 'montaz']));
   }
   row('Razem', '', w.cena, 'tot');
 

@@ -229,6 +229,7 @@ Szacunek z kwestionariusza jest niewiążący i nie jest ofertą. Projekt koncep
 **Karta „Koszt obecnego transportu”:** Pracę ludzi, którzy wożą ładunki, razem z zastępstwami za urlopy i zwolnienia, oraz koszt posiadania wózków i ich prąd albo paliwo. Rocznie, w złotych.
 **Karta „Jawne założenia”:** Liczby, których nie podasz, mają odznakę „Szacunek” i źródło. Wzory oraz to, czego nie liczymy, opisujemy pod wynikiem.
 **Karta „To nie jest oferta”:** bez zmian.
+**Sekcja z wzorami:** nagłówek „Metoda obliczeń” (było: Jak liczymy), przycisk drugi pod H1 też „Metoda obliczeń”, tak samo jak link w menu (Rafał 6.12, wariant 2). Na wyniku kalkulatora podtytuł pod tabelą też „Metoda obliczeń”.
 **Opis strony dla wyszukiwarki:** Policz, ile kosztuje Cię obecny transport wewnętrzny, i zobacz budżet systemu, który zwróci się w 1–3 lata. Szacunek niewiążący.
 
 ### Kalkulator: pytania (oszacuj-koszt.html), zmiany
@@ -246,7 +247,7 @@ Szacunek z kwestionariusza jest niewiążący i nie jest ofertą. Projekt koncep
 Domyślnie: Elektryczny.
 
 **Nowe pole w kroku 1 (2026-12-06, Rafał: „klient podaje metry z A do B, a Ty to liczysz”): Odległość z punktu A do punktu B**, m, domyślnie 70, od 5 do 50 000. Pomoc: Jeden przejazd z ładunkiem, np. od linii pakowania do magazynu. Z tej odległości policzymy, ile palet na godzinę przewożą dziś wózki i ile linii przenośnika by je zastąpiło. Błąd: Wpisz odległość od 5 do 50 000 m.
-Na wyniku, w „Jak liczymy”: Jeden wózek robi kurs {70 m} w obie strony z prędkością {6 km/h} (typowy limit w halach) i 60 s na pobranie i odstawienie palety, przez 70% czasu pracy. To około {18} palet na godzinę na wózek, razem około {53} palet na godzinę. Taki przewóz przejmie {1 linia} przenośnika (60 palet na godzinę na linię): tyle policzymy w wycenie.
+Na wyniku, w „Metoda obliczeń”: Jeden wózek robi kurs {70 m} w obie strony z prędkością {6 km/h} (typowy limit w halach) i 60 s na pobranie i odstawienie palety, przez 70% czasu pracy. To około {18} palet na godzinę na wózek, razem około {53} palet na godzinę. Taki przewóz przejmie {1 linia} przenośnika (60 palet na godzinę na linię): tyle policzymy w wycenie.
 Na wyniku wyceny, pod tabelą: Liczba linii: {1}. Dziś {3 wózki przewożą} około {53} palet na godzinę (trasa {70 m}), a jedna linia przenośnika przejmie około 60 palet na godzinę.
 
 **Krok 2, nagłówek:** Ile osób i ile zmian pracuje przy transporcie?
@@ -292,7 +293,7 @@ Wpisz pełne koszty pracodawcy. Jeśli ich nie znasz, zostaw wartości przykład
 - Razem | | {712 000 zł} | {273 000 zł}
 - Oszczędność rocznie | | | {439 000 zł}
 
-**Pod tabelą, „Jak liczymy”:**
+**Pod tabelą, „Metoda obliczeń”** (było: Jak liczymy)**:**
 - Etat to 1 716 godzin pracy w roku: 2 008 godzin wymiaru w 2026 r., minus 26 dni urlopu i średnio 10,5 dnia roboczego zwolnień lekarskich.
 - Wózków po automatyzacji ubywa w tej samej proporcji co osób. Wynik zaokrąglamy w górę.
 - Koszt posiadania wózka to amortyzacja (14% ceny zakupu rocznie), serwis i przeglądy UDT.
@@ -372,26 +373,19 @@ Zamiast liczby 3 w szczególnych przypadkach:
 
 **Pas z tabelą, nagłówek:** Z czego składa się {760 000 zł}. Odznaka: Założenie: stawki Synergy.
 - Pozycja | Zakres | Kwota
-- Kolumna „Zakres” pokazuje tylko ilości, bez stawek i procentów (Rafał, komentarz 6.12: „nie znam żadnej firmy, która podaje swoją marżę w procentach lub procent kwoty z czegoś. To trzeba trochę utajnić”). Stawki zostają w js/model-kosztow.js i w PROTOTYP.md.
-- Przenośniki rolkowe | {70} m trasy{, 2 linie}{, palety do 1500 kg} | {280 000 zł}
-- Krzyżówki i obrotnice | {2} zmiany kierunku{ na każdej linii} | {90 000 zł}
-- Miejsca odbioru i podania | {3} miejsca | {60 000 zł}
-- Sterowanie: szafa, PLC, HMI, oprogramowanie | cały system | {108 000 zł}
-- Bezpieczeństwo i CE: ocena ryzyka, osłony, kurtyny, deklaracja | cały system, {3} miejsca odbioru i podania | {60 000 zł}
-- Projekt i inżynieria | cały system | {54 000 zł}
-- Montaż | {70} m trasy | {65 000 zł}
-- Uruchomienie i testy | w Twojej hali | {35 000 zł}
-- Szkolenie operatorów i utrzymania ruchu | w Twojej hali | {8 000 zł}
-- {Połączenie z WMS | wymiana danych z systemem magazynowym | 60 000 zł}
-- Razem | | {760 000 zł}
-- Przy samej mechanice zamiast sterowania, CE, uruchomienia i szkolenia: Projekt i inżynieria | przenośniki i układ trasy; Montaż mechaniczny | {70} m trasy.
+- Trzy grupy zamiast dziesięciu pozycji, bez stawek i procentów (Rafał, komentarz 6.12: „nie znam żadnej firmy, która podaje swoją marżę w procentach lub procent kwoty z czegoś. To trzeba trochę utajnić”; potem wybrał grupowanie). Z kwot pojedynczych pozycji dałoby się wyliczyć narzut. Stawki zostają w js/model-kosztow.js i w PROTOTYP.md.
+- Mechanika | przenośniki rolkowe ({70} m trasy{, 2 linie}{, palety do 1500 kg}), krzyżówki i obrotnice ({2} zmiany kierunku{ na każdej linii}), {3} miejsca odbioru i podania | {430 000 zł}
+- Sterowanie i bezpieczeństwo | szafa, PLC, HMI, oprogramowanie, ocena ryzyka, osłony, kurtyny, deklaracja CE{, ogrodzenie strefy szybkiej jazdy z bramkami ({35} m trasy)}{, połączenie z WMS} | {221 000 zł}
+- Projekt, montaż i uruchomienie | projekt, montaż w Twojej hali ({70} m trasy), uruchomienie, testy, szkolenie operatorów i utrzymania ruchu | {162 000 zł}
+- Razem | | {813 000 zł}
+- Przy samej mechanice: Mechanika | jak wyżej; {Bezpieczeństwo | ogrodzenie strefy szybkiej jazdy z bramkami ({35} m trasy)}; Projekt i montaż mechaniczny | projekt przenośników i układu trasy, montaż w Twojej hali ({70} m trasy).
 
 **Pod tabelą:** Widełki od −10% do +25%, bo pierwsze szacunki częściej rosną, niż maleją. Stawki są fikcyjne. Ceny netto.
 **Sekcja z zakresem, nagłówek:** Co obejmuje ta kwota. Trzy karty: W zakresie, Poza zakresem, Do ustalenia na rozmowie.
 **W zakresie:** Przenośniki, krzyżówki i obrotnice, miejsca odbioru i podania, sterowanie i szafa, ocena ryzyka i deklaracja zgodności CE dla całego systemu, projekt, montaż, uruchomienie, szkolenie, dokumentacja. {Połączenie z WMS.}
 **W zakresie przy samej mechanice:** Przenośniki, krzyżówki i obrotnice, miejsca odbioru i podania, projekt, montaż mechaniczny, deklaracja włączenia maszyny nieukończonej (dyrektywa 2006/42/WE z linkiem do EUR-Lex; od 20.01.2027 rozporządzenie 2023/1230). Poza zakresem dopisek: Robi je klient albo inny integrator.
 **Poza zakresem:** Prace budowlane i fundamenty. Doprowadzenie zasilania do szafy. Demontaż obecnych urządzeń. {Połączenie z WMS.} {Przy samej mechanice: sterowanie oraz ocena ryzyka i deklaracja zgodności CE dla całości.}
-**Wiersz tabeli przy paletach, gdy część trasy jest za ogrodzeniem:** Ogrodzenie strefy szybkiej jazdy: panele, bramki z ryglami | {35} m trasy{, 2 linie} | {53 000 zł}. Stawka 1 500 zł za metr trasy to Założenie Synergy, niesprawdzone (ogrodzenia posesji kosztują 60–350 zł/mb, wygrodzenia maszyn są droższe). Ogrodzenie nie wchodzi do mechaniki.
+**Ogrodzenie przy paletach, gdy część trasy jest za ogrodzeniem:** wchodzi do grupy „Sterowanie i bezpieczeństwo” (przy samej mechanice: osobna grupa „Bezpieczeństwo”), w domyślnym przypadku {53 000 zł}. Stawka 1 500 zł za metr trasy to Założenie Synergy, niesprawdzone (ogrodzenia posesji kosztują 60–350 zł/mb, wygrodzenia maszyn są droższe). Ogrodzenie nie wchodzi do mechaniki.
 **Pod tabelą, przy paletach:** Przejazd palety z punktu A do punktu B: około {4 min} ({35} m w strefie z ludźmi przy {0,2} m/s, {35} m za ogrodzeniem przy {0,4} m/s).
 **W zakresie, gdy jest ogrodzenie:** Ogrodzenie strefy szybkiej jazdy z bramkami.
 **Do ustalenia na rozmowie:** Wydajność i wymiary ładunku. {Przy paletach: Prędkości i granice stref: ostatecznie ustali je ocena ryzyka.} {Masa palety: liczymy jak do 1000 kg.} {Połączenie z WMS: może dodać około 60 tys. zł i 2 tygodnie.} {Winda albo antresola: nie ma ich w tej kwocie.}
