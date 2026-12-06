@@ -34,4 +34,4 @@ Przykład z wartościami domyślnymi: transport kosztuje 715 000 zł rocznie, sy
 
 **Jak powstało.** Claude Code i własny design system z questa System Weaver. Poprawki zgłaszałem komentarzami do podglądu, a agent zmieniał kod, sprawdzał ścieżkę w przeglądarce na szerokości komputera i telefonu i zapisywał wersję.
 
-**Czego jeszcze nie wiem.** Na razie przeszedłem ścieżkę sam, w roli kupującego. To nie jest dowód od klientów. [Tu wpisz wynik z kroku 5: czy dało się napisać 5 zdań i czego zabrakło.]
+**Czego jeszcze nie wiem.** Przeszedłem całą ścieżkę sam, w roli kierownika: od kalkulatora do wyniku wyceny wszystko działa. To mój autotest, a nie dowód od klientów. Następny krok to ten sam test z kierownikami utrzymania ruchu.
