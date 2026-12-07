@@ -172,6 +172,9 @@ def main():
         check("czcionki Barlow załadowane", bool(fonts))
         b.go(base + "index.html", 3)
         check("czcionki synergy-ui na stronie głównej załadowane", bool(b.js("document.fonts.check('16px Barlow') && document.fonts.check('600 16px \"Barlow Semi Condensed\"')")))
+        # js/analityka.js jest na stronie, ale w teście (Chrome bez okna, adres lokalny) PostHog się nie uruchamia
+        check("analityka dołączona, w teście wyłączona",
+              bool(b.js("!!document.querySelector('script[src^=\"js/analityka.js\"]') && typeof window.posthog === 'undefined'")))
         b.collect(host)
 
         # 2. ścieżka kalkulatora (B2)

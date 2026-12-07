@@ -247,8 +247,8 @@
           </fieldset>
         </section>
 
-        <!-- KROK 4: kontakt. Dane nie trafiają do adresu strony, nie są nigdzie wysyłane ani zapisywane. -->
-        <section class="step" data-step="4" aria-labelledby="q4" hidden>
+        <!-- KROK 4: kontakt. Dane nie trafiają do adresu strony, nie są nigdzie wysyłane ani zapisywane. Klasa ph-no-autocapture: PostHog pomija ten krok (js/analityka.js). -->
+        <section class="step ph-no-autocapture" data-step="4" aria-labelledby="q4" hidden>
           <h2 class="t-h3" id="q4" tabindex="-1">Z&nbsp;kim mamy omówić wycenę?</h2>
           <p class="t-body-sm c-ash q-help">Ogólną cenę zobaczysz od razu. Inżynier sprzedaży zadzwoni, żeby ją z&nbsp;Tobą omówić.</p>
           <div class="fields">
@@ -327,5 +327,6 @@
   <script src="js/model-kosztow.js?v=20261206d"></script>
   <script src="js/kroki.js?v=20261129b"></script>
   <script src="js/wycena.js?v=20261206c"></script>
+  <script src="js/analityka.js?v=20261207"></script>
 </body>
 </html>
