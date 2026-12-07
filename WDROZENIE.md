@@ -13,7 +13,8 @@ Powstała w queście Q4.1 Launch Inspector (2026-12-06). Raport gotowości: `doc
 - **Netlify zmienia linki w HTML:** zamiast `kalkulator.html` pod adresem stoi `/kalkulator`, zamiast `index.html` stoi `/`, a na końcu strony pojawia się komentarz „This site is hosted on Netlify”. To normalne. Test ścieżki przyjmuje oba zapisy linków.
 - **Co trafia pod adres:** tylko pliki strony. `netlify.toml` kopiuje je do folderu `dist` i publikuje sam `dist`. Dokumenty robocze (`CLAUDE.md`, `PROTOTYP.md`, `.claude/`, `design-system/`, `docs/`, `tests/`) zostają tylko w repo.
 - **Nowy plik albo folder strony** (np. nowa podstrona) trzeba dopisać do listy w `netlify.toml`. Inaczej nie trafi pod adres strony.
-- **Ustawienia i dane:** strona nie ma kluczy, haseł, zmiennych środowiskowych ani bazy. Liczy wszystko w przeglądarce i niczego nie zapisuje.
+- **Ustawienia i dane:** strona nie ma haseł, zmiennych środowiskowych ani bazy. Liczy wszystko w przeglądarce i niczego nie zapisuje. Jedyny klucz to publiczny klucz projektu PostHog (`phc_…` w `js/analityka.js`): służy tylko do wysyłania zdarzeń i z założenia jest widoczny w kodzie strony.
+- **Analityka:** PostHog, opis w sekcji „Analityka (PostHog)” niżej.
 - **Wersje:** każda wersja to commit na `main`. Wersja z Prototype Forge ma tag `prototype-forge-v1` (311f2a8).
 
 ## Limity darmowego planu Netlify
@@ -92,7 +93,7 @@ Próbę powrotu (A) zrobimy przy następnym wdrożeniu strony, żeby sprawdzić 
 2. **Strona nie działa po publikacji:** wróć do poprzedniej wersji (A). Potem napraw błąd na osobnej gałęzi, sprawdź testem i opublikuj ponownie.
 3. **Nie działa sam Netlify:** sprawdź stronę statusu Netlify i poczekaj. To wersja pokazowa fikcyjnej firmy, więc skutki przerwy są niskie. W razie pilnej potrzeby pokaż stronę lokalnie (`uruchom.cmd`).
 4. **Zgłoszenia od odwiedzających:** trafiają do GitHub Issues repozytorium (link „Zgłoś błąd na GitHubie” w stopce każdej strony).
-5. **Błędy u odwiedzających:** po Q4.3 Event Scout widać je w PostHogu.
+5. **Błędy u odwiedzających:** PostHog zbiera tylko wejścia i kliknięcia, nie błędy JavaScript (zbieranie błędów, „exception autocapture”, jest wyłączone). Błędy na ścieżce wyłapuje test z `--url`.
 
 ## Q4.2 Deploy Pilot: stan
 
@@ -102,9 +103,15 @@ Próbę powrotu (A) zrobimy przy następnym wdrożeniu strony, żeby sprawdzić 
 - **Powiadomienia o nieudanym wdrożeniu nie włączamy.** E-mail o wdrożeniach jest w Netlify tylko w płatnym planie Pro, a automatu w GitHub Actions nie robimy, bo projekt służy do nauki wdrożenia (decyzja Rafała 2026-12-07). Nieudane wdrożenie zostawia pod adresem poprzednią, działającą wersję. Po każdym wysłaniu zmian strony sprawdzamy ręcznie zakładkę **Deploys** i uruchamiamy test z `--url`. W raporcie gotowości ten punkt zostaje otwarty, stąd wynik 5/6.
 - Do zrobienia: przy następnym wdrożeniu strony zrobić próbę powrotu (A).
 
-## Przed Q4.3 Event Scout (PostHog)
+## Analityka (PostHog)
 
-- Podłączenie PostHoga zmienia stronę, więc to jedno wdrożenie produkcyjne (15 kredytów). Najpierw gałąź robocza, test lokalnie, potem jedno scalenie na `main`.
-- Test `tests/sciezka.py` sprawdza dziś, że „strona nie łączy się z zewnętrznymi serwerami”. Po dodaniu PostHoga to sprawdzenie trzeba świadomie zmienić: dopuścić tylko adresy PostHoga.
-- Raport gotowości: punkt o danych osobowych (`data-lifecycle`) trzeba otworzyć ponownie. Pola kontaktowe w kroku 4 wyceny nie mogą trafiać do PostHoga (nagrywanie sesji i wpisów w polach wyłączone albo zamaskowane).
-- W kroku 4 wyceny (`wycena.html`: komunikat i klauzula informacyjna) stoi, że dane kontaktowe „nie są nigdzie wysyłane ani zapisywane”. Po podłączeniu analityki to zdanie musi nadal być prawdą (pola kontaktowe poza PostHogiem). Jeśli nie da się tego zapewnić, tekst zmieniamy tylko za zgodą Rafała.
+Podłączona w Q4.3 Event Scout (2026-12-07, commity 3584322 i 4bce2b8, wdrożenie z 14:49). Quest zaliczony: w Activity widać Pageview i Autocapture z adresu produkcyjnego.
+
+- **Projekt:** PostHog, region EU (https://eu.posthog.com, projekt 387169). Konto Rafała.
+- **Kod:** `js/analityka.js`, dołączony na 6 stronach. Startuje tylko pod adresem produkcyjnym; lokalny podgląd, podglądy Netlify i test `tests/sciezka.py` (Chrome bez okna) niczego nie wysyłają. Dlatego test nadal sprawdza, że strona nie łączy się z zewnętrznymi serwerami, a osobno, że analityka jest dołączona i w teście wyłączona.
+- **Bez ciasteczek:** `cookieless_mode: 'always'` w kodzie i „Cookieless tracking” włączone w ustawieniach projektu PostHog. Oba muszą być włączone, inaczej PostHog odrzuca zdarzenia. Na urządzeniu nic się nie zapisuje (sprawdzone: 0 ciasteczek, pusta pamięć strony), a mimo to PostHog łączy przejścia jednej osoby między stronami (ta sama osoba `cookieless_…`). Skutek uboczny: PostHog nie pokazuje kraju ani miasta i nie odfiltrowuje botów.
+- **Co zbiera:** Pageview (wejście na stronę), Pageleave (wyjście) i Autocapture (kliknięcia, wysłane formularze; w Metadata jako `$autocapture`). Nagrywanie sesji wyłączone (`disable_session_recording`).
+- **Dane kontaktowe:** krok 4 wyceny (imię, e-mail, telefon) ma klasę `ph-no-autocapture`, więc PostHog go pomija. Zdanie „dane kontaktowe nie są nigdzie wysyłane ani zapisywane” w `wycena.html` pozostaje prawdą (Rafał sprawdził w PostHogu 7.12: w zdarzeniach nie ma danych z formularza). W adresach stron są tylko odpowiedzi z kalkulatora, bez danych osobowych.
+- **Stopka:** na każdej stronie zdanie Rafała „Strona zbiera anonimowe statystyki odwiedzin bez ciasteczek.”
+- **Jak oglądać:** w PostHogu Activity, potem **Reload** (lista nie odświeża się sama). W szczegółach zdarzenia czas jest w UTC (litera Z): czas polski to UTC + 1 h zimą, + 2 h latem.
+- **Raport gotowości** (`docs/production-readiness.html`) opisuje jeszcze stronę bez analityki (punkt o danych osobowych jako „nie dotyczy”). Przy następnym audycie zrobić `refresh` i ocenić ten punkt na nowo.
