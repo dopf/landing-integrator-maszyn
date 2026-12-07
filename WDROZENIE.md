@@ -96,6 +96,15 @@ Próbę powrotu (A) zrobimy przy następnym wdrożeniu strony, żeby sprawdzić 
 
 ## Q4.2 Deploy Pilot: stan
 
-- Zrobione (2026-12-07): pierwsze wdrożenie (deploy 6b168214, commit 8697c56), widoczność Public, adres wpisany w tym pliku, test pod adresem produkcyjnym, audyt `production-readiness` z adresem produkcyjnym.
-- Do zrobienia: włączyć w Netlify powiadomienie e-mail o nieudanym wdrożeniu (Rafał).
+**Quest zamknięty 2026-12-07.** Rafał przeszedł ścieżkę w oknie prywatnym i wkleił adres do Questloga.
+
+- Zrobione: pierwsze wdrożenie (deploy 6b168214, commit 8697c56), widoczność Public, adres wpisany w tym pliku, test pod adresem produkcyjnym (24 z 24), audyt `production-readiness` po wdrożeniu (przygotowanie 14/14, wdrożenie 5/6).
+- **Powiadomienia o nieudanym wdrożeniu nie włączamy.** E-mail o wdrożeniach jest w Netlify tylko w płatnym planie Pro, a automatu w GitHub Actions nie robimy, bo projekt służy do nauki wdrożenia (decyzja Rafała 2026-12-07). Nieudane wdrożenie zostawia pod adresem poprzednią, działającą wersję. Po każdym wysłaniu zmian strony sprawdzamy ręcznie zakładkę **Deploys** i uruchamiamy test z `--url`. W raporcie gotowości ten punkt zostaje otwarty, stąd wynik 5/6.
 - Do zrobienia: przy następnym wdrożeniu strony zrobić próbę powrotu (A).
+
+## Przed Q4.3 Event Scout (PostHog)
+
+- Podłączenie PostHoga zmienia stronę, więc to jedno wdrożenie produkcyjne (15 kredytów). Najpierw gałąź robocza, test lokalnie, potem jedno scalenie na `main`.
+- Test `tests/sciezka.py` sprawdza dziś, że „strona nie łączy się z zewnętrznymi serwerami”. Po dodaniu PostHoga to sprawdzenie trzeba świadomie zmienić: dopuścić tylko adresy PostHoga.
+- Raport gotowości: punkt o danych osobowych (`data-lifecycle`) trzeba otworzyć ponownie. Pola kontaktowe w kroku 4 wyceny nie mogą trafiać do PostHoga (nagrywanie sesji i wpisów w polach wyłączone albo zamaskowane).
+- W kroku 4 wyceny (`wycena.html`: komunikat i klauzula informacyjna) stoi, że dane kontaktowe „nie są nigdzie wysyłane ani zapisywane”. Po podłączeniu analityki to zdanie musi nadal być prawdą (pola kontaktowe poza PostHogiem). Jeśli nie da się tego zapewnić, tekst zmieniamy tylko za zgodą Rafała.
