@@ -175,17 +175,18 @@ def main():
         b.collect(host)
 
         # 2. ścieżka kalkulatora (B2)
-        href = b.js("(document.querySelector('.card-hero a.btn-primary[href=\"kalkulator.html\"]')||{}).href")
+        href = b.js("(document.querySelector('.card-hero a.btn-primary[href=\"kalkulator.html\"], .card-hero a.btn-primary[href=\"/kalkulator\"]')||{}).href")
         check("przycisk na stronie głównej prowadzi do kalkulatora", bool(href))
         if href:
             b.go(href, 2)
-            b.js("document.querySelector('a[href=\"oszacuj-koszt.html\"]').click()"); b.wait(2)
+            b.js("document.querySelector('a[href=\"oszacuj-koszt.html\"], a[href=\"/oszacuj-koszt\"]').click()"); b.wait(2)
         def walk(target):
             for _ in range(10):
                 title = b.js(STEP); b.wait(1.2)
                 path = b.js("location.pathname") or ""
                 print(f"      krok: {title}")
-                if path.endswith(target):
+                # Netlify przepisuje linki na adresy bez .html (/wynik zamiast wynik.html)
+                if path.endswith(target) or path.endswith('/' + target[:-5]):
                     return True
             return False
         check("ścieżka kalkulatora dochodzi do wyniku", walk("wynik.html"))

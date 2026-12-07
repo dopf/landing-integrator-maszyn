@@ -7,8 +7,10 @@ Powstała w queście Q4.1 Launch Inspector (2026-12-06). Raport gotowości: `doc
 
 ## Co publikujemy
 
-- **Hosting:** Netlify, połączony z repozytorium GitHub `dopf/landing-integrator-maszyn`, gałąź `main`. Każdy push na `main` publikuje nową wersję. Konto i połączenie ustawiamy w Q4.2 Deploy Pilot.
-- **Adres produkcyjny:** [do uzupełnienia w Q4.2]
+- **Hosting:** Netlify, połączony z repozytorium GitHub `dopf/landing-integrator-maszyn`, gałąź `main`. Każdy push na `main` publikuje nową wersję. Konto i połączenie ustawione w Q4.2 Deploy Pilot (2026-12-07).
+- **Adres produkcyjny:** https://landing-integrator-maszyn.netlify.app
+- **Widoczność projektu: Public.** Nowe projekty Netlify są domyślnie prywatne i wtedy odwiedzający dostają ekran logowania (błąd 401). Ustawienie: Project configuration, General, Visitor access, Project visibility.
+- **Netlify zmienia linki w HTML:** zamiast `kalkulator.html` pod adresem stoi `/kalkulator`, zamiast `index.html` stoi `/`, a na końcu strony pojawia się komentarz „This site is hosted on Netlify”. To normalne. Test ścieżki przyjmuje oba zapisy linków.
 - **Co trafia pod adres:** tylko pliki strony. `netlify.toml` kopiuje je do folderu `dist` i publikuje sam `dist`. Dokumenty robocze (`CLAUDE.md`, `PROTOTYP.md`, `.claude/`, `design-system/`, `docs/`, `tests/`) zostają tylko w repo.
 - **Nowy plik albo folder strony** (np. nowa podstrona) trzeba dopisać do listy w `netlify.toml`. Inaczej nie trafi pod adres strony.
 - **Ustawienia i dane:** strona nie ma kluczy, haseł, zmiennych środowiskowych ani bazy. Liczy wszystko w przeglądarce i niczego nie zapisuje.
@@ -24,7 +26,9 @@ Dane z dokumentacji Netlify ([How credits work](https://docs.netlify.com/manage/
 - Powrót do wcześniejszego wdrożenia (**Publish deploy**) nie zużywa kredytów.
 - **Po wyczerpaniu kredytów Netlify wstrzymuje wszystkie projekty na koncie:** odwiedzający widzą „Site not available” aż do początku następnego okresu rozliczeniowego.
 
-**Zasada pracy, która z tego wynika:** każdy push na `main` to nowe wdrożenie produkcyjne, czyli 15 kredytów. Pracujemy więc na osobnej gałęzi, a na `main` scalamy tylko gotowe, sprawdzone paczki zmian, najwyżej około 15 razy w miesiącu. Zostaje wtedy zapas na ruch. Stan kredytów sprawdzisz w panelu Netlify, w ustawieniach zespołu, w części o rozliczeniach i zużyciu.
+**Zasada pracy, która z tego wynika:** każdy push na `main` to nowe wdrożenie produkcyjne, czyli 15 kredytów. Pracujemy więc na osobnej gałęzi, a na `main` scalamy tylko gotowe, sprawdzone paczki zmian, najwyżej około 15 razy w miesiącu. Zostaje wtedy zapas na ruch.
+
+**Zmiany, które nie dotyczą strony** (dokumenty, testy, raport gotowości) wysyłamy na `main` z dopiskiem `[skip netlify]` w opisie commita. Netlify wtedy nie wdraża i nie zużywa kredytów. Dopisek musi być w ostatnim commicie wysyłanej paczki. Nie używaj go, gdy w paczce są pliki strony, bo strona się nie zaktualizuje. Stan kredytów sprawdzisz w panelu Netlify, w ustawieniach zespołu, w części o rozliczeniach i zużyciu.
 
 ## Przed publikacją
 
@@ -46,7 +50,7 @@ Robi ją Rafał albo agent na jego prośbę.
 2. Test pod adresem produkcyjnym kończy się wynikiem `WYNIK: wszystko działa`:
 
    ```
-   python tests/sciezka.py --url https://[adres produkcyjny]
+   python tests/sciezka.py --url https://landing-integrator-maszyn.netlify.app/
    ```
 
 3. W oknie prywatnym przeglądarki:
@@ -80,7 +84,7 @@ Według dokumentacji Netlify ([Manage deploys](https://docs.netlify.com/deploy/m
 
 **B. W Git (gdy błędna zmiana ma zniknąć też z repo):** agent cofa błędny commit poleceniem `git revert` na `main` i wysyła zmianę. Netlify opublikuje wersję bez błędu.
 
-Próbę powrotu (A) zrobimy przy drugim wdrożeniu w Q4.2, żeby sprawdzić ją na prawdziwym koncie.
+Próbę powrotu (A) zrobimy przy następnym wdrożeniu strony, żeby sprawdzić ją na prawdziwym koncie.
 
 ## Awaria: co robić
 
@@ -90,9 +94,8 @@ Próbę powrotu (A) zrobimy przy drugim wdrożeniu w Q4.2, żeby sprawdzić ją 
 4. **Zgłoszenia od odwiedzających:** trafiają do GitHub Issues repozytorium (link „Zgłoś błąd na GitHubie” w stopce każdej strony).
 5. **Błędy u odwiedzających:** po Q4.3 Event Scout widać je w PostHogu.
 
-## Do zrobienia w Q4.2 Deploy Pilot
+## Q4.2 Deploy Pilot: stan
 
-- Wpisać adres produkcyjny w tym pliku.
-- Włączyć w Netlify powiadomienie e-mail o nieudanym wdrożeniu.
-- Przy drugim wdrożeniu zrobić próbę powrotu (A).
-- Uruchomić audyt `production-readiness` z adresem produkcyjnym (checklista „Po wdrożeniu”).
+- Zrobione (2026-12-07): pierwsze wdrożenie (deploy 6b168214, commit 8697c56), widoczność Public, adres wpisany w tym pliku, test pod adresem produkcyjnym, audyt `production-readiness` z adresem produkcyjnym.
+- Do zrobienia: włączyć w Netlify powiadomienie e-mail o nieudanym wdrożeniu (Rafał).
+- Do zrobienia: przy następnym wdrożeniu strony zrobić próbę powrotu (A).
