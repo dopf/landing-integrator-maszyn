@@ -171,11 +171,11 @@ def main():
         fonts = b.js("document.fonts.check('16px Barlow') && document.fonts.check('600 16px \"Barlow Semi Condensed\"')")
         check("czcionki Barlow załadowane", bool(fonts))
         b.go(base + "index.html", 3)
-        check("czcionka Archivo na stronie głównej załadowana", bool(b.js("document.fonts.check('16px Archivo')")))
+        check("czcionki synergy-ui na stronie głównej załadowane", bool(b.js("document.fonts.check('16px Barlow') && document.fonts.check('600 16px \"Barlow Semi Condensed\"')")))
         b.collect(host)
 
         # 2. ścieżka kalkulatora (B2)
-        href = b.js("(document.querySelector('a[href=\"kalkulator.html\"]')||{}).href")
+        href = b.js("(document.querySelector('.card-hero a.btn-primary[href=\"kalkulator.html\"]')||{}).href")
         check("przycisk na stronie głównej prowadzi do kalkulatora", bool(href))
         if href:
             b.go(href, 2)

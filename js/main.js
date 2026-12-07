@@ -35,7 +35,7 @@
   // początek animacji, którą opisuje karta (karta otwarcia: 0)
   const START = cards.map((c) => parseFloat(c.dataset.s || 0));
 
-  let vw = 0, vh = 0, mobile = false, scrollLen = 1, sectionTop = 0, stageH = 0;
+  let bar = 68, vw = 0, vh = 0, mobile = false, scrollLen = 1, sectionTop = 0, stageH = 0;
   let blocks = [];   // prostokąty (we współrzędnych sceny), które etykiety omijają
   let marks = [{ y: 0, p: 0 }, { y: 1, p: 1 }];   // przewinięcie w sekcji → postęp sceny (odcinkami liniowo)
   let views = [];    // dla każdej karty: przedział przewinięcia, w którym linki do arkuszy ją pokazują
@@ -62,7 +62,7 @@
     vw = window.innerWidth;
     vh = sticky.clientHeight || window.innerHeight;   // 100svh: na telefonie nie zmienia się z paskiem adresu
     mobile = vw <= 900;
-    const bar = mobile ? 56 : 64;
+    bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar')) || 68;   // wysokość paska z css/styles.css
     stageH = stage.clientHeight || vh;
     const winTop = mobile ? stageH : bar;            // górna krawędź pola na karty (na telefonie pod sceną)
     const mb = mobile ? 14 : 24, gap = mobile ? 24 : 40;
@@ -172,7 +172,7 @@
   function updateLabels(p) {
     if (!ok) return;
     const k = mobile ? 0.6 : 1;
-    const top = (mobile ? 56 : 64) + 4;
+    const top = bar + 4;
     const placed = [];
     S.labels.forEach((l) => {
       const o = lblEls.get(l);
@@ -253,7 +253,7 @@
       tbStatus.classList.toggle('is-stop', status === 'STOP');
       tbStatus.classList.toggle('is-run', status === 'PRACA');
       layersNav.classList.toggle('is-toggles', finale);
-      $('#layers-title').textContent = finale ? 'Warstwy · przełącz' : 'Warstwy';
+      $('#layers-title').textContent = finale ? 'Warstwy, przełącz' : 'Warstwy';
     }
     const cur = LAYER_OF_SHEET[i];
     layerBtns.forEach((b) => {

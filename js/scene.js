@@ -233,7 +233,7 @@
     g.add(route);
     reveal(route, 0.075, 0.14, 'draw', { out: [0.17, 0.24] });
 
-    label('z-in', 'WEJŚCIE · WÓZEK WIDŁOWY', [-18.5, 0, 10.6], [0.07, 0.17], { kind: 'zone' });
+    label('z-in', 'WEJŚCIE, WÓZEK WIDŁOWY', [-18.5, 0, 10.6], [0.07, 0.17], { kind: 'zone' });
     label('z-aisle', 'DROGA WÓZKÓW I PIESZYCH', [-8, 0, 12.4], [0.07, 0.17], { kind: 'zone' });
     label('z-cell', 'CELA PRZEPALETYZOWANIA', [7.8, 0, -0.9], [0.07, 0.17], { kind: 'zone' });
     label('z-wh', 'MAGAZYN WYSYŁKOWY', [21, 0, 10], [0.07, 0.17], { kind: 'zone' });
@@ -732,10 +732,10 @@
     inL('c-plc', 'STEROWNIK PLC', [-0.86, 1.5, 0.11], 1);
     label('c-hmi', 'PANEL HMI', V(0, 0, 0), R, { col: 'l', slot: 2, of: 7, colTop: colL.top, colBot: colL.bot, follow: onFront(-0.6, 1.45, 0.06) });
     inL('c-vfd', 'FALOWNIKI', [-0.72, 1.15, 0.17], 3);
-    label('c-es', 'E-STOP · RESET', V(0, 0, 0), R, { col: 'l', slot: 4, of: 7, colTop: colL.top, colBot: colL.bot, follow: onFront(-0.74, 1.05, 0.13) });
+    label('c-es', 'E-STOP, RESET', V(0, 0, 0), R, { col: 'l', slot: 4, of: 7, colTop: colL.top, colBot: colL.bot, follow: onFront(-0.74, 1.05, 0.13) });
     inL('c-mpcb', 'WYŁĄCZNIKI SILNIKOWE', [-0.8, 0.74, 0.08], 5);
     inL('c-din', 'ZŁĄCZKI NA SZYNACH DIN', [-0.6, 0.45, 0.06], 6);
-    inR('c-psu', 'ZASILACZE 24 V · PRZEŁĄCZNIK', [0.0, 1.8, 0.1], 0);
+    inR('c-psu', 'ZASILACZE 24 V, PRZEŁĄCZNIK', [0.0, 1.8, 0.1], 0);
     inR('c-safe', 'STEROWNIK BEZPIECZEŃSTWA', [0.05, 1.5, 0.1], 1);
     label('c-main', 'WYŁĄCZNIK GŁÓWNY', V(0, 0, 0), R, { col: 'r', slot: 2, of: 5, colTop: colR.top, colBot: colR.bot, follow: onFront(0.72, 1.12, 0.06) });
     inR('c-rel', 'PRZEKAŹNIKI', [0.55, 1.46, 0.07], 3);
@@ -896,7 +896,7 @@
     label('s-fence', 'WYGRODZENIE CELI', [7.8, 2.2, -10.0], R, { dx: -30, dy: -46 });
     label('s-door', 'DRZWI Z RYGLEM', [11.0, 2.1, -0.6], R, { dx: 30, dy: -46 });
     label('s-radar', 'RADAR BEZPIECZEŃSTWA', [3.75, 2.3, -0.85], R, { dx: -60, dy: -54 });
-    label('s-scan', 'SKANER LASEROWY · POLA OCHRONNE', [19.8, 0.3, 1.0], R, { dx: 30, dy: 44 });
+    label('s-scan', 'SKANER LASEROWY, POLA OCHRONNE', [19.8, 0.3, 1.0], R, { dx: 30, dy: 44 });
     label('s-curt', 'KURTYNA + MUTING KRZYŻOWY', [16.55, 1.95, -6.95], R, { dx: 30, dy: -50 });
     label('s-mute', 'CZUJNIKI MUTINGU', [15.9, 0.85, -8.0], [0.6, 0.68], { dx: -150, dy: 40 });
     label('s-curt2', 'KURTYNA BEZPIECZEŃSTWA', [16.55, 1.6, -6.95], [0.6, 0.76], { dx: 40, dy: -40 });
@@ -949,10 +949,10 @@
     moving.net = { ok: [pk(COL.goldHi), pk(COL.goldHi), pk(COL.goldHi)], bad: [pk(COL.red), pk(COL.red), pk(COL.red)], okPath, badPath, ring };
 
     const R = [0.8, 0.885];
-    label('n-ot', 'SIEĆ OT · LOKALNA', [-14, 0.05, 11.4], R, { kind: 'zone', dx: 20, dy: 30 });
+    label('n-ot', 'SIEĆ OT, LOKALNA', [-14, 0.05, 11.4], R, { kind: 'zone', dx: 20, dy: 30 });
     label('n-sw', 'PRZEŁĄCZNIK', [-6.2, 2.3, -13.75], R, { dx: 30, dy: -46 });
     label('n-fw', 'ZAPORA SIECI OT', [-24.4, 1.6, -11.0], R, { dx: -60, dy: -60 });
-    label('n-it', 'SIEĆ BIUROWA · WMS / ERP', [-34, 3.0, -11], R, { dx: -40, dy: -50 });
+    label('n-it', 'SIEĆ BIUROWA, WMS / ERP', [-34, 3.0, -11], R, { dx: -40, dy: -50 });
     label('n-www', 'INTERNET', [-47, 8.4, -20], R, { dx: 30, dy: -30 });
     label('n-block', 'DOSTĘP Z ZEWNĄTRZ ZABLOKOWANY', [-24.8, 1.0, -11.0], [0.835, 0.885], { dx: -80, dy: 54, alert: true });
   }

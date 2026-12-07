@@ -4,25 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Synergy Engineering</title>
-  <meta name="description" content="Synergy Engineering projektuje, buduje i uruchamia systemy transportu wewnętrznego od A do Z: mechanika, elektryka, automatyka, integracja z WMS i sieć OT. Oszacuj niewiążący koszt swojej linii.">
+  <meta name="description" content="Synergy Engineering projektuje, buduje i uruchamia systemy transportu wewnętrznego od A do Z: mechanika, elektryka, automatyka, integracja z WMS i sieć OT. Policz, ile kosztuje Ciebie obecny transport, i zobacz ogólną wycenę systemu.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/fonts.css?v=20261206">
-  <link rel="stylesheet" href="css/styles.css?v=20261123">
+  <link rel="stylesheet" href="css/synergy-ui.css?v=20261206e">
+  <link rel="stylesheet" href="css/styles.css?v=20261207">
 </head>
 <body>
   <a class="skip" href="#main">Przejdź do treści</a>
 
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="Synergy Engineering, początek strony">
-      <span class="brand-mark">SYNERGY</span><span class="brand-sub">ENGINEERING</span>
-    </a>
-    <nav class="topnav" aria-label="Sekcje strony">
-      <a href="#arkusz-01" data-goto="0.11">Jak powstaje linia</a>
-      <a href="#zakres">Zakres</a>
-      <a href="#zapytanie">Przykładowe zapytanie</a>
-      <a href="#proces">Jak pracujemy</a>
-    </nav>
-    <a class="btn btn-gold btn-sm" href="kalkulator.html">Policz koszt <span class="arr" aria-hidden="true">→</span></a>
+    <div class="wrap">
+      <div class="nav">
+        <a class="logo" href="#top" aria-label="Synergy Engineering, początek strony">SYNERGY<small>ENGINEERING</small></a>
+        <nav class="links" aria-label="Główna">
+          <a href="index.html" aria-current="page">Realizacja linii</a>
+          <a href="kalkulator.html">Kalkulator kosztów</a>
+          <a href="kalkulator.html#jak-liczymy">Metoda obliczeń</a>
+        </nav>
+        <button type="button" class="chip menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+      <nav class="menu-panel" id="menu" aria-label="Główna" hidden>
+        <ul>
+          <li><a href="index.html" aria-current="page">Realizacja linii</a></li>
+          <li><a href="kalkulator.html">Kalkulator kosztów</a></li>
+          <li><a href="kalkulator.html#jak-liczymy">Metoda obliczeń</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
@@ -38,7 +47,7 @@
             <div class="tb-row"><span class="tb-k">Arkusz</span><span class="tb-v" id="tb-sheet">00 / 06</span></div>
             <div class="tb-row"><span class="tb-k">Warstwa</span><span class="tb-v" id="tb-layer">Hala</span></div>
             <div class="tb-row"><span class="tb-k">Status</span><span class="tb-v" id="tb-status">Projekt</span></div>
-            <div class="tb-row tb-foot"><span>Przykładowa linia · dane fikcyjne</span></div>
+            <div class="tb-row tb-foot"><span>Przykładowa linia, dane fikcyjne</span></div>
           </div>
         </div>
         <nav class="layers" id="layers" aria-label="Warstwy linii">
@@ -53,18 +62,18 @@
 
       <div class="cards" id="cards">
         <article class="card card-hero" data-p="0">
-          <p class="eyebrow">Szukasz możliwości zautomatyzowania procesów transportu logistycznego?</p>
+          <p class="t-kicker c-gold">Szukasz możliwości zautomatyzowania procesów transportu logistycznego?</p>
           <h1>Twoja linia transportowa, którą policzymy warstwa po&nbsp;warstwie.</h1>
           <p class="lead">Synergy Engineering projektuje, buduje i&nbsp;uruchamia systemy transportu wewnętrznego od A&nbsp;do&nbsp;Z. <span class="lead-2">Kompleksowo zajmiemy się mechaniką, elektryką, automatyką, integracją z&nbsp;WMS, a&nbsp;nawet zabezpieczymy sieć OT Twojej linii.</span> <span class="lead-3">Wykonamy ocenę ryzyka i&nbsp;oddamy Ci w&nbsp;pełni zwalidowany system, w&nbsp;którym ryzyko zmniejszyliśmy do akceptowalnego poziomu.</span></p>
-          <div class="cta-row">
-            <a class="btn btn-gold" href="kalkulator.html">Policz koszt obecnego transportu <span class="arr" aria-hidden="true">→</span></a>
-            <a class="btn-text" href="#arkusz-01" data-goto="0.11">Zobacz, jak powstaje linia <span aria-hidden="true">↓</span></a>
+          <div class="actions">
+            <a class="btn btn-primary" href="kalkulator.html">Policz koszt obecnego transportu</a>
+            <a class="btn btn-secondary" href="#arkusz-01" data-goto="0.11">Zobacz, jak powstaje linia</a>
           </div>
-          <p class="fine">Szacunek niewiążący · to nie jest oferta</p>
+          <p class="fine">Szacunek niewiążący, to nie jest oferta.</p>
         </article>
 
         <article class="card" id="arkusz-01" data-s="0.06" data-p="0.11">
-          <p class="sheet">Arkusz 01 / 06 · Hala</p>
+          <p class="sheet">Arkusz 01 / 06, Hala</p>
           <h2>Najpierw pusta hala i&nbsp;kilka liczb.</h2>
           <p>Jaka ma być wydajność linii? Samodzielnie, a&nbsp;przede wszystkim z&nbsp;naszą pomocą, dobierasz maszyny do realizacji swojego celu.</p>
           <p>W tym przykładzie paleta z&nbsp;kartonami zostaje wprowadzona do systemu wózkiem widłowym i&nbsp;przetransportowana do strefy robota paletyzującego, a&nbsp;stamtąd trafia do magazynu wysyłkowego.</p>
@@ -72,7 +81,7 @@
         </article>
 
         <article class="card card-long" id="arkusz-02" data-s="0.15" data-p="0.25">
-          <p class="sheet">Arkusz 02 / 06 · Mechanika</p>
+          <p class="sheet">Arkusz 02 / 06, Mechanika</p>
           <h2>Linia z&nbsp;modułów dobranych do ładunku.</h2>
           <p>Przepaletyzowanie kartonów z&nbsp;palety dostawczej na paletę wysyłkową z&nbsp;przekładkami kartonowymi oraz zabezpieczeniem krawędzi kartonów. Antresola prowadzi linię nad drogą dla wózków i&nbsp;pieszych.</p>
           <ol class="positions">
@@ -93,14 +102,14 @@
         </article>
 
         <article class="card" id="arkusz-03" data-s="0.345" data-p="0.39">
-          <p class="sheet">Arkusz 03 / 06 · Automatyka</p>
+          <p class="sheet">Arkusz 03 / 06, Automatyka</p>
           <h2>Linia musi wiedzieć, gdzie jest każda paleta.</h2>
           <p>Bramka kontroli konturu nie wpuści palety, z&nbsp;której ładunek wystaje poza obrys. Czujniki przesyłają na wejścia sterownika PLC informację o&nbsp;położeniu palet i&nbsp;maszyn, a&nbsp;skaner odczytuje kod QR owiniętej folią palety. Przy wszystkich stanowiskach są wyłączniki awaryjne.</p>
           <div class="asks"><p class="asks-k">Zapytamy Cię o</p><p>identyfikację i&nbsp;śledzenie ładunku, standard sterowników w&nbsp;zakładzie i&nbsp;czas pracy (liczbę zmian).</p></div>
         </article>
 
         <article class="card" data-s="0.42" data-p="0.48">
-          <p class="sheet">Arkusz 03 / 06 · Szafa sterownicza</p>
+          <p class="sheet">Arkusz 03 / 06, Szafa sterownicza</p>
           <h2>Sterowanie to osobna część projektu.</h2>
           <p>W szafie pracują sterownik PLC z&nbsp;modułami wejść i&nbsp;wyjść, sterownik bezpieczeństwa, falowniki i&nbsp;wyłączniki silnikowe napędów, styczniki, przekaźniki, zabezpieczenia, zasilacze 24&nbsp;V i&nbsp;przełącznik sieciowy.</p>
           <p>Na froncie szafy głównej: wyłącznik główny, panel HMI, lampki sygnalizacyjne, przycisk reset oraz wyłącznik awaryjny.</p>
@@ -108,7 +117,7 @@
         </article>
 
         <article class="card" id="arkusz-04" data-s="0.545" data-p="0.57">
-          <p class="sheet">Arkusz 04 / 06 · Bezpieczeństwo</p>
+          <p class="sheet">Arkusz 04 / 06, Bezpieczeństwo</p>
           <h2>Ryzyko zmniejszamy do akceptowalnego poziomu.</h2>
           <p>W&nbsp;ocenie ryzyka (EN&nbsp;ISO&nbsp;12100) szacujemy ryzyko, określamy wymagany Performance Level (PL<sub>r</sub>) dla funkcji bezpieczeństwa (EN&nbsp;ISO&nbsp;13849-1) i&nbsp;dobieramy odpowiednie środki techniczne, m.in. wygrodzenie celi z&nbsp;drzwiami z&nbsp;ryglem, radar bezpieczeństwa w&nbsp;celi zrobotyzowanej, skaner laserowy z&nbsp;polem ostrzegawczym i&nbsp;ochronnym na wózku jazdy poziomej oraz kurtyny bezpieczeństwa.</p>
           <p class="src">Warto zapamiętać: od 20&nbsp;stycznia 2027&nbsp;r. <a href="https://eur-lex.europa.eu/eli/reg/2023/1230/oj" target="_blank" rel="noopener">rozporządzenie (UE) 2023/1230</a> zastępuje dyrektywę maszynową 2006/42/WE.</p>
@@ -116,19 +125,19 @@
         </article>
 
         <article class="card" data-s="0.59" data-p="0.635">
-          <p class="sheet">Arkusz 04 / 06 · Muting krzyżowy</p>
+          <p class="sheet">Arkusz 04 / 06, Muting krzyżowy</p>
           <h2>Paletę kurtyna przepuści.</h2>
           <p>Przed bramą szybkobieżną stoją czujniki, których wiązki krzyżują się nad przenośnikiem. Paleta przecina obie wiązki w&nbsp;określonym oknie czasowym, więc sterownik na chwilę wycisza kurtynę (muting). Brama się podnosi, paleta przejeżdża, kurtyna wraca do pracy.</p>
         </article>
 
         <article class="card card-alert" data-s="0.665" data-p="0.735">
-          <p class="sheet">Arkusz 04 / 06 · Zatrzymanie</p>
+          <p class="sheet">Arkusz 04 / 06, Zatrzymanie</p>
           <h2>Człowieka nie przepuści.</h2>
           <p>Człowiek nie uruchomi mutingu tak jak paleta, więc kurtyna pozostaje aktywna. Gdy wejdzie w&nbsp;jej pole, linia natychmiast się zatrzyma. Ponowny start wymaga potwierdzenia przez operatora.</p>
         </article>
 
         <article class="card" id="arkusz-05" data-s="0.76" data-p="0.84">
-          <p class="sheet">Arkusz 05 / 06 · Sieć OT</p>
+          <p class="sheet">Arkusz 05 / 06, Sieć OT</p>
           <h2>Sieć linii jest odrębna i&nbsp;chroniona przed siecią zewnętrzną.</h2>
           <p>Sterowniki, robot, panel HMI i&nbsp;skaner pracują w&nbsp;osobnej, lokalnej sieci OT. Od sieci biurowej i&nbsp;internetu oddziela ją zapora, która przepuszcza tylko zdefiniowany ruch, na przykład dane palety do WMS. Próba dostępu z&nbsp;zewnątrz kończy się na zaporze.</p>
           <p class="src"><a href="https://eur-lex.europa.eu/eli/reg/2023/1230/oj" target="_blank" rel="noopener">Rozporządzenie 2023/1230</a> (zał. III, pkt 1.1.9, ang. <i>protection against corruption</i>) wymaga, by podłączenie do maszyny innego urządzenia, także zdalnego, nie prowadziło do sytuacji niebezpiecznej. Sieć dzielimy na strefy i&nbsp;kanały według IEC&nbsp;62443.</p>
@@ -136,23 +145,23 @@
         </article>
 
         <article class="card" id="arkusz-06" data-s="0.885" data-p="0.945">
-          <p class="sheet">Arkusz 06 / 06 · Gotowa linia</p>
+          <p class="sheet">Arkusz 06 / 06, Gotowa linia</p>
           <h2>Jedna hala, cztery warstwy.</h2>
-          <p>Mechanika, automatyka, bezpieczeństwo i&nbsp;sieć OT. Każda z&nbsp;nich zmienia koszt, dlatego zanim podamy liczbę, pytamy o&nbsp;wszystkie warstwy.</p>
+          <p>Mechanika, automatyka, bezpieczeństwo i&nbsp;sieć OT. Każda z&nbsp;nich zmienia koszt. Ogólną wycenę policzymy z&nbsp;kilku pytań o&nbsp;ładunek, trasę i&nbsp;zakres, a&nbsp;resztę warstw ustalimy na rozmowie z&nbsp;inżynierem.</p>
           <p class="note toggle-hint">Przełączaj warstwy w&nbsp;panelu, żeby zobaczyć, z&nbsp;czego składa się linia.</p>
-          <div class="cta-row">
-            <a class="btn btn-gold" href="kalkulator.html">Policz koszt obecnego transportu <span class="arr" aria-hidden="true">→</span></a>
+          <div class="actions">
+            <a class="btn btn-primary" href="kalkulator.html">Policz koszt obecnego transportu</a>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="block scope" id="zakres" aria-labelledby="zakres-h">
-      <div class="wrap scope-grid">
-        <div class="scope-head">
-          <p class="sheet">Wykaz pozycji · zakres Synergy</p>
-          <h2 id="zakres-h">Od koncepcji po uruchomienie. Jeden wykonawca.</h2>
-          <p>Projektujemy, budujemy i&nbsp;uruchamiamy całą linię lub tylko wybrane przez Ciebie zakresy, np. budujemy tylko maszyny, a&nbsp;Ty integrujesz je z&nbsp;automatyką i&nbsp;zapewniasz bezpieczeństwo.</p>
+    <section class="section" id="zakres" aria-labelledby="zakres-h">
+      <div class="wrap parts-grid">
+        <div class="section-head">
+          <p class="t-kicker c-ash">Wykaz pozycji, zakres Synergy</p>
+          <h2 class="t-h1" id="zakres-h">Od koncepcji po uruchomienie. Jeden wykonawca.</h2>
+          <p class="t-body c-ash">Projektujemy, budujemy i&nbsp;uruchamiamy całą linię lub tylko wybrane przez Ciebie zakresy, np. budujemy tylko maszyny, a&nbsp;Ty integrujesz je z&nbsp;automatyką i&nbsp;zapewniasz bezpieczeństwo.</p>
         </div>
         <div class="parts" role="table" aria-label="Zakres prac Synergy Engineering">
           <div class="parts-row parts-th" role="row">
@@ -169,53 +178,49 @@
       </div>
     </section>
 
-    <section class="block request" id="zapytanie" aria-labelledby="zapytanie-h">
+    <section class="band" id="zapytanie" aria-labelledby="zapytanie-h">
+      <div class="brk" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 18 20" focusable="false"><polyline points="0,10 6,2 12,18 18,10" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></div>
       <div class="wrap request-grid">
         <div class="request-text">
-          <p class="sheet">Wynik kwestionariusza</p>
-          <h2 id="zapytanie-h">To dostaniesz na końcu.</h2>
-          <p>Na końcu dostaniesz specyfikację wstępną, która trafi również do naszego zespołu inżynierów. Pola, których nie wypełnisz, oznaczymy jako „do ustalenia”. Przy polach obowiązkowych wystarczy nam szacunek. Formularz przepuści Cię dalej nawet bez nich, ale wtedy nie policzy kosztu orientacyjnego. Skontaktujemy się z&nbsp;Tobą i&nbsp;pomożemy Ci zbudować system szyty na Twoją miarę.</p>
-          <p>Koszt orientacyjny zobaczysz po podaniu danych kontaktowych.</p>
-          <a class="btn btn-gold" href="kalkulator.html">Policz koszt obecnego transportu <span class="arr" aria-hidden="true">→</span></a>
+          <p class="t-kicker c-ash">Wynik wyceny</p>
+          <h2 class="t-h1" id="zapytanie-h">To dostaniesz na końcu.</h2>
+          <p class="t-body c-ash">Najpierw policzysz, ile kosztuje Ciebie dziś transport wewnętrzny. Potem odpowiesz na kilka pytań o&nbsp;ładunek, prędkość, trasę i&nbsp;zakres. Po podaniu danych kontaktowych zobaczysz ogólną wycenę: widełki ceny, termin, zwrot i&nbsp;to, co wchodzi w&nbsp;zakres, a&nbsp;co nie. Czego formularz nie wie, ustalimy na rozmowie z&nbsp;inżynierem sprzedaży.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="kalkulator.html">Policz koszt obecnego transportu</a>
+          </div>
         </div>
-        <figure class="paper" aria-label="Przykładowe zapytanie z danymi fikcyjnymi">
+        <figure class="paper" aria-label="Przykład ogólnej wyceny z danymi fikcyjnymi">
           <div class="stamp" aria-hidden="true">Przykład<br>dane fikcyjne</div>
           <header class="paper-head">
-            <span>Zapytanie · specyfikacja wstępna</span><span>Nr: przykład</span>
+            <span>Przykład ogólnej wyceny</span><span>Nr: przykład</span>
           </header>
           <dl class="paper-fields">
-            <div><dt>Rodzaj ładunku</dt><dd>Kartony zbiorcze, zamknięte</dd></div>
-            <div><dt>Wymiary ładunku</dt><dd>400 × 300 × 250 mm</dd></div>
-            <div><dt>Nośnik</dt><dd>Paleta EUR 1200 × 800 (dostawcza i&nbsp;wysyłkowa)</dd></div>
-            <div><dt>Masa</dt><dd>do 12 kg / karton, paleta do 600 kg</dd></div>
-            <div><dt>Wydajność</dt><dd>średnio 8, szczytowo 12 palet / h</dd></div>
-            <div><dt>Wejście → wyjście</dt><dd>wózek widłowy → odbiór wózkiem paletowym w&nbsp;magazynie; trasa przez antresolę nad drogą pojazdów</dd></div>
-            <div><dt>Funkcje</dt><dd>podnoszenie (2 windy), obracanie, przepaletyzowanie z&nbsp;przekładkami, owijanie z&nbsp;zabezpieczeniem krawędzi, identyfikacja QR</dd></div>
-            <div><dt>Zakres dostawy</dt><dd>pełna integracja: <span class="ballrow"><span class="ball">1</span>–<span class="ball">11</span></span> + automatyka, bezpieczeństwo, sieć OT</dd></div>
-            <div><dt>Styk z&nbsp;ludźmi</dt><dd>droga pieszych i&nbsp;pojazdów pod antresolą</dd></div>
-            <div><dt>Czas pracy</dt><dd>2 zmiany</dd></div>
-            <div class="tbd"><dt>Połączenie z&nbsp;WMS / ERP</dt><dd>do ustalenia na pierwszej rozmowie</dd></div>
-            <div class="tbd"><dt>Termin i&nbsp;okno montażowe</dt><dd>do ustalenia na pierwszej rozmowie</dd></div>
+            <div><dt>Ładunek</dt><dd>palety EUR 1200 × 800, do 1000&nbsp;kg</dd></div>
+            <div><dt>Trasa</dt><dd>70&nbsp;m, 2 zmiany kierunku, 3 miejsca odbioru i&nbsp;podania, jeden poziom</dd></div>
+            <div class="wide"><dt>Zakres</dt><dd>pełna integracja (mechanika, sterowanie, bezpieczeństwo i&nbsp;CE, montaż, uruchomienie, szkolenie)</dd></div>
+            <div><dt>Termin</dt><dd>18–24 tygodnie</dd></div>
+            <div><dt>Zwrot</dt><dd>1,5–2,2 roku, z&nbsp;kosztu obecnego transportu</dd></div>
+            <div class="wide"><dt>Poza zakresem</dt><dd>prace budowlane, zasilanie do szafy, demontaż obecnych urządzeń</dd></div>
+            <div class="wide tbd"><dt>Do ustalenia na rozmowie</dt><dd>wydajność i&nbsp;wymiary ładunku; połączenie z&nbsp;WMS</dd></div>
           </dl>
           <div class="paper-cost">
             <span class="pc-k">Koszt orientacyjny</span>
             <span class="pc-mask" aria-hidden="true"></span>
             <span class="pc-v">pojawi się po podaniu danych kontaktowych</span>
           </div>
-          <footer class="paper-foot">Trafia do: inżynierowie sprzedaży · inżynierowie aplikacji</footer>
+          <footer class="paper-foot">Trafia do: inżynierowie sprzedaży oraz inżynierowie aplikacji</footer>
         </figure>
       </div>
     </section>
 
-    <section class="block process" id="proces" aria-labelledby="proces-h">
+    <section class="section" id="proces" aria-labelledby="proces-h">
       <div class="wrap">
-        <p class="sheet">Od pytania do oferty</p>
-        <h2 id="proces-h">Co dzieje się po wysłaniu zapytania.</h2>
+        <h2 class="t-h1" id="proces-h">Od pierwszych pytań do oferty.</h2>
         <ol class="dim">
-          <li><span class="dim-n">1</span><strong>Odpowiadasz na pytania</strong><span>Około 20 pytań. Przy części z&nbsp;nich możesz wpisać „nie wiem”. Uszczegółowimy to razem z&nbsp;zespołem inżynierów z&nbsp;Synergy Engineering.</span></li>
-          <li><span class="dim-n">2</span><strong>Widzisz koszt orientacyjny</strong><span>Po podaniu danych kontaktowych, razem ze specyfikacją.</span></li>
-          <li><span class="dim-n">3</span><strong>Czyta je zespół pierwszego kontaktu</strong><span>Inżynierowie sprzedaży oraz inżynierowie aplikacji.</span></li>
-          <li><span class="dim-n">4</span><strong>Rozmowa i&nbsp;oferta</strong><span>Ustalamy pola „do ustalenia” i&nbsp;przygotowujemy ofertę.</span></li>
+          <li><span class="dim-n">1</span><strong>Liczysz koszt i&nbsp;odpowiadasz na pytania</strong><span>Najpierw 3 krótkie kroki kalkulatora kosztu obecnego transportu, potem kilka pytań o&nbsp;ładunek, prędkość, trasę i&nbsp;zakres. Przy części z&nbsp;nich możesz wybrać „nie wiem”.</span></li>
+          <li><span class="dim-n">2</span><strong>Widzisz ogólną wycenę</strong><span>Po podaniu danych kontaktowych: widełki ceny, termin, zwrot i&nbsp;zakres.</span></li>
+          <li><span class="dim-n">3</span><strong>Wycenę czyta zespół pierwszego kontaktu</strong><span>Inżynierowie sprzedaży oraz inżynierowie aplikacji. Inżynier sprzedaży dzwoni, żeby ją z&nbsp;Tobą omówić.</span></li>
+          <li><span class="dim-n">4</span><strong>Rozmowa i&nbsp;oferta</strong><span>Ustalamy to, czego formularz nie wie, np. wydajność i&nbsp;ograniczenia hali, robimy wizję lokalną i&nbsp;przygotowujemy wiążącą ofertę.</span></li>
         </ol>
         <ul class="terms">
           <li>Szacunek jest niewiążący.</li>
@@ -225,7 +230,8 @@
       </div>
     </section>
 
-    <section class="block final" aria-labelledby="final-h">
+    <section class="band final" aria-labelledby="final-h">
+      <div class="brk" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 18 20" focusable="false"><polyline points="0,10 6,2 12,18 18,10" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></div>
       <div class="wrap final-inner">
         <svg class="final-hall" viewBox="0 0 400 240" role="img" aria-label="Pusta hala w rzucie izometrycznym z jedną osobą">
           <g fill="none" stroke-linejoin="round" stroke-linecap="round">
@@ -236,31 +242,30 @@
           </g>
           <g class="fh-person"><rect x="195" y="140" width="10" height="24" rx="5"/><circle cx="200" cy="133" r="5"/></g>
         </svg>
-        <h2 id="final-h">Twoja hala jest jeszcze pusta.</h2>
-        <p>Opisz, co ma w&nbsp;niej jeździć. Resztę policzymy warstwa po warstwie.</p>
-        <a class="btn btn-gold" href="kalkulator.html">Policz koszt obecnego transportu <span class="arr" aria-hidden="true">→</span></a>
+        <h2 class="t-display-02" id="final-h">Twoja hala jest jeszcze pusta.</h2>
+        <p class="t-body-lg c-ash">Opisz, co ma w&nbsp;niej jeździć. Resztę policzymy warstwa po warstwie.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="kalkulator.html">Policz koszt obecnego transportu</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <canvas class="hwf-canvas" aria-hidden="true"></canvas>
-    <div class="wrap footer-grid">
-      <div>
-        <p class="brand-foot"><span class="brand-mark">SYNERGY</span> <span class="brand-sub">ENGINEERING</span></p>
-        <p>Projekt koncepcyjny: firma Synergy Engineering i&nbsp;przykłady na tej stronie są fikcyjne.</p>
-        <p>Materiał stanowi jedynie informację i&nbsp;nie zawiera porad prawnych.</p>
-        <p>Coś nie działa na stronie? <a href="https://github.com/dopf/landing-integrator-maszyn/issues" target="_blank" rel="noopener">Zgłoś błąd na GitHubie</a>.</p>
-      </div>
-    </div>
     <div class="wrap">
-      <div class="hwf-rule"><a class="hwf-up" href="#top">Do góry <span aria-hidden="true">↑</span></a></div>
+      <p class="logo">SYNERGY<small>ENGINEERING</small></p>
+      <p class="t-caption c-ash">Projekt koncepcyjny: firma Synergy Engineering i&nbsp;przykłady na tej stronie są fikcyjne.</p>
+      <p class="t-caption c-ash">Materiał stanowi jedynie informację i&nbsp;nie zawiera porad prawnych.</p>
+      <p class="t-caption c-ash">Coś nie działa na stronie? <a href="https://github.com/dopf/landing-integrator-maszyn/issues" target="_blank" rel="noopener">Zgłoś błąd na GitHubie</a>.</p>
+      <div class="hwf-rule"><a class="hwf-up" href="#top">Do góry</a></div>
     </div>
   </footer>
 
   <script src="vendor/three.min.js"></script>
-  <script src="js/scene.js?v=20261123"></script>
-  <script src="js/main.js?v=20261123"></script>
-  <script src="js/footer.js?v=20261123"></script>
+  <script src="js/scene.js?v=20261207"></script>
+  <script src="js/main.js?v=20261207"></script>
+  <script src="js/footer.js?v=20261207"></script>
+  <script src="js/synergy-ui.js?v=20261129b"></script>
 </body>
 </html>

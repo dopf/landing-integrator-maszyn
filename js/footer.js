@@ -31,7 +31,7 @@
   const WORD = 'SYNERGY';
   const CROP = 0.2;    // część wysokości liter schowana pod dolną krawędzią strony
   const GRAIN = 0.5;   // ziarno druku, 0–1
-  const FACE = '"Archivo", system-ui, sans-serif';
+  const FACE = '"Barlow Semi Condensed", system-ui, sans-serif';
 
   /* ---------- czyste funkcje z komponentu, bez zmian ---------- */
   function hwfHex(hex) {
@@ -76,10 +76,9 @@
   let grainTile = null, grain = null;
 
   const token = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
-  // ta sama szeroka odmiana Archivo co w logo (font-stretch 125%)
+  // ten sam krój co logo (Barlow Semi Condensed 700, synergy-ui)
   function setFont(m, size) {
-    m.font = `800 expanded ${size}px ${FACE}`;
-    if ('fontStretch' in m) m.fontStretch = 'expanded';
+    m.font = `700 ${size}px ${FACE}`;
   }
 
   function layout() {
@@ -266,9 +265,9 @@
     new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (visible) wake(); }, { rootMargin: '200px 0px' }).observe(root);
   }
   // font strony może dojść później: wtedy składamy napis jeszcze raz już właściwym krojem.
-  // Samo fonts.ready nie wystarcza: bywa spełnione, zanim przeglądarka w ogóle zacznie ładować Archivo
+  // Samo fonts.ready nie wystarcza: bywa spełnione, zanim przeglądarka w ogóle zacznie ładować font napisu
   if (document.fonts && document.fonts.load) {
-    document.fonts.load(`800 expanded 100px ${FACE}`).catch(() => {}).then(() => { layout(); wake(); });
+    document.fonts.load(`700 100px ${FACE}`).catch(() => {}).then(() => { layout(); wake(); });
   }
   reduced.addEventListener('change', () => { layout(); wake(); });
 })();

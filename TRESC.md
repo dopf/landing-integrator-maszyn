@@ -5,7 +5,7 @@
 > np. `>> za ogólnie, napisz konkretnie o przenośnikach`. Potem napisz w czacie: „wprowadź zmiany z TRESC.md”.
 > Wprowadzę je do strony, sprawdzę spójność całości i odświeżę ten plik oraz artefakt.
 >
-> **2026-12-06, opcja B (spójność strony głównej z prototypem):** propozycje agenta są w liniach `>> Propozycja agenta`. Strona `index.html` jeszcze ich nie ma. Przyciski poniżej wyrównane do stanu strony z 19.11 (wcześniej plik pokazywał stare „Oszacuj koszt swojej linii”).
+> **2026-12-07, opcja B na stronie:** propozycje agenta z 2026-12-06 (arkusz 06, Przykładowa wycena, Jak pracujemy) są wpisane w `index.html` przy przebudowie w stylu synergy-ui (gałąź `index-synergy-ui`). Przy okazji: przyciski bez strzałek, „·” zamienione na przecinek, menu jak w kalkulatorze (Realizacja linii, Kalkulator kosztów, Metoda obliczeń), więc pozycja menu „Przykładowa wycena” odpada.
 
 
 ## Otwarcie i arkusze 01–06 (karty przy przewijanej scenie)
@@ -13,17 +13,17 @@
 **Nad nagłówkiem:** Szukasz możliwości zautomatyzowania procesów transportu logistycznego?
 **H1:** Twoja linia transportowa, którą policzymy warstwa po warstwie.
 Synergy Engineering projektuje, buduje i uruchamia systemy transportu wewnętrznego od A do Z. Kompleksowo zajmiemy się mechaniką, elektryką, automatyką, integracją z WMS, a nawet zabezpieczymy sieć OT Twojej linii. Wykonamy ocenę ryzyka i oddamy Ci w pełni zwalidowany system, w którym ryzyko zmniejszyliśmy do akceptowalnego poziomu.
-[Przycisk] Policz koszt obecnego transportu →
-[Przycisk] Zobacz, jak powstaje linia ↓
-Szacunek niewiążący · to nie jest oferta
+[Przycisk] Policz koszt obecnego transportu
+[Przycisk] Zobacz, jak powstaje linia
+Szacunek niewiążący, to nie jest oferta.
 
-### Arkusz 01 / 06 · Hala
+### Arkusz 01 / 06, Hala
 **Nagłówek:** Najpierw pusta hala i kilka liczb.
 Jaka ma być wydajność linii? Samodzielnie, a przede wszystkim z naszą pomocą, dobierasz maszyny do realizacji swojego celu.
 W tym przykładzie paleta z kartonami zostaje wprowadzona do systemu wózkiem widłowym i przetransportowana do strefy robota paletyzującego, a stamtąd trafia do magazynu wysyłkowego.
 **Zapytamy Cię o:** rodzaj jednostki logistycznej, jej wymiary, masę ładunku, rodzaj wejścia i wyjścia z systemu, a także łączną długość linii.
 
-### Arkusz 02 / 06 · Mechanika
+### Arkusz 02 / 06, Mechanika
 **Nagłówek:** Linia z modułów dobranych do ładunku.
 Przepaletyzowanie kartonów z palety dostawczej na paletę wysyłkową z przekładkami kartonowymi oraz zabezpieczeniem krawędzi kartonów. Antresola prowadzi linię nad drogą dla wózków i pieszych.
 - 1 | Przenośnik rolkowy
@@ -40,48 +40,46 @@ Przepaletyzowanie kartonów z palety dostawczej na paletę wysyłkową z przekł
 Numeracja jak na rysunku złożeniowym: jedna pozycja na typ elementu.
 **Zapytamy Cię o:** nośnik logistyczny, wydajność, funkcje maszyn, zakres dostawy itp.
 
-### Arkusz 03 / 06 · Automatyka
+### Arkusz 03 / 06, Automatyka
 **Nagłówek:** Linia musi wiedzieć, gdzie jest każda paleta.
 Bramka kontroli konturu nie wpuści palety, z której ładunek wystaje poza obrys. Czujniki przesyłają na wejścia sterownika PLC informację o położeniu palet i maszyn, a skaner odczytuje kod QR owiniętej folią palety. Przy wszystkich stanowiskach są wyłączniki awaryjne.
 **Zapytamy Cię o:** identyfikację i śledzenie ładunku, standard sterowników w zakładzie i czas pracy (liczbę zmian).
 
-### Arkusz 03 / 06 · Szafa sterownicza
+### Arkusz 03 / 06, Szafa sterownicza
 **Nagłówek:** Sterowanie to osobna część projektu.
 W szafie pracują sterownik PLC z modułami wejść i wyjść, sterownik bezpieczeństwa, falowniki i wyłączniki silnikowe napędów, styczniki, przekaźniki, zabezpieczenia, zasilacze 24 V i przełącznik sieciowy.
 Na froncie szafy głównej: wyłącznik główny, panel HMI, lampki sygnalizacyjne, przycisk reset oraz wyłącznik awaryjny.
 W zapytaniach tę część łatwo pominąć, a ona też posiada swój koszt.
 
-### Arkusz 04 / 06 · Bezpieczeństwo
+### Arkusz 04 / 06, Bezpieczeństwo
 **Nagłówek:** Ryzyko zmniejszamy do akceptowalnego poziomu.
 W ocenie ryzyka (EN ISO 12100) szacujemy ryzyko, określamy wymagany Performance Level (PLr) dla funkcji bezpieczeństwa (EN ISO 13849-1) i dobieramy odpowiednie środki techniczne, m.in. wygrodzenie celi z drzwiami z ryglem, radar bezpieczeństwa w celi zrobotyzowanej, skaner laserowy z polem ostrzegawczym i ochronnym na wózku jazdy poziomej oraz kurtyny bezpieczeństwa.
 Warto zapamiętać: od 20 stycznia 2027 r. rozporządzenie (UE) 2023/1230 zastępuje dyrektywę maszynową 2006/42/WE.
 **Zapytamy Cię o:** miejsca przebywania ludzi w pobliżu maszyn, środowisko, w którym mają pracować maszyny (np. mroźnia, ATEX), i ograniczenia hali.
 
-### Arkusz 04 / 06 · Muting krzyżowy
+### Arkusz 04 / 06, Muting krzyżowy
 **Nagłówek:** Paletę kurtyna przepuści.
 Przed bramą szybkobieżną stoją czujniki, których wiązki krzyżują się nad przenośnikiem. Paleta przecina obie wiązki w określonym oknie czasowym, więc sterownik na chwilę wycisza kurtynę (muting). Brama się podnosi, paleta przejeżdża, kurtyna wraca do pracy.
 
-### Arkusz 04 / 06 · Zatrzymanie
+### Arkusz 04 / 06, Zatrzymanie
 **Nagłówek:** Człowieka nie przepuści.
 Człowiek nie uruchomi mutingu tak jak paleta, więc kurtyna pozostaje aktywna. Gdy wejdzie w jej pole, linia natychmiast się zatrzyma. Ponowny start wymaga potwierdzenia przez operatora.
 
-### Arkusz 05 / 06 · Sieć OT
+### Arkusz 05 / 06, Sieć OT
 **Nagłówek:** Sieć linii jest odrębna i chroniona przed siecią zewnętrzną.
 Sterowniki, robot, panel HMI i skaner pracują w osobnej, lokalnej sieci OT. Od sieci biurowej i internetu oddziela ją zapora, która przepuszcza tylko zdefiniowany ruch, na przykład dane palety do WMS. Próba dostępu z zewnątrz kończy się na zaporze.
 Rozporządzenie 2023/1230 (zał. III, pkt 1.1.9, ang. protection against corruption) wymaga, by podłączenie do maszyny innego urządzenia, także zdalnego, nie prowadziło do sytuacji niebezpiecznej. Sieć dzielimy na strefy i kanały według IEC 62443.
 **Zapytamy Cię o:** połączenie z WMS / ERP, potrzebę zdalnego serwisu i politykę IT zakładu.
 
-### Arkusz 06 / 06 · Gotowa linia
+### Arkusz 06 / 06, Gotowa linia
 **Nagłówek:** Jedna hala, cztery warstwy.
-Mechanika, automatyka, bezpieczeństwo i sieć OT. Każda z nich zmienia koszt, dlatego zanim podamy liczbę, pytamy o wszystkie warstwy.
->> Propozycja agenta: Mechanika, automatyka, bezpieczeństwo i sieć OT. Każda z nich zmienia koszt. Ogólną wycenę policzymy z kilku pytań o ładunek, trasę i zakres, a resztę warstw ustalimy na rozmowie z inżynierem.
->> Powód: wycena pyta o ładunek, trasę, zakres i WMS, a nie o wszystkie warstwy. Sieć OT, środowisko i ograniczenia hali są „do ustalenia na rozmowie”.
+Mechanika, automatyka, bezpieczeństwo i sieć OT. Każda z nich zmienia koszt. Ogólną wycenę policzymy z kilku pytań o ładunek, trasę i zakres, a resztę warstw ustalimy na rozmowie z inżynierem.
 Przełączaj warstwy w panelu, żeby zobaczyć, z czego składa się linia.
-[Przycisk] Policz koszt obecnego transportu →
+[Przycisk] Policz koszt obecnego transportu
 
 ## Zakres (wykaz pozycji A–G)
 
-### Wykaz pozycji · zakres Synergy
+### Wykaz pozycji, zakres Synergy
 **Nagłówek:** Od koncepcji po uruchomienie. Jeden wykonawca.
 Projektujemy, budujemy i uruchamiamy całą linię lub tylko wybrane przez Ciebie zakresy, np. budujemy tylko maszyny, a Ty integrujesz je z automatyką i zapewniasz bezpieczeństwo.
 - Poz. | Nazwa | Zakres | Arkusz
@@ -93,58 +91,33 @@ Projektujemy, budujemy i uruchamiamy całą linię lub tylko wybrane przez Ciebi
 - F | Sieć OT i integracja IT | Odrębna sieć linii, zapora, wymiana danych z WMS / ERP. | 05
 - G | Montaż i uruchomienie | W Twojej hali, do pracy linii. | 06
 
-## Przykładowe zapytanie
+## Przykładowa wycena
 
-### Wynik kwestionariusza
+### Wynik wyceny
 **Nagłówek:** To dostaniesz na końcu.
-Na końcu dostaniesz specyfikację wstępną, która trafi również do naszego zespołu inżynierów. Pola, których nie wypełnisz, oznaczymy jako „do ustalenia”. Przy polach obowiązkowych wystarczy nam szacunek. Formularz przepuści Cię dalej nawet bez nich, ale wtedy nie policzy kosztu orientacyjnego. Skontaktujemy się z Tobą i pomożemy Ci zbudować system szyty na Twoją miarę.
-Koszt orientacyjny zobaczysz po podaniu danych kontaktowych.
-[Przycisk] Policz koszt obecnego transportu →
->> Propozycja agenta, cała sekcja: zamiast specyfikacji wstępnej pokazać przykład ogólnej wyceny, bo tak kończy się prototyp.
->> Menu: „Przykładowe zapytanie” zmienić na „Przykładowa wycena”. Nad nagłówkiem: „Wynik wyceny” (było: Wynik kwestionariusza).
->> Nagłówek bez zmian: To dostaniesz na końcu.
->> Tekst: Najpierw policzysz, ile kosztuje Ciebie dziś transport wewnętrzny. Potem odpowiesz na kilka pytań o ładunek, prędkość, trasę i zakres. Po podaniu danych kontaktowych zobaczysz ogólną wycenę: widełki ceny, termin, zwrot i to, co wchodzi w zakres, a co nie. Czego formularz nie wie, ustalimy na rozmowie z inżynierem sprzedaży.
->> Kartka (pieczątka „Przykład, dane fikcyjne” zostaje), nagłówek: Przykład ogólnej wyceny (było: Zapytanie · specyfikacja wstępna). Pola:
->> - Ładunek: palety EUR 1200 × 800, do 1000 kg
->> - Trasa: 70 m, 2 zmiany kierunku, 3 miejsca odbioru i podania, jeden poziom
->> - Zakres: pełna integracja (mechanika, sterowanie, bezpieczeństwo i CE, montaż, uruchomienie, szkolenie)
->> - Termin: 18–24 tygodnie
->> - Zwrot: 1,5–2,2 roku, z kosztu obecnego transportu
->> - Poza zakresem: prace budowlane, zasilanie do szafy, demontaż obecnych urządzeń
->> - Do ustalenia na rozmowie (wyszarzone): wydajność i wymiary ładunku; połączenie z WMS
->> - Koszt orientacyjny: bez zmian, zamaskowany, „pojawi się po podaniu danych kontaktowych”.
->> Powód: obecny tekst obiecuje specyfikację wstępną, pola „do ustalenia” i przejście dalej bez pól obowiązkowych. Prototyp tego nie robi. Przykład z robotem, owijarką i windami wykracza też poza wycenę, która liczy przenośniki (windy nie wycenia). Liczby w przykładzie to przypadek A1 z PROTOTYP.md.
-- Rodzaj ładunku: Kartony zbiorcze, zamknięte
-- Wymiary ładunku: 400 × 300 × 250 mm
-- Nośnik: Paleta EUR 1200 × 800 (dostawcza i wysyłkowa)
-- Masa: do 12 kg / karton, paleta do 600 kg
-- Wydajność: średnio 8, szczytowo 12 palet / h
-- Wejście → wyjście: wózek widłowy → odbiór wózkiem paletowym w magazynie; trasa przez antresolę nad drogą pojazdów
-- Funkcje: podnoszenie (2 windy), obracanie, przepaletyzowanie z przekładkami, owijanie z zabezpieczeniem krawędzi, identyfikacja QR
-- Zakres dostawy: pełna integracja: 1–11 + automatyka, bezpieczeństwo, sieć OT
-- Styk z ludźmi: droga pieszych i pojazdów pod antresolą
-- Czas pracy: 2 zmiany
-- Połączenie z WMS / ERP: do ustalenia na pierwszej rozmowie
-- Termin i okno montażowe: do ustalenia na pierwszej rozmowie
+Najpierw policzysz, ile kosztuje Ciebie dziś transport wewnętrzny. Potem odpowiesz na kilka pytań o ładunek, prędkość, trasę i zakres. Po podaniu danych kontaktowych zobaczysz ogólną wycenę: widełki ceny, termin, zwrot i to, co wchodzi w zakres, a co nie. Czego formularz nie wie, ustalimy na rozmowie z inżynierem sprzedaży.
+[Przycisk] Policz koszt obecnego transportu
+
+**Kartka** (pieczątka: Przykład, dane fikcyjne), nagłówek: Przykład ogólnej wyceny, Nr: przykład
+- Ładunek: palety EUR 1200 × 800, do 1000 kg
+- Trasa: 70 m, 2 zmiany kierunku, 3 miejsca odbioru i podania, jeden poziom
+- Zakres: pełna integracja (mechanika, sterowanie, bezpieczeństwo i CE, montaż, uruchomienie, szkolenie)
+- Termin: 18–24 tygodnie
+- Zwrot: 1,5–2,2 roku, z kosztu obecnego transportu
+- Poza zakresem: prace budowlane, zasilanie do szafy, demontaż obecnych urządzeń
+- Do ustalenia na rozmowie (wyszarzone): wydajność i wymiary ładunku; połączenie z WMS
+- Koszt orientacyjny: zamaskowany, „pojawi się po podaniu danych kontaktowych”
+- Stopka kartki: Trafia do: inżynierowie sprzedaży oraz inżynierowie aplikacji
+>> Uwaga agenta: stopki kartki nie było w propozycji. Było „inżynierowie sprzedaży · inżynierowie aplikacji”; „·” zamieniłem na „oraz”, jak w kroku 3 poniżej.
 
 ## Jak pracujemy
 
-### Od pytania do oferty
-**Nagłówek:** Co dzieje się po wysłaniu zapytania.
->> Propozycja agenta: Od pierwszych pytań do oferty.
->> Powód: krok 1 to odpowiadanie na pytania, czyli to, co dzieje się przed wysłaniem.
-- 1 | Odpowiadasz na pytania | Około 20 pytań. Przy części z nich możesz wpisać „nie wiem”. Uszczegółowimy to razem z zespołem inżynierów z Synergy Engineering.
->> Propozycja agenta: 1 | Liczysz koszt i odpowiadasz na pytania | Najpierw 3 krótkie kroki kalkulatora kosztu obecnego transportu, potem kilka pytań o ładunek, prędkość, trasę i zakres. Przy części z nich możesz wybrać „nie wiem”.
->> Powód: ścieżka ma 11 pól w kalkulatorze i do 11 pytań w wycenie, a nie około 20 pytań.
-- 2 | Widzisz koszt orientacyjny | Po podaniu danych kontaktowych, razem ze specyfikacją.
->> Propozycja agenta: 2 | Widzisz ogólną wycenę | Po podaniu danych kontaktowych: widełki ceny, termin, zwrot i zakres.
->> Powód: wynik nie zawiera specyfikacji.
-- 3 | Czyta je zespół pierwszego kontaktu | Inżynierowie sprzedaży oraz inżynierowie aplikacji.
->> Propozycja agenta: 3 | Wycenę czyta zespół pierwszego kontaktu | Inżynierowie sprzedaży oraz inżynierowie aplikacji. Inżynier sprzedaży dzwoni, żeby ją z Tobą omówić.
->> Powód: tak mówi ekran kontaktu w wycenie. Uwaga: w prototypie dane nie są nigdzie wysyłane, to obietnica produktu.
-- 4 | Rozmowa i oferta | Ustalamy pola „do ustalenia” i przygotowujemy ofertę.
->> Propozycja agenta: 4 | Rozmowa i oferta | Ustalamy to, czego formularz nie wie, np. wydajność i ograniczenia hali, robimy wizję lokalną i przygotowujemy wiążącą ofertę.
->> Powód: tak mówi ekran wyniku wyceny; „pola do ustalenia” były częścią specyfikacji, której już nie ma.
+**Nagłówek:** Od pierwszych pytań do oferty.
+>> Uwaga agenta: napis nad nagłówkiem „Od pytania do oferty” zdjąłem, bo powtarzał nagłówek (reguła 11 skilla synergy-ui). Jeśli ma wrócić, powiedz.
+- 1 | Liczysz koszt i odpowiadasz na pytania | Najpierw 3 krótkie kroki kalkulatora kosztu obecnego transportu, potem kilka pytań o ładunek, prędkość, trasę i zakres. Przy części z nich możesz wybrać „nie wiem”.
+- 2 | Widzisz ogólną wycenę | Po podaniu danych kontaktowych: widełki ceny, termin, zwrot i zakres.
+- 3 | Wycenę czyta zespół pierwszego kontaktu | Inżynierowie sprzedaży oraz inżynierowie aplikacji. Inżynier sprzedaży dzwoni, żeby ją z Tobą omówić.
+- 4 | Rozmowa i oferta | Ustalamy to, czego formularz nie wie, np. wydajność i ograniczenia hali, robimy wizję lokalną i przygotowujemy wiążącą ofertę.
 - Szacunek jest niewiążący.
 - To nie jest oferta.
 - Dane kontaktowe trafiają tylko do zespołu pierwszego kontaktu.
@@ -153,13 +126,15 @@ Koszt orientacyjny zobaczysz po podaniu danych kontaktowych.
 
 **Nagłówek:** Twoja hala jest jeszcze pusta.
 Opisz, co ma w niej jeździć. Resztę policzymy warstwa po warstwie.
-[Przycisk] Policz koszt obecnego transportu →
+[Przycisk] Policz koszt obecnego transportu
 
 ## Stopka
 
 SYNERGY ENGINEERING
 Projekt koncepcyjny: firma Synergy Engineering i przykłady na tej stronie są fikcyjne.
 Materiał stanowi jedynie informację i nie zawiera porad prawnych.
+Coś nie działa na stronie? Zgłoś błąd na GitHubie.
+Do góry
 
 ## Podstrona „Oszacuj koszt” (oszacuj-koszt.html)
 
@@ -205,15 +180,16 @@ Szacunek z kwestionariusza jest niewiążący i nie jest ofertą. Projekt koncep
 
 ## Opisy na rysunku 3D (etykiety w scenie)
 
-- **Arkusz 01 · strefy na posadzce:** WEJŚCIE · WÓZEK WIDŁOWY · DROGA WÓZKÓW I PIESZYCH · CELA PRZEPALETYZOWANIA · MAGAZYN WYSYŁKOWY · TRASA ŁADUNKU
-- **Otwarcie · wymiary hali:** 50 000 · 28 000
-- **Arkusz 03 · automatyka:** KONTROLA KONTURU · CZUJNIKI FOTOELEKTRYCZNE · CZUJNIKI INDUKCYJNE · SKANER KODÓW QR · WYŁĄCZNIKI AWARYJNE · TRASY KABLOWE · SZAFA STEROWNICZA
-- **Arkusz 03 · szafa sterownicza:** ZABEZPIECZENIA · STEROWNIK PLC · PANEL HMI · FALOWNIKI · E-STOP · RESET · WYŁĄCZNIKI SILNIKOWE · ZŁĄCZKI NA SZYNACH DIN · ZASILACZE 24 V · PRZEŁĄCZNIK · STEROWNIK BEZPIECZEŃSTWA · WYŁĄCZNIK GŁÓWNY · PRZEKAŹNIKI · STYCZNIKI
-- **Arkusz 04 · bezpieczeństwo:** WYGRODZENIE CELI · DRZWI Z RYGLEM · RADAR BEZPIECZEŃSTWA · SKANER LASEROWY · POLA OCHRONNE · KURTYNA + MUTING KRZYŻOWY · CZUJNIKI MUTINGU · KURTYNA BEZPIECZEŃSTWA · BRAMA SZYBKOBIEŻNA
-- **Arkusz 05 · sieć OT:** SIEĆ OT · LOKALNA · PRZEŁĄCZNIK · ZAPORA SIECI OT · SIEĆ BIUROWA · WMS / ERP · INTERNET · DOSTĘP Z ZEWNĄTRZ ZABLOKOWANY
-- **Arkusz 02 · numery pozycji:** 1–11 jak na liście w karcie arkusza 02
-- **Tabliczka rysunkowa:** Arkusz NN / 06 · Warstwa · Status (Projekt, Montaż, Uruchamianie, Praca, STOP) · „Przykładowa linia · dane fikcyjne”
-- **Panel warstw:** Hala · Mechanika · Automatyka · Bezpieczeństwo · Sieć OT (w finale: „Warstwy · przełącz”)
+- **Arkusz 01, strefy na posadzce:** WEJŚCIE, WÓZEK WIDŁOWY; DROGA WÓZKÓW I PIESZYCH; CELA PRZEPALETYZOWANIA; MAGAZYN WYSYŁKOWY; TRASA ŁADUNKU
+- **Otwarcie, wymiary hali:** 50 000; 28 000
+- **Arkusz 03, automatyka:** KONTROLA KONTURU; CZUJNIKI FOTOELEKTRYCZNE; CZUJNIKI INDUKCYJNE; SKANER KODÓW QR; WYŁĄCZNIKI AWARYJNE; TRASY KABLOWE; SZAFA STEROWNICZA
+- **Arkusz 03, szafa sterownicza:** ZABEZPIECZENIA; STEROWNIK PLC; PANEL HMI; FALOWNIKI; E-STOP, RESET; WYŁĄCZNIKI SILNIKOWE; ZŁĄCZKI NA SZYNACH DIN; ZASILACZE 24 V, PRZEŁĄCZNIK; STEROWNIK BEZPIECZEŃSTWA; WYŁĄCZNIK GŁÓWNY; PRZEKAŹNIKI; STYCZNIKI
+- **Arkusz 04, bezpieczeństwo:** WYGRODZENIE CELI; DRZWI Z RYGLEM; RADAR BEZPIECZEŃSTWA; SKANER LASEROWY, POLA OCHRONNE; KURTYNA + MUTING KRZYŻOWY; CZUJNIKI MUTINGU; KURTYNA BEZPIECZEŃSTWA; BRAMA SZYBKOBIEŻNA
+- **Arkusz 05, sieć OT:** SIEĆ OT, LOKALNA; PRZEŁĄCZNIK; ZAPORA SIECI OT; SIEĆ BIUROWA, WMS / ERP; INTERNET; DOSTĘP Z ZEWNĄTRZ ZABLOKOWANY
+- **Arkusz 02, numery pozycji:** 1–11 jak na liście w karcie arkusza 02
+- **Tabliczka rysunkowa:** Arkusz NN / 06; Warstwa; Status (Projekt, Montaż, Uruchamianie, Praca, STOP); „Przykładowa linia, dane fikcyjne”
+- **Panel warstw:** Hala; Mechanika; Automatyka; Bezpieczeństwo; Sieć OT (w finale: „Warstwy, przełącz”)
+- Napisy na rysunku: Barlow Semi Condensed, wersalikami, bez „·” (wariant A z tablicy, Rafał 2026-12-06).
 
 
 ## Ścieżka kalkulatora i wyceny (Prototype Forge, do przeglądu, 2026-11-24)
@@ -398,5 +374,6 @@ Inżynier sprzedaży sprawdzi założenia i zapyta o to, czego formularz nie wie
 
 ### Strona główna (index.html)
 
-Teksty bez zmian. 5 przycisków „Oszacuj koszt swojej linii” prowadzi do kalkulator.html.
->> Uwaga agenta: sekcja „Jak pracujemy” obiecuje „Około 20 pytań” i specyfikację wstępną. Nowa ścieżka ma 10 pól w kalkulatorze i 8 pytań w wycenie, bez specyfikacji. Do decyzji później.
+Od 2026-12-07 w stylu synergy-ui, z treścią opcji B (patrz wyżej). Cztery przyciski „Policz koszt obecnego transportu” prowadzą do kalkulator.html.
+**Opis strony dla wyszukiwarki:** Synergy Engineering projektuje, buduje i uruchamia systemy transportu wewnętrznego od A do Z: mechanika, elektryka, automatyka, integracja z WMS i sieć OT. Policz, ile kosztuje Ciebie obecny transport, i zobacz ogólną wycenę systemu.
+>> Uwaga agenta: druga część opisu jest nowa (było: „Oszacuj niewiążący koszt swojej linii”), bo strona już tego nie obiecuje. Popraw, jeśli wolisz inaczej.
